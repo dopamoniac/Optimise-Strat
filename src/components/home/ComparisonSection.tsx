@@ -2,33 +2,50 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Check, X } from 'lucide-react';
+import { Check, X, Trophy, ArrowRight } from 'lucide-react';
 import { staggerContainer, fadeUp, SectionHeader } from './sections';
+import { useRouter } from '@/lib/router';
 
-const COMPARISON_OPTIMISE = [
-  'Partenaire stratégique, pas simple prestataire',
-  'Vision fiscale + juridique + business transversale',
-  'Accompagnement long terme (24 mois minimum)',
-  'Conformité prioritaire, pas offshore par défaut',
-  'Architecture cohérente et évolutive',
-  'Un seul interlocuteur dédié',
-];
-
-const COMPARISON_CLASSIC = [
-  'Prestataire de formalités',
-  'Vision cloisonnée (fiscaliste, juriste, comptable)',
-  'Mission ponctuelle',
-  'Solutions génériques ou offshore standard',
-  'Structure figée',
-  'Multiples interlocuteurs',
+const COMPARISON_DATA = [
+  {
+    criterion: 'Relation client',
+    optimise: 'Partenaire stratégique, pas simple prestataire',
+    classic: 'Prestataire de formalités',
+  },
+  {
+    criterion: 'Vision',
+    optimise: 'Fiscale + juridique + business transversale',
+    classic: 'Cloisonnée (fiscaliste, juriste, comptable)',
+  },
+  {
+    criterion: 'Durée d\'accompagnement',
+    optimise: 'Long terme (24 mois minimum)',
+    classic: 'Mission ponctuelle',
+  },
+  {
+    criterion: 'Approche',
+    optimise: 'Conformité prioritaire, pas offshore par défaut',
+    classic: 'Solutions génériques ou offshore standard',
+  },
+  {
+    criterion: 'Évolutivité',
+    optimise: 'Architecture cohérente et évolutive',
+    classic: 'Structure figée',
+  },
+  {
+    criterion: 'Interlocuteur',
+    optimise: 'Un seul interlocuteur dédié',
+    classic: 'Multiples interlocuteurs',
+  },
 ];
 
 export default function ComparisonSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const { navigate } = useRouter();
 
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative py-24 md:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Notre différence"
@@ -40,68 +57,107 @@ export default function ComparisonSection() {
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
           variants={staggerContainer}
-          className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2"
+          className="mx-auto max-w-4xl"
         >
-          {/* OPTIMISE Strategy column */}
+          {/* ── Visual comparison table ── */}
           <motion.div
             variants={fadeUp}
             custom={0}
-            className="rounded-xl border border-gold/20 bg-gradient-gold-subtle p-6 md:p-8"
+            className="card-luxury overflow-hidden rounded-xl border border-border/40 bg-white"
           >
-            <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/15">
-                <Check className="h-5 w-5 text-gold" />
+            {/* Table header */}
+            <div className="table-header-gold grid grid-cols-[1fr_2fr_2fr] sm:grid-cols-[1.5fr_2fr_2fr]">
+              <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                Critère
               </div>
-              <h3 className="font-serif text-lg font-medium text-foreground">
+              <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-gold text-center flex items-center justify-center gap-2">
+                <Trophy className="w-3.5 h-3.5" />
                 OPTIMISE Strategy
-              </h3>
+              </div>
+              <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground/60 text-center">
+                Approche classique
+              </div>
             </div>
-            <ul className="space-y-4">
-              {COMPARISON_OPTIMISE.map((item, i) => (
-                <motion.li
-                  key={item}
-                  variants={fadeUp}
-                  custom={i + 1}
-                  className="flex items-start gap-3"
+
+            {/* Table rows with alternating styling */}
+            {COMPARISON_DATA.map((row, i) => (
+              <motion.div
+                key={row.criterion}
+                variants={fadeUp}
+                custom={i + 1}
+                className={`grid grid-cols-[1fr_2fr_2fr] sm:grid-cols-[1.5fr_2fr_2fr] border-b border-border/20 transition-colors duration-300 hover:bg-gold/[0.02] ${
+                  i % 2 === 0 ? 'bg-muted/20' : 'bg-white'
+                }`}
+              >
+                <div className="p-4 sm:p-5 text-sm font-medium text-foreground/90 flex items-center">
+                  {row.criterion}
+                </div>
+                <div className="p-4 sm:p-5 text-sm text-foreground/80 text-center flex items-center justify-center gap-2.5">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/10">
+                    <Check className="h-3.5 w-3.5 text-gold" strokeWidth={2.5} />
+                  </div>
+                  <span className="text-left">{row.optimise}</span>
+                </div>
+                <div className="p-4 sm:p-5 text-sm text-muted-foreground/60 text-center flex items-center justify-center gap-2.5">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted">
+                    <X className="h-3.5 w-3.5 text-muted-foreground/40" strokeWidth={2.5} />
+                  </div>
+                  <span className="text-left">{row.classic}</span>
+                </div>
+              </motion.div>
+            ))}
+
+            {/* Table footer summary */}
+            <motion.div
+              variants={fadeUp}
+              custom={7}
+              className="p-5 sm:p-6 bg-gradient-gold-subtle"
+            >
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/15">
+                    <Trophy className="h-5 w-5 text-gold" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">
+                      Une différence mesurable
+                    </p>
+                    <p className="text-xs text-muted-foreground font-light">
+                      Chaque critère compte pour votre réussite
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => navigate('contact')}
+                  className="btn-sweep btn-ripple btn-gold-glow bg-gold text-white px-6 py-2.5 rounded-sm text-sm font-medium transition-all duration-300 flex items-center gap-2 click-scale"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <span className="text-sm leading-relaxed text-foreground/80">
-                    {item}
-                  </span>
-                </motion.li>
-              ))}
-            </ul>
+                  <span>Réserver un audit</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
           </motion.div>
 
-          {/* Classic approach column */}
+          {/* ── Bottom counter highlight ── */}
           <motion.div
             variants={fadeUp}
-            custom={0}
-            className="rounded-xl border border-border/40 bg-muted/50 p-6 md:p-8"
+            custom={8}
+            className="mt-10 grid grid-cols-3 gap-4 text-center"
           >
-            <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
-                <X className="h-5 w-5 text-muted-foreground/60" />
+            {[
+              { value: '6/6', label: 'Critères avantage' },
+              { value: '24', label: 'Mois d\'accompagnement' },
+              { value: '12', label: 'Juridictions' },
+            ].map((stat) => (
+              <div key={stat.label} className="card-luxury rounded-lg p-4 border border-border/30">
+                <p className="font-serif text-2xl text-gold counter-glow font-light">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground font-light">
+                  {stat.label}
+                </p>
               </div>
-              <h3 className="font-serif text-lg font-medium text-muted-foreground">
-                Approche classique
-              </h3>
-            </div>
-            <ul className="space-y-4">
-              {COMPARISON_CLASSIC.map((item, i) => (
-                <motion.li
-                  key={item}
-                  variants={fadeUp}
-                  custom={i + 1}
-                  className="flex items-start gap-3"
-                >
-                  <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/40" />
-                  <span className="text-sm leading-relaxed text-muted-foreground/60">
-                    {item}
-                  </span>
-                </motion.li>
-              ))}
-            </ul>
+            ))}
           </motion.div>
         </motion.div>
       </div>

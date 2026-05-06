@@ -16,6 +16,12 @@ import {
   Send,
   Shield,
   Check,
+  MapPin,
+  Clock,
+  Phone,
+  Mail,
+  Building2,
+  Globe,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -78,6 +84,30 @@ const TRUST_INDICATORS = [
   'Réponse sous 24h',
   'Interlocuteur dédié',
   'Accompagnement personnalisé',
+];
+
+// ---------- Contact Info Cards ----------
+const CONTACT_INFO = [
+  {
+    icon: Building2,
+    title: 'Siège social',
+    details: ['8 rue de la Paix, 75002 Paris', 'France'],
+  },
+  {
+    icon: Clock,
+    title: "Horaires d'ouverture",
+    details: ['Lundi — Vendredi : 9h00 — 18h00', 'Samedi : Sur rendez-vous'],
+  },
+  {
+    icon: Mail,
+    title: 'Email',
+    details: ['contact@optimise-strategy.com'],
+  },
+  {
+    icon: Phone,
+    title: 'Téléphone',
+    details: ['+33 1 42 60 00 00'],
+  },
 ];
 
 // ---------- Animation Variants ----------
@@ -313,7 +343,7 @@ export default function ContactPage() {
     const isRequired = required && component !== 'textarea';
 
     return (
-      <div className="space-y-2">
+      <div className="space-y-2 form-group-focus-within rounded-lg border border-transparent p-[1px] transition-all duration-300">
         <Label className="text-sm text-foreground/80 font-light">
           {label}
           {isRequired && <span className="text-gold ml-1">*</span>}
@@ -370,8 +400,9 @@ export default function ContactPage() {
         subtitle="Prenez rendez-vous avec un consultant pour analyser votre situation"
       />
 
-      <section className="py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 relative">
+        <div className="absolute inset-0 pattern-dots pointer-events-none opacity-40" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ===== TRUST INDICATORS ===== */}
           <RevealOnScroll>
           <motion.div
@@ -386,7 +417,7 @@ export default function ContactPage() {
                 key={item}
                 variants={fadeUp}
                 custom={i}
-                className="flex items-center gap-3 bg-white border border-border/40 rounded-sm px-4 py-3"
+                className="glass-card flex items-center gap-3 rounded-lg px-4 py-3"
               >
                 <div className="w-7 h-7 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
                   <Check className="w-3.5 h-3.5 text-gold" />
@@ -472,7 +503,7 @@ export default function ContactPage() {
               {/* Form */}
           <RevealOnScroll delay={0.1}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="bg-white border border-border/50 rounded-sm p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
+            <div className="glass-card bg-white/80 border border-border/50 rounded-xl p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
                   <AnimatePresence mode="wait" custom={direction}>
                     {/* Step 1: Identity */}
                     {currentStep === 0 && (
@@ -705,7 +736,7 @@ export default function ContactPage() {
                           <Button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full btn-sweep bg-charcoal hover:bg-graphite text-white h-12 rounded-sm text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+                            className="w-full btn-sweep btn-ripple btn-gold-glow bg-charcoal hover:bg-graphite text-white h-12 rounded-sm text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
                           >
                             {isSubmitting ? (
                               <span className="flex items-center gap-2">
@@ -764,49 +795,133 @@ export default function ContactPage() {
           </RevealOnScroll>
             </div>
 
-            {/* ===== RIGHT SIDEBAR: Gold decorative element + info ===== */}
-            <div className="hidden lg:flex lg:col-span-2 flex-col items-center justify-center">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="relative"
-              >
-                {/* Concentric gold circles SVG */}
-                <svg
-                  width="240"
-                  height="240"
-                  viewBox="0 0 240 240"
-                  fill="none"
-                  className="opacity-40"
+            {/* ===== RIGHT SIDEBAR: Contact info cards + decorative element ===== */}
+            <div className="lg:col-span-2 flex flex-col gap-6">
+              {/* Contact Info Cards */}
+              <RevealOnScroll delay={0.2}>
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: '-50px' }}
+                  variants={stagger}
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 mb-8"
                 >
-                  <circle cx="120" cy="120" r="118" stroke="#B5892E" strokeWidth="0.5" />
-                  <circle cx="120" cy="120" r="100" stroke="#B5892E" strokeWidth="0.5" />
-                  <circle cx="120" cy="120" r="80" stroke="#B5892E" strokeWidth="1" />
-                  <circle cx="120" cy="120" r="55" stroke="#B5892E" strokeWidth="0.5" />
-                  <circle cx="120" cy="120" r="30" stroke="#B5892E" strokeWidth="0.5" />
-                  <circle cx="120" cy="120" r="6" fill="#B5892E" opacity="0.5" />
-                  {/* Gold dots on the main circle */}
-                  <circle cx="120" cy="2" r="3" fill="#B5892E" opacity="0.6" />
-                  <circle cx="238" cy="120" r="3" fill="#B5892E" opacity="0.6" />
-                  <circle cx="120" cy="238" r="3" fill="#B5892E" opacity="0.6" />
-                  <circle cx="2" cy="120" r="3" fill="#B5892E" opacity="0.6" />
-                </svg>
-              </motion.div>
+                  {CONTACT_INFO.map((info, i) => {
+                    const Icon = info.icon;
+                    return (
+                      <motion.div
+                        key={info.title}
+                        variants={fadeUp}
+                        custom={i}
+                        className="glass-card card-hover-lift card-luxury group rounded-xl p-5"
+                      >
+                        <div className="flex items-start gap-4">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/[0.08] transition-all duration-300 group-hover:bg-gold/15">
+                            <Icon className="h-5 w-5 text-gold" strokeWidth={1.5} />
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-medium text-foreground mb-1">
+                              {info.title}
+                            </h4>
+                            {info.details.map((detail) => (
+                              <p key={detail} className="text-xs text-muted-foreground font-light leading-relaxed">
+                                {detail}
+                              </p>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </motion.div>
+              </RevealOnScroll>
 
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className="mt-8 text-center"
-              >
-                <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">
-                  Confidentiel
-                </p>
-                <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-[200px]">
-                  Vos informations sont protégées et ne seront jamais partagées avec des tiers.
-                </p>
-              </motion.div>
+              {/* Decorative map placeholder */}
+              <RevealOnScroll delay={0.3}>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="card-luxury rounded-xl overflow-hidden border border-border/40"
+                >
+                  {/* Map placeholder */}
+                  <div className="relative bg-gradient-to-br from-charcoal via-graphite to-charcoal h-[180px] overflow-hidden">
+                    {/* Stylized map grid lines */}
+                    <svg
+                      className="absolute inset-0 w-full h-full opacity-[0.12]"
+                      viewBox="0 0 300 180"
+                      fill="none"
+                    >
+                      {/* Grid */}
+                      {Array.from({ length: 10 }).map((_, i) => (
+                        <line key={`h-${i}`} x1="0" y1={i * 20} x2="300" y2={i * 20} stroke="#D6B76A" strokeWidth="0.5" />
+                      ))}
+                      {Array.from({ length: 16 }).map((_, i) => (
+                        <line key={`v-${i}`} x1={i * 20} y1="0" x2={i * 20} y2="180" stroke="#D6B76A" strokeWidth="0.5" />
+                      ))}
+                      {/* Roads */}
+                      <path d="M 40 180 Q 80 100 150 90 T 280 40" stroke="#D6B76A" strokeWidth="1.5" fill="none" />
+                      <path d="M 0 120 Q 100 110 160 130 T 300 100" stroke="#D6B76A" strokeWidth="1" fill="none" opacity="0.5" />
+                      {/* Location pin */}
+                      <circle cx="150" cy="88" r="6" fill="#B5892E" opacity="0.3" />
+                      <circle cx="150" cy="88" r="3" fill="#B5892E" />
+                    </svg>
+
+                    {/* Map pin overlay */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="w-12 h-12 rounded-full bg-gold/20 backdrop-blur-sm border border-gold/30 flex items-center justify-center mx-auto mb-3">
+                          <MapPin className="w-5 h-5 text-gold" />
+                        </div>
+                        <p className="text-white/80 text-sm font-medium">Paris, France</p>
+                        <p className="text-white/40 text-xs font-light mt-1">2e arrondissement</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* International reach */}
+                  <div className="p-5 bg-white">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Globe className="w-4 h-4 text-gold" />
+                      <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                        Présence internationale
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['France', 'Luxembourg', 'Dubaï', 'Suisse', 'Royaume-Uni', 'Monaco'].map((country) => (
+                        <span
+                          key={country}
+                          className="tag-luxury text-xs"
+                        >
+                          {country}
+                        </span>
+                      ))}
+                      <span className="tag-luxury text-xs opacity-60">
+                        +6 autres
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              </RevealOnScroll>
+
+              {/* Confidentiality notice */}
+              <RevealOnScroll delay={0.4}>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.5 }}
+                  className="text-center"
+                >
+                  <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">
+                    Confidentiel
+                  </p>
+                  <p className="text-muted-foreground text-sm font-light leading-relaxed">
+                    Vos informations sont protégées et ne seront jamais partagées avec des tiers.
+                  </p>
+                </motion.div>
+              </RevealOnScroll>
             </div>
           </div>
         </div>

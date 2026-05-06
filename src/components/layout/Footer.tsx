@@ -268,7 +268,7 @@ export function Footer() {
             </button>
             <span className="text-ivory/15">·</span>
             <button
-              onClick={() => navigate('cookies')}
+              onClick={() => navigate('politique-cookies')}
               className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
             >
               Cookies

@@ -1021,7 +1021,9 @@ select.input-luxury {
   .border-glow-pulse,
   .bg-gold-gradient-animated,
   .text-reveal,
-  .skeleton-luxury {
+  .skeleton-luxury,
+  .scroll-logos-infinite,
+  .step-connector-dot {
     animation: none !important;
   }
   .card-hover-lift:hover,
@@ -1270,4 +1272,219 @@ html {
 .card-press:active {
   transform: scale(0.985) !important;
   transition: transform 0.1s ease !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Session 5 — Premium Polish & Refined Details
+   ═══════════════════════════════════════════════════════ */
+
+/* 37. Luxury reveal animation for sections */
+@keyframes luxury-reveal {
+  0% { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.luxury-reveal {
+  animation: luxury-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 38. Premium gold border card with animated gradient */
+.card-gold-border {
+  position: relative;
+  border: none;
+  background: white;
+}
+.card-gold-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(181,137,46,0.3), rgba(214,183,106,0.1), rgba(181,137,46,0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.card-gold-border:hover::before {
+  background: linear-gradient(135deg, rgba(181,137,46,0.5), rgba(214,183,106,0.2), rgba(181,137,46,0.4));
+}
+.dark .card-gold-border {
+  background: #1A1A1A;
+}
+.dark .card-gold-border::before {
+  background: linear-gradient(135deg, rgba(214,183,106,0.25), rgba(214,183,106,0.08), rgba(214,183,106,0.15));
+}
+.dark .card-gold-border:hover::before {
+  background: linear-gradient(135deg, rgba(214,183,106,0.4), rgba(214,183,106,0.15), rgba(214,183,106,0.3));
+}
+
+/* 39. Soft ambient glow behind headings */
+.heading-glow {
+  position: relative;
+  display: inline-block;
+}
+.heading-glow::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(181,137,46,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 40. Premium table header styling */
+.table-header-gold {
+  background: linear-gradient(135deg, rgba(181,137,46,0.06), rgba(214,183,106,0.03));
+  border-bottom: 2px solid rgba(181,137,46,0.15);
+}
+.dark .table-header-gold {
+  background: linear-gradient(135deg, rgba(214,183,106,0.08), rgba(214,183,106,0.03));
+  border-bottom-color: rgba(214,183,106,0.15);
+}
+
+/* 41. Animated accent bar for cards */
+.accent-bar-animated {
+  position: relative;
+  overflow: hidden;
+}
+.accent-bar-animated::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #B5892E, #D6B76A, #B5892E);
+  background-size: 100% 200%;
+  animation: accent-bar-flow 4s ease-in-out infinite;
+}
+@keyframes accent-bar-flow {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+}
+
+/* 42. Subtle text gradient for muted headings */
+.text-muted-gradient {
+  background: linear-gradient(135deg, rgba(107,107,107,1), rgba(107,107,107,0.6));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .text-muted-gradient {
+  background: linear-gradient(135deg, rgba(160,160,160,1), rgba(160,160,160,0.7));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 43. Premium image container with gold corner accents */
+.image-container-gold {
+  position: relative;
+}
+.image-container-gold::before,
+.image-container-gold::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(181,137,46,0.3);
+  z-index: 2;
+  pointer-events: none;
+}
+.image-container-gold::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.image-container-gold::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* 44. Elegant number list styling */
+.list-numbered-luxury {
+  counter-reset: luxury-counter;
+}
+.list-numbered-luxury > li {
+  counter-increment: luxury-counter;
+  position: relative;
+  padding-left: 2rem;
+}
+.list-numbered-luxury > li::before {
+  content: counter(luxury-counter, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(181,137,46,0.4);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Task 5c — Process Steps & Client Logos
+   ═══════════════════════════════════════════════════════ */
+
+/* 37. Animated accent bar for mobile step cards */
+@keyframes accent-bar-grow {
+  0% { height: 0%; }
+  100% { height: 100%; }
+}
+.accent-bar-animated {
+  position: relative;
+}
+.accent-bar-animated::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #B5892E, #D6B76A);
+  border-radius: 2px;
+  animation: accent-bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 38. Infinite scroll animation for client logos */
+@keyframes scroll-logos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.scroll-logos-infinite {
+  animation: scroll-logos 30s linear infinite;
+}
+.scroll-logos-infinite:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-logos-infinite {
+    animation: none;
+  }
+}
+
+/* 39. Gold connecting line grow animation for timeline */
+@keyframes line-grow-left-to-right {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.timeline-line-animated {
+  transform-origin: left center;
+  animation: line-grow-left-to-right 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-line-animated,
+  .accent-bar-animated::before {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }

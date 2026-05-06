@@ -2,11 +2,10 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight, Clock, BookOpen } from 'lucide-react';
 import { BLOG_POSTS, BLOG_CATEGORIES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
-import { Badge } from '@/components/ui/badge';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -130,9 +129,10 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* Blog posts */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Blog posts with diagonal pattern background */}
+      <section className="py-16 relative">
+        <div className="absolute inset-0 pattern-diagonal pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
@@ -149,7 +149,7 @@ export default function BlogPage() {
                   animate="visible"
                   custom={0}
                   onClick={() => navigate(`blog/${featuredPost.slug}`)}
-                  className="card-gold-glow card-luxury group bg-white border border-border/50 rounded-sm overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300 mb-12"
+                  className="card-gold-glow card-hover-lift card-gold-border group bg-white border border-border/50 rounded-xl overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300 mb-12"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-5">
                     {/* Left decorative panel */}
@@ -158,9 +158,9 @@ export default function BlogPage() {
                       <div className="absolute -top-6 -left-6 w-20 h-20 rounded-full border border-gold/10" />
                       <div className="relative">
                         <div className="flex items-center gap-3 mb-4">
-                          <Badge className="text-xs font-light bg-gold/20 text-gold-light border border-gold/30 hover:bg-gold/30">
+                          <span className="tag-luxury">
                             {featuredPost.category}
-                          </Badge>
+                          </span>
                           <span className="text-white/50 text-xs font-light">
                             Article à la une
                           </span>
@@ -173,12 +173,11 @@ export default function BlogPage() {
 
                     {/* Right content */}
                     <div className="lg:col-span-3 p-8 sm:p-10 flex flex-col justify-center">
-                      <Badge
-                        variant="secondary"
-                        className="text-xs font-light mb-4 bg-gold-muted/50 text-gold border-0 border-l-2 border-l-gold pl-3 rounded-none lg:hidden self-start"
-                      >
-                        {featuredPost.category}
-                      </Badge>
+                      <div className="flex items-center gap-3 mb-4 lg:hidden">
+                        <span className="tag-luxury">
+                          {featuredPost.category}
+                        </span>
+                      </div>
                       <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4 group-hover:text-gold transition-colors duration-300 leading-snug">
                         {featuredPost.title}
                       </h2>
@@ -191,8 +190,8 @@ export default function BlogPage() {
                           <ArrowRight className="w-4 h-4" />
                         </div>
                         <div className="flex items-center gap-1.5 text-muted-foreground/60 text-xs">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{getReadingTime(featuredPost.content)}</span>
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>{getReadingTime(featuredPost.content)} de lecture</span>
                         </div>
                       </div>
                     </div>
@@ -212,20 +211,17 @@ export default function BlogPage() {
                       animate="visible"
                       custom={i + 1}
                       onClick={() => navigate(`blog/${post.slug}`)}
-                      className="card-gold-glow card-luxury group bg-white border border-border/50 rounded-sm overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300"
+                      className="card-gold-glow card-hover-lift card-glass-hover card-luxury group bg-white border border-border/50 rounded-xl overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300 card-press"
                     >
                       {/* Colored top accent */}
                       <div className="h-[2px] bg-gradient-to-r from-gold/60 via-gold to-gold/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                       <div className="p-6">
                         <div className="flex items-center justify-between mb-4">
-                          <Badge
-                            variant="secondary"
-                            className="text-xs font-light bg-gold-muted/50 text-gold border-0 border-l-2 border-l-gold pl-3 rounded-none"
-                          >
+                          <span className="tag-luxury">
                             {post.category}
-                          </Badge>
-                          <div className="flex items-center gap-1 text-muted-foreground/50 text-xs">
+                          </span>
+                          <div className="badge-gold flex items-center gap-1 text-gold px-2 py-0.5">
                             <Clock className="w-3 h-3" />
                             <span>{getReadingTime(post.content)}</span>
                           </div>

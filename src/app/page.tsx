@@ -12,6 +12,7 @@ import { BackToTop } from '@/components/layout/BackToTop';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { ReadingProgress } from '@/components/layout/ReadingProgress';
 import { FloatingContact } from '@/components/layout/FloatingContact';
+import { SocialProofToast } from '@/components/layout/SocialProofToast';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import { PageSkeleton } from '@/components/luxury/PageSkeleton';
 
@@ -139,6 +140,7 @@ function PageRouter() {
       {!isAdminPage && <BackToTop />}
       {!isAdminPage && <CookieBanner />}
       {!isAdminPage && <FloatingContact />}
+      {!isAdminPage && <SocialProofToast />}
     </>
   );
 }
