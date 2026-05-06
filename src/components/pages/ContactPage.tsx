@@ -15,6 +15,7 @@ import {
   MessageSquare,
   Send,
   Shield,
+  Check,
 } from 'lucide-react';
 import {
   CURRENT_STATUS_OPTIONS,
@@ -69,6 +70,14 @@ const STEPS = [
   { number: 4, label: 'Message', icon: MessageSquare },
 ];
 
+// ---------- Trust Indicators ----------
+const TRUST_INDICATORS = [
+  'Audit confidentiel et sans engagement',
+  'Réponse sous 24h',
+  'Interlocuteur dédié',
+  'Accompagnement personnalisé',
+];
+
 // ---------- Animation Variants ----------
 const slideVariants = {
   enter: (direction: number) => ({
@@ -87,6 +96,19 @@ const slideVariants = {
   }),
 };
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+
 // ---------- PageHero ----------
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
@@ -99,6 +121,9 @@ function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
           backgroundSize: '40px 40px',
         }}
       />
+      {/* Gold decorative circle */}
+      <div className="absolute top-20 right-[-50px] w-[180px] h-[180px] rounded-full border border-gold/10 hidden lg:block" />
+      <div className="absolute bottom-4 right-[40px] w-[100px] h-[100px] rounded-full border border-gold/[0.06] hidden lg:block" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -271,7 +296,7 @@ export default function ContactPage() {
     );
   }
 
-  // Render input field with consistent styling
+  // Render input field with consistent premium styling
   const renderField = (
     name: keyof LeadFormData,
     label: string,
@@ -295,7 +320,7 @@ export default function ContactPage() {
             type={type}
             placeholder={placeholder}
             {...register(name)}
-            className="bg-white border-border/50 rounded-sm text-sm h-11 font-light placeholder:text-muted-foreground/50 transition-all duration-300"
+            className="bg-white border-border/40 rounded-sm text-sm h-11 font-light placeholder:text-muted-foreground/40 transition-all duration-300 hover:border-border"
           />
         )}
         {component === 'textarea' && (
@@ -303,14 +328,14 @@ export default function ContactPage() {
             placeholder={placeholder}
             rows={4}
             {...register(name)}
-            className="bg-white border-border/50 rounded-sm text-sm font-light placeholder:text-muted-foreground/50 resize-none transition-all duration-300"
+            className="bg-white border-border/40 rounded-sm text-sm font-light placeholder:text-muted-foreground/40 resize-none transition-all duration-300 hover:border-border"
           />
         )}
         {component === 'select' && options && (
           <select
             {...register(name)}
             defaultValue=""
-            className="w-full bg-white border border-border/50 rounded-sm text-sm h-11 px-3 font-light text-foreground appearance-none cursor-pointer transition-all duration-300 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/10"
+            className="w-full bg-white border border-border/40 rounded-sm text-sm h-11 px-3 font-light text-foreground appearance-none cursor-pointer transition-all duration-300 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/10 hover:border-border"
           >
             <option value="" disabled>
               Sélectionner...
@@ -343,348 +368,440 @@ export default function ContactPage() {
       />
 
       <section className="py-16">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Step Indicator */}
-          <div className="flex items-center justify-center mb-12">
-            {STEPS.map((step, idx) => {
-              const Icon = step.icon;
-              const isActive = idx === currentStep;
-              const isCompleted = idx < currentStep;
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* ===== TRUST INDICATORS ===== */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-50px' }}
+            variants={stagger}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
+          >
+            {TRUST_INDICATORS.map((item, i) => (
+              <motion.div
+                key={item}
+                variants={fadeUp}
+                custom={i}
+                className="flex items-center gap-3 bg-white border border-border/40 rounded-sm px-4 py-3"
+              >
+                <div className="w-7 h-7 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
+                  <Check className="w-3.5 h-3.5 text-gold" />
+                </div>
+                <span className="text-sm text-foreground/80 font-light leading-snug">
+                  {item}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
 
-              return (
-                <div key={step.number} className="flex items-center">
-                  <div className="flex flex-col items-center gap-2">
-                    <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
-                        isActive
-                          ? 'bg-gold text-white shadow-lg shadow-gold/20'
-                          : isCompleted
-                            ? 'bg-gold/15 text-gold border border-gold/30'
-                            : 'bg-secondary text-muted-foreground border border-border/50'
-                      }`}
-                    >
-                      {isCompleted ? (
-                        <CheckCircle2 className="w-4 h-4" />
-                      ) : (
-                        <Icon className="w-4 h-4" />
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+            {/* ===== FORM (left 3 cols) ===== */}
+            <div className="lg:col-span-3">
+              {/* Step Indicator — premium with gold progress line */}
+              <div className="flex items-center justify-center mb-12">
+                {STEPS.map((step, idx) => {
+                  const Icon = step.icon;
+                  const isActive = idx === currentStep;
+                  const isCompleted = idx < currentStep;
+
+                  return (
+                    <div key={step.number} className="flex items-center">
+                      <div className="flex flex-col items-center gap-2">
+                        <div
+                          className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-500 ${
+                            isActive
+                              ? 'bg-gold text-white shadow-lg shadow-gold/25 scale-110'
+                              : isCompleted
+                                ? 'bg-gold/10 text-gold border-2 border-gold/30'
+                                : 'bg-white text-muted-foreground border-2 border-border/40'
+                          }`}
+                        >
+                          {isCompleted ? (
+                            <CheckCircle2 className="w-4 h-4" />
+                          ) : (
+                            <Icon className="w-4 h-4" />
+                          )}
+                        </div>
+                        <span
+                          className={`text-xs font-light transition-colors duration-300 ${
+                            isActive
+                              ? 'text-gold font-medium'
+                              : isCompleted
+                                ? 'text-foreground'
+                                : 'text-muted-foreground'
+                          }`}
+                        >
+                          {step.label}
+                        </span>
+                      </div>
+                      {idx < STEPS.length - 1 && (
+                        <div className="relative w-16 sm:w-24 mx-2 mt-[-18px]">
+                          {/* Background track */}
+                          <div className="absolute inset-0 h-[2px] top-1/2 -translate-y-1/2 bg-border/30 rounded-full" />
+                          {/* Gold progress */}
+                          <motion.div
+                            className="absolute top-1/2 -translate-y-1/2 left-0 h-[2px] bg-gold rounded-full"
+                            initial={false}
+                            animate={{
+                              width:
+                                idx < currentStep
+                                  ? '100%'
+                                  : idx === currentStep
+                                    ? '50%'
+                                    : '0%',
+                            }}
+                            transition={{ duration: 0.5, ease: 'easeInOut' }}
+                          />
+                        </div>
                       )}
                     </div>
-                    <span
-                      className={`text-xs font-light transition-colors duration-300 ${
-                        isActive ? 'text-foreground' : 'text-muted-foreground'
-                      }`}
+                  );
+                })}
+              </div>
+
+              {/* Honeypot (hidden) */}
+              <div className="absolute left-[-9999px]" aria-hidden="true">
+                <input type="text" tabIndex={-1} autoComplete="off" {...register('honeypot')} />
+              </div>
+
+              {/* Form */}
+              <form onSubmit={handleSubmit(onSubmit)}>
+                <div className="bg-white border border-border/50 rounded-sm p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
+                  <AnimatePresence mode="wait" custom={direction}>
+                    {/* Step 1: Identity */}
+                    {currentStep === 0 && (
+                      <motion.div
+                        key="step1"
+                        custom={direction}
+                        variants={slideVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="space-y-5"
+                      >
+                        <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
+                          Étape 1 — Identité
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          {renderField('firstName', 'Prénom', 'text', 'Votre prénom')}
+                          {renderField('lastName', 'Nom', 'text', 'Votre nom')}
+                        </div>
+                        {renderField('email', 'Email', 'email', 'votre@email.com')}
+                        {renderField('phone', 'Téléphone', 'tel', '+33...', false)}
+                        {renderField('country', 'Pays de résidence', 'text', 'France')}
+                      </motion.div>
+                    )}
+
+                    {/* Step 2: Business Profile */}
+                    {currentStep === 1 && (
+                      <motion.div
+                        key="step2"
+                        custom={direction}
+                        variants={slideVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="space-y-5"
+                      >
+                        <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
+                          Étape 2 — Profil entrepreneurial
+                        </p>
+                        {renderField(
+                          'currentStatus',
+                          'Statut actuel',
+                          'text',
+                          '',
+                          true,
+                          'select',
+                          CURRENT_STATUS_OPTIONS
+                        )}
+                        {renderField(
+                          'businessActivity',
+                          'Description de votre activité',
+                          'text',
+                          'Décrivez brièvement votre activité et votre secteur...',
+                          true,
+                          'textarea'
+                        )}
+                        {renderField(
+                          'revenueRange',
+                          "Chiffre d'affaires annuel",
+                          'text',
+                          '',
+                          true,
+                          'select',
+                          REVENUE_RANGE_OPTIONS
+                        )}
+                        {renderField(
+                          'countriesOfOperation',
+                          "Pays d'opération",
+                          'text',
+                          'France, Luxembourg, Dubaï...',
+                          false
+                        )}
+                      </motion.div>
+                    )}
+
+                    {/* Step 3: Objectives */}
+                    {currentStep === 2 && (
+                      <motion.div
+                        key="step3"
+                        custom={direction}
+                        variants={slideVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="space-y-5"
+                      >
+                        <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
+                          Étape 3 — Objectifs
+                        </p>
+                        <div>
+                          <Label className="text-sm text-foreground/80 font-light">
+                            Vos objectifs <span className="text-gold ml-1">*</span>
+                          </Label>
+                          <p className="text-xs text-muted-foreground font-light mt-1 mb-3">
+                            Sélectionnez un ou plusieurs objectifs
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {OBJECTIVES_OPTIONS.map((obj) => {
+                              const isSelected = watchedObjectives.includes(obj);
+                              return (
+                                <button
+                                  key={obj}
+                                  type="button"
+                                  onClick={() => toggleObjective(obj)}
+                                  className={`flex items-center gap-3 px-4 py-3 rounded-sm border text-left text-sm font-light transition-all duration-200 ${
+                                    isSelected
+                                      ? 'border-gold/40 bg-gold-muted/30 text-foreground'
+                                      : 'border-border/40 bg-white text-muted-foreground hover:border-border hover:bg-secondary/30'
+                                  }`}
+                                >
+                                  <div
+                                    className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
+                                      isSelected
+                                        ? 'bg-gold border-gold'
+                                        : 'border-border'
+                                    }`}
+                                  >
+                                    {isSelected && (
+                                      <svg
+                                        className="w-3 h-3 text-white"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={3}
+                                      >
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                      </svg>
+                                    )}
+                                  </div>
+                                  {obj}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {errors.objectives && (
+                            <motion.p
+                              initial={{ opacity: 0, y: -4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className="text-xs text-destructive font-light mt-2"
+                            >
+                              {errors.objectives.message}
+                            </motion.p>
+                          )}
+                        </div>
+                        {renderField(
+                          'timeline',
+                          'Délai souhaité',
+                          'text',
+                          '',
+                          true,
+                          'select',
+                          TIMELINE_OPTIONS
+                        )}
+                      </motion.div>
+                    )}
+
+                    {/* Step 4: Message */}
+                    {currentStep === 3 && (
+                      <motion.div
+                        key="step4"
+                        custom={direction}
+                        variants={slideVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="space-y-5"
+                      >
+                        <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
+                          Étape 4 — Message
+                        </p>
+                        {renderField(
+                          'budgetRange',
+                          'Budget estimé',
+                          'text',
+                          '',
+                          false,
+                          'select',
+                          BUDGET_OPTIONS
+                        )}
+                        {renderField(
+                          'message',
+                          'Message complémentaire',
+                          'text',
+                          'Décrivez votre situation, vos enjeux ou posez vos questions...',
+                          false,
+                          'textarea'
+                        )}
+
+                        {/* Consent */}
+                        <div className="space-y-2 pt-2">
+                          <div className="flex items-start gap-3">
+                            <Checkbox
+                              id="consent"
+                              checked={!!watchedConsent}
+                              onCheckedChange={(checked) => {
+                                setValue('consent', checked === true as unknown as true, {
+                                  shouldValidate: true,
+                                });
+                              }}
+                              className="mt-0.5 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                            />
+                            <Label
+                              htmlFor="consent"
+                              className="text-xs text-muted-foreground font-light leading-relaxed cursor-pointer"
+                            >
+                              J&apos;accepte que mes données soient traitées dans le cadre de ma demande de
+                              contact, conformément à la{' '}
+                              <a
+                                href="#politique-confidentialite"
+                                className="text-gold hover:text-gold-light underline underline-offset-2"
+                              >
+                                politique de confidentialité
+                              </a>
+                              . <span className="text-gold">*</span>
+                            </Label>
+                          </div>
+                          {errors.consent && (
+                            <motion.p
+                              initial={{ opacity: 0, y: -4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className="text-xs text-destructive font-light ml-7"
+                            >
+                              {errors.consent.message}
+                            </motion.p>
+                          )}
+                        </div>
+
+                        {/* Submit */}
+                        <div className="pt-4">
+                          <Button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full btn-sweep bg-charcoal hover:bg-graphite text-white h-12 rounded-sm text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+                          >
+                            {isSubmitting ? (
+                              <span className="flex items-center gap-2">
+                                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                Envoi en cours...
+                              </span>
+                            ) : (
+                              <>
+                                <Send className="w-4 h-4" />
+                                Envoyer ma demande d&apos;audit
+                              </>
+                            )}
+                          </Button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Navigation buttons */}
+                <div className="flex items-center justify-between mt-6">
+                  {currentStep > 0 ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={goPrev}
+                      className="text-muted-foreground hover:text-foreground font-light gap-2"
                     >
-                      {step.label}
-                    </span>
-                  </div>
-                  {idx < STEPS.length - 1 && (
-                    <div
-                      className={`w-12 sm:w-20 h-[1px] mx-2 mt-[-18px] transition-colors duration-500 ${
-                        idx < currentStep ? 'bg-gold/40' : 'bg-border/50'
-                      }`}
-                    />
+                      <ChevronLeft className="w-4 h-4" />
+                      Précédent
+                    </Button>
+                  ) : (
+                    <div />
+                  )}
+
+                  {currentStep < 3 && (
+                    <Button
+                      type="button"
+                      onClick={goNext}
+                      className="bg-charcoal hover:bg-graphite text-white gap-2 rounded-sm text-sm font-medium transition-all duration-300"
+                    >
+                      Suivant
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
                   )}
                 </div>
-              );
-            })}
-          </div>
 
-          {/* Honeypot (hidden) */}
-          <div className="absolute left-[-9999px]" aria-hidden="true">
-            <input type="text" tabIndex={-1} autoComplete="off" {...register('honeypot')} />
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="bg-white border border-border/50 rounded-sm p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
-              <AnimatePresence mode="wait" custom={direction}>
-                {/* Step 1: Identity */}
-                {currentStep === 0 && (
-                  <motion.div
-                    key="step1"
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="space-y-5"
-                  >
-                    <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
-                      Étape 1 — Identité
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      {renderField('firstName', 'Prénom', 'text', 'Votre prénom')}
-                      {renderField('lastName', 'Nom', 'text', 'Votre nom')}
-                    </div>
-                    {renderField('email', 'Email', 'email', 'votre@email.com')}
-                    {renderField('phone', 'Téléphone', 'tel', '+33...', false)}
-                    {renderField('country', 'Pays de résidence', 'text', 'France')}
-                  </motion.div>
-                )}
-
-                {/* Step 2: Business Profile */}
-                {currentStep === 1 && (
-                  <motion.div
-                    key="step2"
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="space-y-5"
-                  >
-                    <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
-                      Étape 2 — Profil entrepreneurial
-                    </p>
-                    {renderField(
-                      'currentStatus',
-                      'Statut actuel',
-                      'text',
-                      '',
-                      true,
-                      'select',
-                      CURRENT_STATUS_OPTIONS
-                    )}
-                    {renderField(
-                      'businessActivity',
-                      'Description de votre activité',
-                      'text',
-                      'Décrivez brièvement votre activité et votre secteur...',
-                      true,
-                      'textarea'
-                    )}
-                    {renderField(
-                      'revenueRange',
-                      'Chiffre d\'affaires annuel',
-                      'text',
-                      '',
-                      true,
-                      'select',
-                      REVENUE_RANGE_OPTIONS
-                    )}
-                    {renderField(
-                      'countriesOfOperation',
-                      'Pays d\'opération',
-                      'text',
-                      'France, Luxembourg, Dubaï...',
-                      false
-                    )}
-                  </motion.div>
-                )}
-
-                {/* Step 3: Objectives */}
-                {currentStep === 2 && (
-                  <motion.div
-                    key="step3"
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="space-y-5"
-                  >
-                    <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
-                      Étape 3 — Objectifs
-                    </p>
-                    <div>
-                      <Label className="text-sm text-foreground/80 font-light">
-                        Vos objectifs <span className="text-gold ml-1">*</span>
-                      </Label>
-                      <p className="text-xs text-muted-foreground font-light mt-1 mb-3">
-                        Sélectionnez un ou plusieurs objectifs
-                      </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {OBJECTIVES_OPTIONS.map((obj) => {
-                          const isSelected = watchedObjectives.includes(obj);
-                          return (
-                            <button
-                              key={obj}
-                              type="button"
-                              onClick={() => toggleObjective(obj)}
-                              className={`flex items-center gap-3 px-4 py-3 rounded-sm border text-left text-sm font-light transition-all duration-200 ${
-                                isSelected
-                                  ? 'border-gold/40 bg-gold-muted/30 text-foreground'
-                                  : 'border-border/40 bg-white text-muted-foreground hover:border-border hover:bg-secondary/30'
-                              }`}
-                            >
-                              <div
-                                className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
-                                  isSelected
-                                    ? 'bg-gold border-gold'
-                                    : 'border-border'
-                                }`}
-                              >
-                                {isSelected && (
-                                  <svg
-                                    className="w-3 h-3 text-white"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={3}
-                                  >
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                  </svg>
-                                )}
-                              </div>
-                              {obj}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {errors.objectives && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-destructive font-light mt-2"
-                        >
-                          {errors.objectives.message}
-                        </motion.p>
-                      )}
-                    </div>
-                    {renderField(
-                      'timeline',
-                      'Délai souhaité',
-                      'text',
-                      '',
-                      true,
-                      'select',
-                      TIMELINE_OPTIONS
-                    )}
-                  </motion.div>
-                )}
-
-                {/* Step 4: Message */}
-                {currentStep === 3 && (
-                  <motion.div
-                    key="step4"
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="space-y-5"
-                  >
-                    <p className="text-gold text-xs tracking-[0.2em] uppercase mb-2">
-                      Étape 4 — Message
-                    </p>
-                    {renderField(
-                      'budgetRange',
-                      'Budget estimé',
-                      'text',
-                      '',
-                      false,
-                      'select',
-                      BUDGET_OPTIONS
-                    )}
-                    {renderField(
-                      'message',
-                      'Message complémentaire',
-                      'text',
-                      'Décrivez votre situation, vos enjeux ou posez vos questions...',
-                      false,
-                      'textarea'
-                    )}
-
-                    {/* Consent */}
-                    <div className="space-y-2 pt-2">
-                      <div className="flex items-start gap-3">
-                        <Checkbox
-                          id="consent"
-                          checked={!!watchedConsent}
-                          onCheckedChange={(checked) => {
-                            setValue('consent', checked === true as unknown as true, {
-                              shouldValidate: true,
-                            });
-                          }}
-                          className="mt-0.5 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
-                        />
-                        <Label
-                          htmlFor="consent"
-                          className="text-xs text-muted-foreground font-light leading-relaxed cursor-pointer"
-                        >
-                          J&apos;accepte que mes données soient traitées dans le cadre de ma demande de
-                          contact, conformément à la{' '}
-                          <a
-                            href="#politique-confidentialite"
-                            className="text-gold hover:text-gold-light underline underline-offset-2"
-                          >
-                            politique de confidentialité
-                          </a>
-                          . <span className="text-gold">*</span>
-                        </Label>
-                      </div>
-                      {errors.consent && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-destructive font-light ml-7"
-                        >
-                          {errors.consent.message}
-                        </motion.p>
-                      )}
-                    </div>
-
-                    {/* Submit */}
-                    <div className="pt-4">
-                      <Button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full btn-sweep bg-charcoal hover:bg-graphite text-white h-12 rounded-sm text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
-                      >
-                        {isSubmitting ? (
-                          <span className="flex items-center gap-2">
-                            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                            Envoi en cours...
-                          </span>
-                        ) : (
-                          <>
-                            <Send className="w-4 h-4" />
-                            Envoyer ma demande d&apos;audit
-                          </>
-                        )}
-                      </Button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                {/* Privacy note */}
+                <div className="flex items-center justify-center gap-2 mt-6 text-muted-foreground/60">
+                  <Shield className="w-3.5 h-3.5" />
+                  <p className="text-xs font-light">
+                    Vos données sont traitées conformément à notre politique de confidentialité.
+                  </p>
+                </div>
+              </form>
             </div>
 
-            {/* Navigation buttons */}
-            <div className="flex items-center justify-between mt-6">
-              {currentStep > 0 ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={goPrev}
-                  className="text-muted-foreground hover:text-foreground font-light gap-2"
+            {/* ===== RIGHT SIDEBAR: Gold decorative element + info ===== */}
+            <div className="hidden lg:flex lg:col-span-2 flex-col items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="relative"
+              >
+                {/* Concentric gold circles SVG */}
+                <svg
+                  width="240"
+                  height="240"
+                  viewBox="0 0 240 240"
+                  fill="none"
+                  className="opacity-40"
                 >
-                  <ChevronLeft className="w-4 h-4" />
-                  Précédent
-                </Button>
-              ) : (
-                <div />
-              )}
+                  <circle cx="120" cy="120" r="118" stroke="#B5892E" strokeWidth="0.5" />
+                  <circle cx="120" cy="120" r="100" stroke="#B5892E" strokeWidth="0.5" />
+                  <circle cx="120" cy="120" r="80" stroke="#B5892E" strokeWidth="1" />
+                  <circle cx="120" cy="120" r="55" stroke="#B5892E" strokeWidth="0.5" />
+                  <circle cx="120" cy="120" r="30" stroke="#B5892E" strokeWidth="0.5" />
+                  <circle cx="120" cy="120" r="6" fill="#B5892E" opacity="0.5" />
+                  {/* Gold dots on the main circle */}
+                  <circle cx="120" cy="2" r="3" fill="#B5892E" opacity="0.6" />
+                  <circle cx="238" cy="120" r="3" fill="#B5892E" opacity="0.6" />
+                  <circle cx="120" cy="238" r="3" fill="#B5892E" opacity="0.6" />
+                  <circle cx="2" cy="120" r="3" fill="#B5892E" opacity="0.6" />
+                </svg>
+              </motion.div>
 
-              {currentStep < 3 && (
-                <Button
-                  type="button"
-                  onClick={goNext}
-                  className="bg-charcoal hover:bg-graphite text-white gap-2 rounded-sm text-sm font-medium transition-all duration-300"
-                >
-                  Suivant
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              )}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+                className="mt-8 text-center"
+              >
+                <p className="text-gold text-xs tracking-[0.2em] uppercase mb-3">
+                  Confidentiel
+                </p>
+                <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-[200px]">
+                  Vos informations sont protégées et ne seront jamais partagées avec des tiers.
+                </p>
+              </motion.div>
             </div>
-
-            {/* Trust badge */}
-            <div className="flex items-center justify-center gap-2 mt-8 text-muted-foreground/60">
-              <Shield className="w-3.5 h-3.5" />
-              <p className="text-xs font-light">
-                Vos données sont protégées et ne seront jamais partagées avec des tiers.
-              </p>
-            </div>
-          </form>
+          </div>
         </div>
       </section>
     </div>

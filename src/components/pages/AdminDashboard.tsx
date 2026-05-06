@@ -23,7 +23,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   LayoutDashboard, Users, FileText, Briefcase, LogOut, Plus, Download,
   Eye, Edit, Trash2, Save, X, TrendingUp, Calendar, Target, BarChart3,
-  ChevronRight, Send, ArrowLeft,
+  ChevronRight, Send, ArrowLeft, ArrowUpRight, Clock, Activity,
 } from 'lucide-react';
 import AdminLoginPage from './AdminLoginPage';
 
@@ -107,6 +107,22 @@ interface DashboardStats {
   leadsByStatus: { status: string; count: number }[];
   mostCommonObjectives: { name: string; count: number }[];
   recentLeads: Lead[];
+}
+
+// ============ HELPERS ============
+function formatRelativeTime(dateStr: string): string {
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return "À l'instant";
+  if (diffMins < 60) return `Il y a ${diffMins} min`;
+  if (diffHours < 24) return `Il y a ${diffHours}h`;
+  if (diffDays < 7) return `Il y a ${diffDays}j`;
+  return date.toLocaleDateString('fr-FR');
 }
 
 // ============ ADMIN DASHBOARD ============
@@ -412,11 +428,22 @@ export default function AdminDashboard() {
 
       {/* Sidebar */}
       <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#161616] border-r border-zinc-800 flex flex-col transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+        {/* Gold accent line at top */}
+        <div className="h-[2px] bg-gradient-to-r from-[#C9A96E] via-[#E9D5A0] to-[#C9A96E]" />
+
+        {/* Logo */}
         <div className="p-6 border-b border-zinc-800">
-          <h1 className="text-lg font-light text-white tracking-wide">
-            OPTIMISE <span className="text-[#C9A96E] font-medium">Strategy</span>
-          </h1>
-          <p className="text-[10px] text-zinc-500 mt-1 tracking-[0.2em] uppercase">Administration</p>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#C9A96E]/10 border border-[#C9A96E]/30 flex items-center justify-center">
+              <span className="font-serif text-sm font-bold text-[#C9A96E]">O</span>
+            </div>
+            <div>
+              <h1 className="text-lg font-light text-white tracking-wide">
+                OPTIMISE <span className="text-[#C9A96E] font-medium">Strategy</span>
+              </h1>
+              <p className="text-[10px] text-zinc-500 tracking-[0.2em] uppercase">Administration</p>
+            </div>
+          </div>
         </div>
 
         <nav className="flex-1 p-4 space-y-1">
@@ -429,12 +456,12 @@ export default function AdminDashboard() {
                 onClick={() => handleSectionChange(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 ${
                   isActive
-                    ? 'bg-[#C9A96E]/10 text-[#C9A96E] border border-[#C9A96E]/20'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-transparent'
+                    ? 'bg-[#C9A96E]/10 text-[#C9A96E] border border-[#C9A96E]/20 border-l-2 border-l-[#C9A96E]'
+                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-transparent border-l-2 border-l-transparent'
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                {item.label}
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#C9A96E]' : ''}`} />
+                <span className={isActive ? 'font-medium' : ''}>{item.label}</span>
                 {isActive && <ChevronRight className="w-3 h-3 ml-auto" />}
               </button>
             );
@@ -584,7 +611,10 @@ export default function AdminDashboard() {
                   <Card className="bg-[#222222] border-zinc-800">
                     <CardHeader>
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-white">Leads récents</CardTitle>
+                        <CardTitle className="text-white flex items-center gap-2">
+                          <Users className="w-4 h-4 text-[#C9A96E]" />
+                          Leads récents
+                        </CardTitle>
                         <Button variant="ghost" size="sm" className="text-[#C9A96E] hover:text-[#C9A96E] hover:bg-[#C9A96E]/10" onClick={() => handleSectionChange('leads')}>
                           Voir tout <ChevronRight className="w-3 h-3 ml-1" />
                         </Button>
@@ -623,6 +653,55 @@ export default function AdminDashboard() {
                       )}
                     </CardContent>
                   </Card>
+
+                  {/* Dernières activités (Recent Activity) */}
+                  <Card className="bg-[#222222] border-zinc-800">
+                    <CardHeader>
+                      <CardTitle className="text-white flex items-center gap-2">
+                        <Activity className="w-4 h-4 text-[#C9A96E]" />
+                        Dernières activités
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {stats.recentLeads.length === 0 ? (
+                        <p className="text-zinc-500 text-sm py-8 text-center">Aucune activité récente</p>
+                      ) : (
+                        <div className="space-y-3">
+                          {stats.recentLeads.slice(0, 5).map(lead => (
+                            <div key={lead.id} className="flex items-start gap-3 group">
+                              <div className="flex flex-col items-center mt-1">
+                                <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${
+                                  lead.status === 'Client' ? 'bg-[#C9A96E]' :
+                                  lead.status === 'Nouveau' ? 'bg-blue-400' :
+                                  lead.status === 'Refusé' ? 'bg-red-400' :
+                                  'bg-emerald-400'
+                                }`} />
+                                <div className="w-px h-8 bg-zinc-800 mt-1" />
+                              </div>
+                              <div className="flex-1 min-w-0 -mt-0.5">
+                                <p className="text-sm text-zinc-300 group-hover:text-white transition-colors">
+                                  <span className="font-medium">{lead.firstName} {lead.lastName}</span>
+                                  <span className="text-zinc-500"> — </span>
+                                  <span className="text-zinc-400">{lead.status}</span>
+                                </p>
+                                <div className="flex items-center gap-2 mt-1">
+                                  <Clock className="w-3 h-3 text-zinc-600" />
+                                  <span className="text-[11px] text-zinc-500">
+                                    {formatRelativeTime(lead.createdAt)}
+                                  </span>
+                                  <span className="text-[11px] text-zinc-600">•</span>
+                                  <span className="text-[11px] text-zinc-500">{lead.email}</span>
+                                </div>
+                              </div>
+                              <Button variant="ghost" size="icon" className="h-7 w-7 text-zinc-600 hover:text-[#C9A96E] hover:bg-[#C9A96E]/10 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => fetchLeadDetail(lead.id)}>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
                 </div>
               )}
 
@@ -644,9 +723,12 @@ export default function AdminDashboard() {
                       </Select>
                       <span className="text-sm text-zinc-500">{leads.length} leads</span>
                     </div>
-                    <Button variant="outline" size="sm" className="border-[#C9A96E]/30 text-[#C9A96E] hover:bg-[#C9A96E]/10" onClick={exportLeadsCSV}>
-                      <Download className="w-4 h-4 mr-1" /> Exporter CSV
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button variant="outline" size="sm" className="border-[#C9A96E]/30 text-[#C9A96E] hover:bg-[#C9A96E]/10" onClick={exportLeadsCSV}>
+                        <Download className="w-4 h-4 mr-1" /> Exporter CSV
+                      </Button>
+                      <span className="text-xs text-zinc-600 hidden sm:block">Exporte tous les leads filtrés en CSV</span>
+                    </div>
                   </div>
 
                   {/* Pipeline visualization */}
@@ -690,11 +772,11 @@ export default function AdminDashboard() {
                                 </TableCell>
                               </TableRow>
                             ) : (
-                              leads.map(lead => {
+                              leads.map((lead, idx) => {
                                 let parsedObjectives: string[] = [];
                                 try { parsedObjectives = JSON.parse(lead.objectives); } catch { /* empty */ }
                                 return (
-                                  <TableRow key={lead.id} className="border-zinc-800 hover:bg-zinc-800/30">
+                                  <TableRow key={lead.id} className={`border-zinc-800 hover:bg-zinc-800/30 cursor-pointer ${idx % 2 === 0 ? 'bg-[#1e1e1e]' : 'bg-[#222222]'}`}>
                                     <TableCell className="text-zinc-400 text-xs">
                                       {new Date(lead.createdAt).toLocaleDateString('fr-FR')}
                                     </TableCell>
@@ -703,16 +785,10 @@ export default function AdminDashboard() {
                                     </TableCell>
                                     <TableCell className="text-zinc-400 hidden md:table-cell">{lead.email}</TableCell>
                                     <TableCell>
-                                      <Select value={lead.status} onValueChange={(v) => handleLeadStatusChange(lead.id, v)}>
-                                        <SelectTrigger size="sm" className={`w-32 h-7 text-xs border-transparent ${STATUS_COLORS[lead.status] || ''}`}>
-                                          <SelectValue />
-                                        </SelectTrigger>
-                                        <SelectContent className="bg-[#2a2a2a] border-zinc-700">
-                                          {LEAD_STATUSES.map(s => (
-                                            <SelectItem key={s} value={s}>{s}</SelectItem>
-                                          ))}
-                                        </SelectContent>
-                                      </Select>
+                                      <Badge variant="outline" className={`text-[11px] px-2 py-0.5 ${STATUS_COLORS[lead.status] || 'border-zinc-700 text-zinc-400'}`}>
+                                        {lead.status === 'Client' && <span className="mr-1">★</span>}
+                                        {lead.status}
+                                      </Badge>
                                     </TableCell>
                                     <TableCell className="hidden lg:table-cell">
                                       <div className="flex flex-wrap gap-1 max-w-[200px]">
@@ -729,9 +805,21 @@ export default function AdminDashboard() {
                                       </div>
                                     </TableCell>
                                     <TableCell className="text-right">
-                                      <Button variant="ghost" size="icon" className="h-7 w-7 text-zinc-400 hover:text-[#C9A96E] hover:bg-[#C9A96E]/10" onClick={() => fetchLeadDetail(lead.id)}>
-                                        <Eye className="w-3.5 h-3.5" />
-                                      </Button>
+                                      <div className="flex items-center justify-end gap-1">
+                                        <Select value={lead.status} onValueChange={(v) => handleLeadStatusChange(lead.id, v)}>
+                                          <SelectTrigger size="sm" className={`w-28 h-7 text-[10px] border-zinc-700 bg-[#1a1a1a] text-zinc-300 ${STATUS_COLORS[lead.status] || ''}`}>
+                                            <SelectValue />
+                                          </SelectTrigger>
+                                          <SelectContent className="bg-[#2a2a2a] border-zinc-700">
+                                            {LEAD_STATUSES.map(s => (
+                                              <SelectItem key={s} value={s}>{s}</SelectItem>
+                                            ))}
+                                          </SelectContent>
+                                        </Select>
+                                        <Button variant="ghost" size="icon" className="h-7 w-7 text-zinc-400 hover:text-[#C9A96E] hover:bg-[#C9A96E]/10" onClick={() => fetchLeadDetail(lead.id)}>
+                                          <Eye className="w-3.5 h-3.5" />
+                                        </Button>
+                                      </div>
                                     </TableCell>
                                   </TableRow>
                                 );
@@ -987,7 +1075,7 @@ export default function AdminDashboard() {
             </div>
             <div className="space-y-2">
               <Label className="text-zinc-400 text-sm">Contenu</Label>
-              <Textarea value={blogForm.content} onChange={e => setBlogForm({ ...blogForm, content: e.target.value })} className="bg-[#1a1a1a] border-zinc-700 text-white min-h-[200px]" placeholder="Contenu complet (Markdown supporté)" />
+              <Textarea value={blogForm.content} onChange={e => setBlogForm({ ...blogForm, content: e.target.value })} className="bg-[#1a1a1a] border-zinc-700 text-white min-h-[320px] font-mono text-sm" placeholder="Contenu complet (Markdown supporté)" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -1100,7 +1188,7 @@ function StatCard({ title, value, icon, color, subtitle }: {
   title: string; value: string | number; icon: React.ReactNode; color: string; subtitle?: string;
 }) {
   return (
-    <Card className="bg-[#222222] border-zinc-800">
+    <Card className="bg-[#222222] border border-zinc-800 hover:border-[#C9A96E]/20 transition-colors duration-300">
       <CardContent className="p-5">
         <div className="flex items-start justify-between">
           <div>
@@ -1108,7 +1196,7 @@ function StatCard({ title, value, icon, color, subtitle }: {
             <p className="text-2xl font-bold text-white mt-1">{value}</p>
             {subtitle && <p className="text-xs text-zinc-500 mt-1">{subtitle}</p>}
           </div>
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${color}15`, color }}>
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center border" style={{ backgroundColor: `${color}15`, color, borderColor: `${color}30` }}>
             {icon}
           </div>
         </div>

@@ -25,6 +25,7 @@ import {
   Check,
   ChevronRight,
   ChevronDown,
+  X,
 } from 'lucide-react';
 import {
   SERVICES,
@@ -83,6 +84,16 @@ const staggerContainer = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };
+
+// ───────────────────────────────────────────────────────────
+// Key Figures data
+// ───────────────────────────────────────────────────────────
+const KEY_FIGURES = [
+  { value: 20, suffix: '+', label: "Années d'expertise" },
+  { value: 500, suffix: '+', label: 'Structures créées' },
+  { value: 12, suffix: '', label: 'Juridictions couvertes' },
+  { value: 24, suffix: ' mois', label: 'Accompagnement minimum' },
+];
 
 // ───────────────────────────────────────────────────────────
 // Counter animation hook
@@ -377,6 +388,79 @@ function TrustBar() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+// ───────────────────────────────────────────────────────────
+// KEY FIGURES SECTION
+// ───────────────────────────────────────────────────────────
+function KeyFiguresSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-60px' });
+
+  return (
+    <section className="relative overflow-hidden bg-charcoal py-20 md:py-28">
+      {/* Subtle gold decorative circle in background */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="h-[200px] w-[200px] rounded-full border border-gold/[0.07] md:h-[400px] md:w-[400px]" />
+        <div className="absolute left-1/2 top-1/2 h-[120px] w-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/[0.05] md:h-[260px] md:w-[260px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          variants={staggerContainer}
+          className="grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-y-0"
+        >
+          {KEY_FIGURES.map((fig, i) => (
+            <KeyFigureItem key={fig.label} fig={fig} index={i} isInView={isInView} />
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function KeyFigureItem({
+  fig,
+  index,
+  isInView,
+}: {
+  fig: (typeof KEY_FIGURES)[0];
+  index: number;
+  isInView: boolean;
+}) {
+  const displayedValue = useCounter(fig.value, 2, isInView);
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      custom={index}
+      className="relative flex flex-col items-center justify-center px-4 py-4 text-center"
+    >
+      {/* Vertical separator on desktop (not first, not after 2nd on mobile) */}
+      {index > 0 && index < 4 && (
+        <div className="pointer-events-none absolute left-0 top-1/2 hidden h-16 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-gold/30 to-transparent md:block" />
+      )}
+
+      {/* Horizontal separator on mobile (not on last) */}
+      {index < 3 && (
+        <div className="pointer-events-none absolute bottom-0 left-1/2 h-px w-16 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent md:hidden" />
+      )}
+
+      {/* Number with gold gradient */}
+      <span className="text-gold-gradient font-serif text-5xl font-light tracking-tight md:text-6xl">
+        {displayedValue}
+        <span className="font-serif text-4xl font-light md:text-5xl">{fig.suffix}</span>
+      </span>
+
+      {/* Label */}
+      <span className="mt-3 text-xs font-medium uppercase tracking-[0.15em] text-white/50 md:text-sm">
+        {fig.label}
+      </span>
+    </motion.div>
   );
 }
 
@@ -857,6 +941,113 @@ function TrustModuleCard({
 }
 
 // ───────────────────────────────────────────────────────────
+// COMPARISON SECTION
+// ───────────────────────────────────────────────────────────
+const COMPARISON_OPTIMISE = [
+  'Partenaire stratégique, pas simple prestataire',
+  'Vision fiscale + juridique + business transversale',
+  'Accompagnement long terme (24 mois minimum)',
+  'Conformité prioritaire, pas offshore par défaut',
+  'Architecture cohérente et évolutive',
+  'Un seul interlocuteur dédié',
+];
+
+const COMPARISON_CLASSIC = [
+  'Prestataire de formalités',
+  'Vision cloisonnée (fiscaliste, juriste, comptable)',
+  'Mission ponctuelle',
+  'Solutions génériques ou offshore standard',
+  'Structure figée',
+  'Multiples interlocuteurs',
+];
+
+function ComparisonSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+
+  return (
+    <section className="relative py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          label="Notre différence"
+          title="Pourquoi OPTIMISE Strategy"
+        />
+
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          variants={staggerContainer}
+          className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2"
+        >
+          {/* OPTIMISE Strategy column */}
+          <motion.div
+            variants={fadeUp}
+            custom={0}
+            className="rounded-xl border border-gold/20 bg-gold/[0.04] p-6 md:p-8"
+          >
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/15">
+                <Check className="h-5 w-5 text-gold" />
+              </div>
+              <h3 className="font-serif text-lg font-medium text-foreground">
+                OPTIMISE Strategy
+              </h3>
+            </div>
+            <ul className="space-y-4">
+              {COMPARISON_OPTIMISE.map((item, i) => (
+                <motion.li
+                  key={item}
+                  variants={fadeUp}
+                  custom={i + 1}
+                  className="flex items-start gap-3"
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <span className="text-sm leading-relaxed text-foreground/80">
+                    {item}
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Classic approach column */}
+          <motion.div
+            variants={fadeUp}
+            custom={0}
+            className="rounded-xl border border-border/40 bg-muted/50 p-6 md:p-8"
+          >
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
+                <X className="h-5 w-5 text-muted-foreground/60" />
+              </div>
+              <h3 className="font-serif text-lg font-medium text-muted-foreground">
+                Approche classique
+              </h3>
+            </div>
+            <ul className="space-y-4">
+              {COMPARISON_CLASSIC.map((item, i) => (
+                <motion.li
+                  key={item}
+                  variants={fadeUp}
+                  custom={i + 1}
+                  className="flex items-start gap-3"
+                >
+                  <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/40" />
+                  <span className="text-sm leading-relaxed text-muted-foreground/60">
+                    {item}
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// ───────────────────────────────────────────────────────────
 // 8. CASE STUDIES PREVIEW
 // ───────────────────────────────────────────────────────────
 function CaseStudiesPreviewSection() {
@@ -1102,11 +1293,13 @@ export default function HomePage() {
     <main className="min-h-screen">
       <HeroSection />
       <TrustBar />
+      <KeyFiguresSection />
       <PositioningSection />
       <ServicesSection />
       <MethodPreviewSection />
       <InternationalPreviewSection />
       <TrustCredibilitySection />
+      <ComparisonSection />
       <CaseStudiesPreviewSection />
       <OffersPreviewSection />
       <FinalCTASection />

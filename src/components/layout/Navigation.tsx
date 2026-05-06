@@ -20,6 +20,7 @@ import { useRouter } from '@/lib/router';
 import { NAV_ITEMS, MEGA_MENU_SERVICES } from '@/lib/constants';
 import { LogoMark } from '@/components/luxury/LogoMark';
 import { cn } from '@/lib/utils';
+import { SearchOverlay, useSearchToggle, useSearchKeyboardShortcut } from './SearchOverlay';
 
 const megaMenuIcons: Record<string, LucideIcon> = {
   Building2,
@@ -39,6 +40,10 @@ export function Navigation() {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const megaMenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
+  const { toggle: toggleSearch } = useSearchToggle();
+
+  // Register global keyboard shortcut
+  useSearchKeyboardShortcut();
 
   // Scroll detection
   useEffect(() => {
@@ -166,8 +171,19 @@ export function Navigation() {
               ))}
             </nav>
 
-            {/* Desktop CTA + Mobile Toggle */}
+            {/* Desktop Search + CTA + Mobile Toggle */}
             <div className="flex items-center gap-3">
+              {/* Search button (desktop only) */}
+              <button
+                onClick={toggleSearch}
+                className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-sm text-graphite hover:text-gold transition-colors duration-200"
+                aria-label="Rechercher"
+              >
+                <Search className="w-4 h-4" />
+                <span className="text-xs font-sans text-zinc-400">Rechercher</span>
+                <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-zinc-100 rounded border border-zinc-200 leading-none">⌘K</kbd>
+              </button>
+
               <button
                 onClick={() => handleNavigate('contact')}
                 className={cn(
@@ -349,6 +365,9 @@ export function Navigation() {
           </>
         )}
       </AnimatePresence>
+
+      {/* Search Overlay */}
+      <SearchOverlay />
 
       {/* Spacer for fixed header */}
       <div className="h-[calc(4rem+1px)] sm:h-[calc(5rem+1px)]" />

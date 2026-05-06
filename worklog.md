@@ -259,3 +259,123 @@ Stage Summary:
 8. **Add unit tests** for API routes and components
 9. **Optimize bundle size** by tree-shaking unused lucide-react icons
 10. **Add i18n support** (currently French-only)
+
+---
+Task ID: 4-c
+Agent: full-stack-developer
+Task: Search overlay, navigation search button, admin dashboard improvements, page skeleton
+
+Work Log:
+- Created SearchOverlay.tsx with SearchProvider context, useSearchToggle hook, useSearchKeyboardShortcut hook
+- Full-screen overlay with dark charcoal bg (80% opacity), gold-accented search input
+- Static search index built from SERVICES, BLOG_POSTS, and NAV_ITEMS constants
+- Keyboard navigation (arrows, Enter, Escape), Cmd+K/Ctrl+K shortcut
+- Uses framer-motion AnimatePresence for smooth open/close animations
+- Inner component remounts on open via key prop to get clean state
+- Added search button to Navigation.tsx desktop nav with keyboard shortcut hint
+- Wrapped app in SearchProvider in page.tsx
+- Improved Admin Dashboard: gold gradient accent line at sidebar top, logo, gold active borders
+- Enhanced stat cards with hover gold borders and bordered icon containers
+- Alternating row backgrounds on leads table, gold status badges
+- Added "Dernières activités" section with timeline and relative timestamps
+- Added export functionality description text next to CSV button
+- Increased blog content textarea height with monospace font
+- Created PageSkeleton.tsx premium loading skeleton
+- Updated page.tsx Suspense fallback to use PageSkeleton
+
+Stage Summary:
+- 0 ESLint errors (1 pre-existing warning about fonts)
+- Search overlay fully functional with keyboard shortcuts
+- Admin dashboard visually improved with gold premium accents
+- Page transitions show premium skeleton loader
+
+---
+Task ID: 4-a
+Agent: full-stack-developer
+Task: Add Key Figures stats section and Comparison section to Homepage
+
+Work Log:
+- Added X icon to lucide-react imports
+- Added KEY_FIGURES constant with 4 premium metrics (20+ years, 500+ structures, 12 jurisdictions, 24 months)
+- Created KeyFiguresSection component: dark charcoal background, 2x2 mobile / 4-col desktop grid, animated counter numbers with gold gradient, thin gold separators (vertical on desktop, horizontal on mobile), decorative gold circles in background, stagger entrance animation
+- Created KeyFigureItem sub-component using existing useCounter hook for animated number counting
+- Created ComparisonSection component: "Pourquoi OPTIMISE Strategy" two-column layout
+  - Left column (OPTIMISE Strategy): gold checkmarks, gold-tinted background, 6 differentiators
+  - Right column (Approche classique): gray X marks, muted background, 6 typical provider limitations
+- Positioned KeyFiguresSection after TrustBar and before PositioningSection
+- Positioned ComparisonSection after TrustCredibilitySection and before CaseStudiesPreviewSection
+- Updated HomePage export to include both new sections
+- Ran ESLint: 0 errors (1 pre-existing warning)
+
+Stage Summary:
+- 2 new homepage sections with premium editorial styling
+- Key Figures: animated counters, gold gradient text, responsive separators, magazine-style layout
+- Comparison: side-by-side OPTIMISE vs. classique with clear visual hierarchy
+- All animations use framer-motion with existing helpers (fadeUp, staggerContainer, useCounter)
+- Dev server compiles and serves HTTP 200 successfully
+
+---
+Task ID: 4-b
+Agent: full-stack-developer
+Task: Improve 5 sub-pages with premium design enhancements
+
+Work Log:
+
+**AboutPage.tsx:**
+- Redesigned hero banner: larger serif heading (5xl/6xl/7xl), decorative gold circle motif (3 concentric circles on right), extended padding (pt-40 pb-28)
+- Added "Nos chiffres" section with 4 key stats in gold gradient text: "Depuis 2004", "500+", "12", "24 mois" with icons in gold circles
+- Added "Notre engagement" section: gold left border, decorative gold dot, italic serif quote, OPTIMISE Strategy signature
+- Enhanced expertise cards with numbered prefixes (01-06), watermark numbers, gold border icon containers with monospace numbers
+- Added CTA section with decorative corner circles, gold accent, "Réserver un audit stratégique" button with btn-sweep
+- Improved overall spacing with editorial dividers between sections
+- Removed unused imports (TrendingUp)
+
+**ServicesPage.tsx:**
+- Added gold decorative circles to hero
+- Added intro paragraph below hero: editorial description of the transversal approach
+- Redesigned service cards: editorial layout with larger padding (p-8/p-10), numbered prefixes (01-08), watermark numbers, full service description + "who" field visible, gold accent bar on hover (scale-x animation)
+- Added "Processus commun" sidebar section: 2-column layout (2/5 heading + 3/5 steps), sticky sidebar with gold concentric circles SVG, all 6 METHODOLOGY_STEPS with timeline connector (gold circles + gradient lines)
+- Used animated-underline class for "En savoir plus" links
+- Improved hover effects with top gold accent bar animation
+
+**BlogPage.tsx:**
+- Added gold decorative circles to hero
+- Created featured article card: full-width, 2-column layout (charcoal panel + content), category badge, initial letter decorative element, reading time
+- Featured article shows first/latest post prominently, remaining posts in 3-column grid
+- Added reading time estimation (~200 words/min in French) with Clock icon on all cards
+- Added gold left border accent (border-l-2 border-l-gold) on category badges
+- Redesigned category filter tabs: gold underline indicator (layoutId animation) instead of background pill
+- Added "Lire l'article →" with animated-underline class and arrow animation
+
+**ContactPage.tsx:**
+- Added trust indicators section above form: 4 badges in 2x2 grid with Check icons in gold circles (Audit confidentiel, Réponse 24h, Interlocuteur dédié, Accompagnement personnalisé)
+- Added gold decorative circles to hero
+- Made step indicator more premium: larger circles (w-11), gold progress line with motion animation (50% on active, 100% on completed), active step scales up with gold shadow
+- Changed form layout to 2-column with sidebar (3/5 form + 2/5 decorative)
+- Added decorative gold concentric circles SVG on right sidebar
+- Added privacy note below form: "Vos données sont traitées conformément à notre politique de confidentialité."
+- Made form inputs more premium: lighter border (border/40), hover:border-border transition
+
+**MethodologyPage.tsx:**
+- Enhanced step numbers: larger gold circles (w-16/72px), bolder serif numbers (2xl/28px)
+- Added animated gold dot traveling down the timeline connector between steps
+- Added "Engagement" section at bottom: gold-bordered card with 4 commitment items (Conformité, Interlocuteur unique, 24 mois, Transparence), decorative corner circles, gold accent line at top, gold-bordered quote
+- Enhanced CTA section with decorative circles, gold divider, "btn-sweep" button
+- Used animated-underline on "Voir les détails" buttons
+
+**SearchOverlay.tsx (bonus fix):**
+- Fixed pre-existing ESLint error (react-hooks/set-state-in-effect): refactored into SearchOverlayInner + SearchOverlay wrapper pattern, removing setState from useEffect body
+- Inner component remounts on each open, naturally resetting query and activeIndex state
+
+- Ran ESLint: 0 errors, 1 pre-existing warning (custom font in layout.tsx)
+- Dev server compiles and serves HTTP 200 successfully
+
+Stage Summary:
+- 5 pages significantly enhanced with premium editorial design
+- Consistent use of gold gradient text, decorative circles, editorial dividers
+- Featured article pattern on blog page with reading time estimates
+- Trust indicators on contact page for conversion optimization
+- Engagement section on methodology page for credibility
+- SearchOverlay refactored for React 19 compliance
+- All animations use framer-motion with staggered entrance effects
+- Zero lint errors across entire project

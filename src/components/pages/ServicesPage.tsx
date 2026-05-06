@@ -12,8 +12,9 @@ import {
   TrendingUp,
   ArrowRight,
   type LucideIcon,
+  CheckCircle2,
 } from 'lucide-react';
-import { SERVICES } from '@/lib/constants';
+import { SERVICES, METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -37,6 +38,9 @@ function PageHero({
   return (
     <section className="relative py-24 sm:py-32 text-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 to-transparent pointer-events-none" />
+      {/* Decorative gold circles */}
+      <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full border border-gold/10 hidden lg:block" />
+      <div className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full border border-gold/[0.07] hidden lg:block" />
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -46,10 +50,10 @@ function PageHero({
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight">
             {title}
           </h1>
+          <div className="mt-6 mx-auto w-24 h-px bg-gold" />
           <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
             {subtitle}
           </p>
-          <div className="mt-8 mx-auto w-24 h-px bg-gold" />
         </motion.div>
       </div>
     </section>
@@ -61,8 +65,8 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.2,
+      staggerChildren: 0.06,
+      delayChildren: 0.1,
     },
   },
 };
@@ -86,19 +90,37 @@ export default function ServicesPage() {
         subtitle="Des solutions stratégiques complètes pour entrepreneurs ambitieux"
       />
 
-      {/* Services Grid */}
-      <section className="py-24">
+      {/* Intro paragraph */}
+      <section className="pb-8">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-muted-foreground text-base sm:text-lg font-light leading-relaxed"
+          >
+            Chaque prestation est conduite selon la même exigence de rigueur et
+            de conformité. Notre approche transversale intègre les dimensions
+            fiscales, juridiques et business pour des résultats concrets et
+            pérennes.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Services Grid — Editorial layout */}
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
           >
-            {SERVICES.map((service) => {
+            {SERVICES.map((service, idx) => {
               const IconComponent = ICON_MAP[service.icon] || Building2;
+              const number = String(idx + 1).padStart(2, '0');
               return (
-                <motion.div
+                <motion.article
                   key={service.slug}
                   variants={itemVariants}
                   onClick={() => navigate(`services/${service.slug}`)}
@@ -110,37 +132,143 @@ export default function ServicesPage() {
                       navigate(`services/${service.slug}`);
                     }
                   }}
-                  className="group relative bg-card border border-border rounded-xl p-8 cursor-pointer card-gold-glow transition-all duration-300 hover:-translate-y-1"
+                  className="group relative bg-card border border-border/60 rounded-sm p-8 sm:p-10 cursor-pointer card-gold-glow transition-all duration-300 hover:-translate-y-1 overflow-hidden"
                 >
-                  {/* Icon */}
-                  <div className="flex items-start gap-5">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-lg bg-gold-muted/60 flex items-center justify-center">
-                      <IconComponent className="w-6 h-6 text-gold" />
+                  {/* Number watermark */}
+                  <span className="absolute top-6 right-6 font-serif text-6xl font-bold text-gold/[0.05] leading-none select-none">
+                    {number}
+                  </span>
+
+                  <div className="relative">
+                    {/* Icon + number row */}
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="flex-shrink-0 w-14 h-14 rounded-full border border-gold/20 bg-gold-muted/40 flex items-center justify-center group-hover:border-gold/40 group-hover:bg-gold/10 transition-all duration-300">
+                        <IconComponent className="w-6 h-6 text-gold" />
+                      </div>
+                      <div>
+                        <span className="text-gold text-xs font-mono tracking-widest block mb-0.5">
+                          {number}
+                        </span>
+                        <span className="text-xs text-gold font-medium">
+                          {service.subtitle}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground group-hover:text-gold transition-colors duration-300">
-                        {service.title}
-                      </h3>
-                      <p className="text-sm text-gold font-medium mt-0.5">
-                        {service.subtitle}
-                      </p>
+
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground group-hover:text-gold transition-colors duration-300 mb-4">
+                      {service.title}
+                    </h3>
+
+                    {/* Longer editorial description */}
+                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-3 font-light">
+                      {service.shortDescription}
+                    </p>
+
+                    {/* Show who it's for */}
+                    <p className="text-muted-foreground/70 text-sm leading-relaxed font-light mb-6">
+                      {service.who}
+                    </p>
+
+                    {/* CTA link */}
+                    <div className="flex items-center gap-2 text-gold text-sm font-medium group-hover:gap-3 transition-all duration-300 animated-underline">
+                      <span>En savoir plus</span>
+                      <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="mt-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
-                    {service.shortDescription}
-                  </p>
-
-                  {/* CTA link */}
-                  <div className="mt-6 flex items-center gap-2 text-gold text-sm font-medium group-hover:gap-3 transition-all duration-300">
-                    <span>En savoir plus</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </motion.div>
+                  {/* Top gold accent on hover */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center" />
+                </motion.article>
               );
             })}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ===== PROCESSUS COMMUN SECTION ===== */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+            {/* Left: heading */}
+            <div className="lg:col-span-2">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: '-80px' }}
+                className="sticky top-32"
+              >
+                <motion.p
+                  variants={itemVariants}
+                  className="text-gold text-sm tracking-[0.2em] uppercase mb-4"
+                >
+                  Méthodologie
+                </motion.p>
+                <motion.h2
+                  variants={itemVariants}
+                  className="font-serif text-3xl sm:text-4xl text-foreground mb-4"
+                >
+                  Un processus commun
+                </motion.h2>
+                <motion.div
+                  variants={itemVariants}
+                  className="w-12 h-[1px] bg-gradient-to-r from-gold to-gold/30 mb-6"
+                />
+                <motion.p
+                  variants={itemVariants}
+                  className="text-muted-foreground text-base leading-relaxed font-light mb-6"
+                >
+                  Chaque engagement suit la même méthode en 6 étapes, conçue
+                  pour garantir rigueur, transparence et résultats.
+                </motion.p>
+                {/* Gold decorative circle */}
+                <motion.div variants={itemVariants} className="hidden lg:block mt-8">
+                  <div className="w-20 h-20 rounded-full border border-gold/15 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full border border-gold/25 flex items-center justify-center">
+                      <div className="w-5 h-5 rounded-full bg-gold/20" />
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            {/* Right: 6-step list */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-50px' }}
+              variants={containerVariants}
+              className="lg:col-span-3 space-y-0"
+            >
+              {METHODOLOGY_STEPS.map((step, idx) => (
+                <motion.div
+                  key={step.number}
+                  variants={itemVariants}
+                  className="flex gap-5 group"
+                >
+                  {/* Timeline connector */}
+                  <div className="flex flex-col items-center">
+                    <div className="w-10 h-10 rounded-full border border-gold/30 bg-gold-muted/30 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/10 group-hover:border-gold/50 transition-all duration-300">
+                      <span className="text-gold font-serif text-sm font-medium">
+                        {step.number}
+                      </span>
+                    </div>
+                    {idx < METHODOLOGY_STEPS.length - 1 && (
+                      <div className="w-px flex-1 min-h-[32px] bg-gradient-to-b from-gold/25 to-gold/5" />
+                    )}
+                  </div>
+                  {/* Content */}
+                  <div className="pb-8">
+                    <h4 className="font-serif text-lg text-foreground mb-1 group-hover:text-gold transition-colors duration-300">
+                      {step.title}
+                    </h4>
+                    <p className="text-muted-foreground text-sm leading-relaxed font-light">
+                      {step.description}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
     </main>

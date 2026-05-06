@@ -3,11 +3,13 @@
 import { useEffect, useState, useCallback, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { RouterProvider } from '@/lib/router';
+import { SearchProvider } from '@/components/layout/SearchOverlay';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { StickyMobileCTA } from '@/components/layout/StickyMobileCTA';
 import { BackToTop } from '@/components/layout/BackToTop';
+import { PageSkeleton } from '@/components/luxury/PageSkeleton';
 
 // Lazy load all page components for better initial load
 const HomePage = lazy(() => import('@/components/pages/HomePage'));
@@ -120,11 +122,7 @@ function PageRouter() {
           transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
           className={isAdminPage ? 'min-h-screen' : 'min-h-screen flex-1'}
         >
-          <Suspense fallback={
-            <div className="flex items-center justify-center min-h-[60vh]">
-              <div className="w-10 h-10 border-2 border-gold rounded-full border-t-transparent animate-spin" />
-            </div>
-          }>
+          <Suspense fallback={<PageSkeleton />}>
             {renderPage()}
           </Suspense>
         </motion.main>
@@ -152,9 +150,11 @@ export default function App() {
   return (
     <Suspense fallback={<LoadingScreen />}>
       <RouterProvider>
-        <div className="min-h-screen flex flex-col">
-          <PageRouter />
-        </div>
+        <SearchProvider>
+          <div className="min-h-screen flex flex-col">
+            <PageRouter />
+          </div>
+        </SearchProvider>
       </RouterProvider>
     </Suspense>
   );
