@@ -9,7 +9,7 @@ export default function KeyFiguresSection() {
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <section className="relative overflow-hidden bg-charcoal py-20 md:py-28">
+    <section className="relative overflow-hidden bg-gradient-dark noise-dark py-20 md:py-28">
       {/* Subtle gold decorative circle in background */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <div className="h-[200px] w-[200px] rounded-full border border-gold/[0.07] md:h-[400px] md:w-[400px]" />

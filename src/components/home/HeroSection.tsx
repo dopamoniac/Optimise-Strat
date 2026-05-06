@@ -12,6 +12,7 @@ import {
   Clock,
   ArrowRight,
   ChevronRight,
+  ChevronDown,
 } from 'lucide-react';
 import { useRouter } from '@/lib/router';
 import { GoldParticles } from '@/components/ui/GoldParticles';
@@ -26,19 +27,6 @@ export default function HeroSection() {
   });
   const circleY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
-  // Check if cookie banner will be visible (no consent stored yet)
-  // Use ref-based approach to avoid react-hooks/set-state-in-effect lint error
-  const cardsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const consent = localStorage.getItem('optimise-cookie-consent');
-    if (consent && cardsRef.current) {
-      cardsRef.current.style.bottom = '';
-      // Remove the Tailwind responsive classes and add default ones
-      cardsRef.current.classList.remove('bottom-28');
-      cardsRef.current.classList.add('bottom-8');
-    }
-  }, []);
-
   const heroCards = [
     { icon: Search, title: 'Audit stratégique', desc: 'Diagnostic complet de votre situation' },
     { icon: Building2, title: 'Architecture sur mesure', desc: 'Structuration juridique et fiscale' },
@@ -49,6 +37,23 @@ export default function HeroSection() {
     <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-ivory">
       {/* Noise texture overlay */}
       <div className="noise-overlay pointer-events-none absolute inset-0" />
+
+      {/* Subtle radial vignette overlay (ivory center → slightly darker ivory edges) */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at center, transparent 30%, rgba(11, 11, 11, 0.04) 80%, rgba(11, 11, 11, 0.08) 100%)',
+        }}
+      />
+
+      {/* Very subtle grid pattern overlay (CSS only) */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, #B5892E 0px, transparent 1px, transparent 80px), repeating-linear-gradient(90deg, #B5892E 0px, transparent 1px, transparent 80px)',
+        }}
+      />
 
       {/* Gold floating particles */}
       <GoldParticles />
@@ -71,7 +76,7 @@ export default function HeroSection() {
           height="700"
           viewBox="0 0 700 700"
           fill="none"
-          className="h-[400px] w-[400px] opacity-[0.12] md:h-[600px] md:w-[600px] lg:h-[700px] lg:w-[700px]"
+          className="h-[400px] w-[400px] opacity-[0.15] md:h-[600px] md:w-[600px] lg:h-[700px] lg:w-[700px]"
           style={{ animation: 'gold-ring-rotate 60s linear infinite' }}
         >
           <circle cx="350" cy="350" r="340" stroke="#B5892E" strokeWidth="0.5" />
@@ -122,7 +127,7 @@ export default function HeroSection() {
               comme à l&apos;international.
             </motion.p>
 
-            {/* CTA Buttons with vertical gold divider */}
+            {/* CTA Buttons with vertical gold divider — slightly larger with more prominent shadows */}
             <motion.div
               variants={fadeUp}
               custom={3}
@@ -130,7 +135,7 @@ export default function HeroSection() {
             >
               <button
                 onClick={() => navigate('contact')}
-                className="btn-sweep btn-ripple inline-flex items-center gap-2 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg"
+                className="btn-sweep btn-ripple inline-flex items-center gap-2.5 rounded-lg bg-gold px-10 py-[18px] text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-[0_8px_30px_rgba(181,137,46,0.25)] shadow-lg shadow-gold/10"
               >
                 Réserver un audit stratégique
                 <ArrowRight className="h-4 w-4" />
@@ -139,7 +144,7 @@ export default function HeroSection() {
               <div className="hidden h-8 w-px bg-gold/30 sm:block sm:mx-5" />
               <button
                 onClick={() => navigate('methode')}
-                className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-gold/40 bg-charcoal px-10 py-[18px] text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] shadow-lg shadow-charcoal/10"
               >
                 Découvrir notre méthode
                 <ChevronRight className="h-4 w-4" />
@@ -153,8 +158,7 @@ export default function HeroSection() {
           initial="hidden"
           animate="visible"
           variants={staggerContainer}
-          ref={cardsRef}
-          className="absolute bottom-28 left-1/2 z-20 w-full max-w-3xl -translate-x-1/2 px-4 sm:bottom-32 sm:px-6"
+          className="absolute bottom-8 left-1/2 z-20 w-full max-w-3xl -translate-x-1/2 px-4 sm:px-6"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {heroCards.map((card, i) => {
@@ -179,6 +183,24 @@ export default function HeroSection() {
               );
             })}
           </div>
+        </motion.div>
+
+        {/* Scroll indicator — animated bouncing chevron with "Découvrir" text */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-1 sm:hidden"
+        >
+          <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-muted-foreground/60">
+            Découvrir
+          </span>
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ChevronDown className="w-4 h-4 text-muted-foreground/40" strokeWidth={1.5} />
+          </motion.div>
         </motion.div>
       </div>
     </section>

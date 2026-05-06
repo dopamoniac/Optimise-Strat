@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Clock } from 'lucide-react';
 import { BLOG_POSTS, BLOG_CATEGORIES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { Badge } from '@/components/ui/badge';
 
 const fadeUp = {
@@ -148,7 +149,7 @@ export default function BlogPage() {
                   animate="visible"
                   custom={0}
                   onClick={() => navigate(`blog/${featuredPost.slug}`)}
-                  className="card-gold-glow group bg-white border border-border/50 rounded-sm overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300 mb-12"
+                  className="card-gold-glow card-luxury group bg-white border border-border/50 rounded-sm overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300 mb-12"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-5">
                     {/* Left decorative panel */}
@@ -201,6 +202,7 @@ export default function BlogPage() {
 
               {/* Remaining posts grid */}
               {remainingPosts.length > 0 && (
+                <RevealOnScroll>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {remainingPosts.map((post, i) => (
                     <motion.article
@@ -210,7 +212,7 @@ export default function BlogPage() {
                       animate="visible"
                       custom={i + 1}
                       onClick={() => navigate(`blog/${post.slug}`)}
-                      className="card-gold-glow group bg-white border border-border/50 rounded-sm overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300"
+                      className="card-gold-glow card-luxury group bg-white border border-border/50 rounded-sm overflow-hidden cursor-pointer hover:border-gold/30 transition-all duration-300"
                     >
                       {/* Colored top accent */}
                       <div className="h-[2px] bg-gradient-to-r from-gold/60 via-gold to-gold/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -245,6 +247,7 @@ export default function BlogPage() {
                     </motion.article>
                   ))}
                 </div>
+                </RevealOnScroll>
               )}
             </motion.div>
           </AnimatePresence>

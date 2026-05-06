@@ -19,6 +19,7 @@ import {
   Award,
 } from 'lucide-react';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -153,7 +154,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white mb-8 tracking-tight"
+            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white mb-8 tracking-tight text-balance"
           >
             À propos
           </motion.h1>
@@ -254,7 +255,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== NOTRE ENGAGEMENT ===== */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-gold-subtle">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -304,6 +305,7 @@ export default function AboutPage() {
             </p>
           </motion.div>
 
+          <RevealOnScroll>
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -345,6 +347,7 @@ export default function AboutPage() {
               );
             })}
           </motion.div>
+          </RevealOnScroll>
         </div>
       </section>
 

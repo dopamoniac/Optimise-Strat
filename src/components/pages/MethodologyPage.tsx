@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 function PageHero({
   title,
@@ -25,11 +26,11 @@ function PageHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight">
+          <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
             {title}
           </h1>
           <div className="mt-6 mx-auto w-24 h-px bg-gold" />
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed text-pretty">
             {subtitle}
           </p>
         </motion.div>
@@ -149,6 +150,7 @@ export default function MethodologyPage() {
       {/* Process Steps — Visual timeline */}
       <section className="py-16 sm:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealOnScroll>
           {METHODOLOGY_STEPS.map((step, index) => (
             <StepCard
               key={step.number}
@@ -157,6 +159,7 @@ export default function MethodologyPage() {
               isLast={index === METHODOLOGY_STEPS.length - 1}
             />
           ))}
+          </RevealOnScroll>
         </div>
       </section>
 

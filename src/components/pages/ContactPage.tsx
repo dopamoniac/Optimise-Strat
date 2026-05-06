@@ -30,6 +30,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 // ---------- Zod Schema ----------
 const leadSchema = z.object({
@@ -322,7 +323,7 @@ export default function ContactPage() {
             type={type}
             placeholder={placeholder}
             {...register(name)}
-            className="bg-white border-border/40 rounded-sm text-sm h-11 font-light placeholder:text-muted-foreground/40 transition-all duration-300 hover:border-border"
+            className="bg-white border-border/40 rounded-sm text-sm h-11 font-light placeholder:text-muted-foreground/40 transition-all duration-300 hover:border-border input-luxury"
           />
         )}
         {component === 'textarea' && (
@@ -330,14 +331,14 @@ export default function ContactPage() {
             placeholder={placeholder}
             rows={4}
             {...register(name)}
-            className="bg-white border-border/40 rounded-sm text-sm font-light placeholder:text-muted-foreground/40 resize-none transition-all duration-300 hover:border-border"
+            className="bg-white border-border/40 rounded-sm text-sm font-light placeholder:text-muted-foreground/40 resize-none transition-all duration-300 hover:border-border input-luxury"
           />
         )}
         {component === 'select' && options && (
           <select
             {...register(name)}
             defaultValue=""
-            className="w-full bg-white border border-border/40 rounded-sm text-sm h-11 px-3 font-light text-foreground appearance-none cursor-pointer transition-all duration-300 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/10 hover:border-border"
+            className="w-full bg-white border border-border/40 rounded-sm text-sm h-11 px-3 font-light text-foreground appearance-none cursor-pointer transition-all duration-300 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/10 hover:border-border input-luxury"
           >
             <option value="" disabled>
               Sélectionner...
@@ -372,6 +373,7 @@ export default function ContactPage() {
       <section className="py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* ===== TRUST INDICATORS ===== */}
+          <RevealOnScroll>
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -395,6 +397,7 @@ export default function ContactPage() {
               </motion.div>
             ))}
           </motion.div>
+          </RevealOnScroll>
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* ===== FORM (left 3 cols) ===== */}
@@ -467,8 +470,9 @@ export default function ContactPage() {
               </div>
 
               {/* Form */}
-              <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="bg-white border border-border/50 rounded-sm p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
+          <RevealOnScroll delay={0.1}>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="bg-white border border-border/50 rounded-sm p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
                   <AnimatePresence mode="wait" custom={direction}>
                     {/* Step 1: Identity */}
                     {currentStep === 0 && (
@@ -757,6 +761,7 @@ export default function ContactPage() {
                   </p>
                 </div>
               </form>
+          </RevealOnScroll>
             </div>
 
             {/* ===== RIGHT SIDEBAR: Gold decorative element + info ===== */}

@@ -85,14 +85,14 @@ export function Footer() {
             <div className="flex items-center gap-3 mt-1">
               <a
                 href="#"
-                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300"
+                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300 icon-hover-bounce"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-3.5 h-3.5" strokeWidth={1.5} />
               </a>
               <a
                 href="#"
-                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300"
+                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300 icon-hover-bounce"
                 aria-label="Twitter / X"
               >
                 <Twitter className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -111,7 +111,7 @@ export function Footer() {
                 <li key={service.hash}>
                   <button
                     onClick={() => navigate(service.hash)}
-                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left"
+                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left link-gold"
                   >
                     {service.label}
                   </button>
@@ -130,7 +130,7 @@ export function Footer() {
                 <li key={item.hash}>
                   <button
                     onClick={() => navigate(item.hash)}
-                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left"
+                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left link-gold"
                   >
                     {item.label}
                   </button>
@@ -161,14 +161,27 @@ export function Footer() {
 
               {status === 'success' ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="flex items-center gap-2 px-3 py-2.5 rounded-sm bg-gold/10 border border-gold/15"
                 >
-                  <Check className="w-3.5 h-3.5 text-gold flex-shrink-0" strokeWidth={2} />
-                  <span className="text-xs font-sans text-gold-light">
+                  <motion.div
+                    initial={{ scale: 0, rotate: -90 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-5 h-5 rounded-full bg-gold flex items-center justify-center flex-shrink-0"
+                  >
+                    <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                  </motion.div>
+                  <motion.span
+                    initial={{ opacity: 0, x: -4 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.2 }}
+                    className="text-xs font-sans text-gold-light"
+                  >
                     Merci pour votre inscription !
-                  </span>
+                  </motion.span>
                 </motion.div>
               ) : (
                 <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2">
@@ -190,8 +203,9 @@ export function Footer() {
                         'flex-1 min-w-0 px-4 py-3 text-sm font-sans',
                         'bg-deep-black border border-ivory/10 text-ivory placeholder-ivory/25',
                         'focus:border-gold focus:outline-none transition-all duration-300',
-                        'focus:shadow-[0_0_0_2px_rgba(181,137,46,0.15)]',
+                        'focus:shadow-[0_0_0_3px_rgba(181,137,46,0.25),0_0_12px_rgba(181,137,46,0.1)]',
                         'disabled:opacity-50',
+                        'rounded-sm',
                         status === 'error' && 'border-red-400/40 focus:border-red-400/60'
                       )}
                     />
@@ -241,21 +255,21 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <button
               onClick={() => navigate('mentions-legales')}
-              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide"
+              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
             >
               Mentions légales
             </button>
             <span className="text-ivory/15">·</span>
             <button
               onClick={() => navigate('politique-confidentialite')}
-              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide"
+              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
             >
               Confidentialité
             </button>
             <span className="text-ivory/15">·</span>
             <button
               onClick={() => navigate('cookies')}
-              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide"
+              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
             >
               Cookies
             </button>

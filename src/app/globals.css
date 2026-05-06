@@ -615,3 +615,154 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   box-shadow: 0 0 30px rgba(214, 183, 106, 0.1), 0 0 60px rgba(214, 183, 106, 0.03);
   border-color: rgba(214, 183, 106, 0.25);
 }
+
+/* ═══════════════════════════════════════════════════════
+   Advanced Styling Improvements — Round 7
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Premium card luxury — multi-layer shadow + gold border */
+.card-luxury {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(181, 137, 46, 0.08);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.card-luxury:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.08), 0 0 20px rgba(181, 137, 46, 0.06);
+  border-color: rgba(181, 137, 46, 0.2);
+}
+
+/* Dark mode card-luxury */
+.dark .card-luxury {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(214, 183, 106, 0.08);
+}
+.dark .card-luxury:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15), 0 16px 40px rgba(0, 0, 0, 0.12), 0 0 20px rgba(214, 183, 106, 0.04);
+  border-color: rgba(214, 183, 106, 0.15);
+}
+
+/* 3. Premium typography utilities */
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+.font-display {
+  font-family: var(--font-heading);
+  font-display: swap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 4. Animated gradient backgrounds */
+.bg-gradient-subtle {
+  background: linear-gradient(135deg, #F8F6F1 0%, #F5F2EB 50%, #F8F6F1 100%);
+}
+.bg-gradient-dark {
+  background: linear-gradient(160deg, #171717 0%, #1A1A1A 40%, #1E1E1E 100%);
+}
+.bg-gradient-gold-subtle {
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.03) 0%, rgba(181, 137, 46, 0.06) 50%, rgba(181, 137, 46, 0.03) 100%);
+}
+
+/* 5. Premium form input styling */
+.input-luxury {
+  border: 1px solid rgba(181, 137, 46, 0.15) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-radius: 4px;
+  padding: 12px 16px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input-luxury:hover {
+  border-color: rgba(181, 137, 46, 0.3) !important;
+}
+.input-luxury:focus,
+.input-luxury:focus-visible {
+  border-color: #B5892E !important;
+  box-shadow: 0 0 0 3px rgba(181, 137, 46, 0.1), 0 1px 4px rgba(181, 137, 46, 0.08) !important;
+  outline: none;
+  background: rgba(255, 255, 255, 1) !important;
+}
+.input-luxury::placeholder {
+  color: rgba(107, 107, 107, 0.5);
+}
+/* Dark mode input-luxury */
+.dark .input-luxury {
+  background: rgba(26, 26, 26, 0.8) !important;
+  border-color: rgba(214, 183, 106, 0.15) !important;
+}
+.dark .input-luxury:hover {
+  border-color: rgba(214, 183, 106, 0.3) !important;
+}
+.dark .input-luxury:focus,
+.dark .input-luxury:focus-visible {
+  border-color: #D6B76A !important;
+  box-shadow: 0 0 0 3px rgba(214, 183, 106, 0.1), 0 1px 4px rgba(214, 183, 106, 0.08) !important;
+  background: rgba(26, 26, 26, 1) !important;
+}
+
+/* 6. Gold underline link — slides in from left on hover */
+.link-gold {
+  position: relative;
+  display: inline;
+}
+.link-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #B5892E;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-gold:hover::after {
+  width: 100%;
+}
+.dark .link-gold::after {
+  background: #D6B76A;
+}
+
+/* 7. Subtle noise texture for dark sections */
+.noise-dark {
+  position: relative;
+}
+.noise-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise-dark'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise-dark)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 10. Icon hover bounce micro-interaction */
+.icon-hover-bounce:hover svg,
+.icon-hover-bounce:hover .lucide {
+  animation: icon-bounce 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-3px); }
+  60% { transform: translateY(-1px); }
+}
+
+/* Logo gold circle spin on hover */
+@keyframes logo-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.logo-hover-effect:hover .logo-gold-circle {
+  animation: logo-spin 2s linear infinite;
+  transform-origin: center center;
+}
+.logo-hover-effect {
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.logo-hover-effect:hover {
+  filter: drop-shadow(0 0 8px rgba(181, 137, 46, 0.3));
+  transform: scale(1.02);
+}

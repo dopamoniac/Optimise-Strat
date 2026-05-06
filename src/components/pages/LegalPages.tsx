@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ChevronRight, Calendar, FileText, ShieldCheck } from 'lucide-react';
 import { LEGAL_CONTENT } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -383,6 +384,7 @@ export default function LegalPages({ slug }: LegalPagesProps) {
             <TableOfContents headings={headings} />
 
             {/* Content */}
+            <RevealOnScroll>
             <div className="bg-white border border-border/40 rounded-sm p-6 sm:p-8 lg:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
               {renderLegalContent(legalData.content)}
 
@@ -413,6 +415,7 @@ export default function LegalPages({ slug }: LegalPagesProps) {
                 </div>
               </div>
             </div>
+            </RevealOnScroll>
 
             {/* Footer links */}
             <div className="mt-10 p-5 bg-ivory/50 border border-gold/[0.06] rounded-sm">

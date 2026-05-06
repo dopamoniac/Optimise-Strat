@@ -17,6 +17,7 @@ export function LogoMark({ size = 'default', className = '' }: LogoMarkProps) {
       aria-label="OPTIMISE Strategy"
     >
       <circle
+        className="logo-gold-circle"
         cx="24"
         cy="24"
         r="23"

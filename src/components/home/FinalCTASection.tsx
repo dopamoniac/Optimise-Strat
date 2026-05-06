@@ -12,7 +12,7 @@ export default function FinalCTASection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-charcoal py-24 md:py-32"
+      className="relative overflow-hidden bg-gradient-dark noise-dark py-24 md:py-32"
     >
       {/* Subtle gold gradient overlay */}
       <div

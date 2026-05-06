@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CASE_STUDIES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -56,7 +57,7 @@ function FeaturedCaseStudy({
   return (
     <motion.div
       variants={fadeInUp}
-      className="relative bg-card border border-border rounded-xl overflow-hidden card-gold-glow"
+      className="relative bg-card border border-border rounded-xl overflow-hidden card-luxury"
     >
       {/* Gold accent line at top */}
       <div className="h-1 bg-gradient-to-r from-gold via-gold-light to-gold" />
@@ -155,7 +156,7 @@ function CaseStudyCard({ caseStudy, index }: CaseStudyCardProps) {
   return (
     <motion.div
       variants={fadeInUp}
-      className="bg-card border border-border rounded-xl overflow-hidden card-gold-glow"
+      className="bg-card border border-border rounded-xl overflow-hidden card-luxury"
     >
       {/* Header */}
       <div className="p-6 sm:p-8">
@@ -266,7 +267,7 @@ export default function CaseStudiesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight">
+            <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
               Études de cas
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
@@ -294,6 +295,7 @@ export default function CaseStudiesPage() {
       {/* Other Case Studies */}
       <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealOnScroll>
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -309,6 +311,7 @@ export default function CaseStudiesPage() {
               />
             ))}
           </motion.div>
+          </RevealOnScroll>
         </div>
       </section>
 

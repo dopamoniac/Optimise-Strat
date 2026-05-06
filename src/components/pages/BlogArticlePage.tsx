@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { BLOG_POSTS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { Badge } from '@/components/ui/badge';
 
 const fadeUp = {
@@ -384,11 +385,13 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
               className="flex-1 max-w-3xl"
             >
               {/* Article excerpt */}
+              <RevealOnScroll>
               <div className="border-l-2 border-gold/40 pl-6 mb-10">
                 <p className="font-serif text-xl text-foreground/80 leading-relaxed italic">
                   {article.excerpt}
                 </p>
               </div>
+              </RevealOnScroll>
 
               {/* Editorial divider */}
               <div className="editorial-divider mb-10">
@@ -396,7 +399,9 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
               </div>
 
               {/* Content */}
+              <RevealOnScroll delay={0.1}>
               <div className="prose-custom">{renderContent(article.content)}</div>
+              </RevealOnScroll>
 
               {/* Share buttons */}
               <div className="mt-14">

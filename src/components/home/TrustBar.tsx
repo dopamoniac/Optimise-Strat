@@ -35,7 +35,7 @@ export default function TrustBar() {
                 key={badge.label}
                 variants={fadeIn}
                 custom={i}
-                className="flex items-center gap-2.5 text-sm text-muted-foreground"
+                className="flex items-center gap-2.5 text-sm text-muted-foreground icon-hover-bounce"
               >
                 <Icon className="h-5 w-5 text-gold" />
                 <span className="whitespace-nowrap font-medium text-foreground/80">

@@ -34,10 +34,10 @@ export default function ServicesSection() {
                 key={service.slug}
                 variants={fadeUp}
                 custom={i}
-                className="premium-card-tilt card-gold-glow group rounded-xl border border-border/60 bg-ivory/50 p-6 hover:border-gold/20 md:p-8"
+                className="premium-card-tilt card-gold-glow card-luxury group rounded-xl border border-border/60 bg-ivory/50 p-6 hover:border-gold/20 md:p-8"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/5 transition-colors group-hover:border-gold/40 group-hover:bg-gold/10">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/5 transition-colors group-hover:border-gold/40 group-hover:bg-gold/10 icon-hover-bounce">
                     <Icon className="h-6 w-6 text-gold" />
                   </div>
                   <div className="flex-1">

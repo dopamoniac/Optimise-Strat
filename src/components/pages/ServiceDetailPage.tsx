@@ -16,6 +16,7 @@ import {
   Clock,
   type LucideIcon,
 } from 'lucide-react';
+import { useMemo } from 'react';
 import { SERVICES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import {
@@ -113,6 +114,21 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
   const { navigate, goBack } = useRouter();
   const service = SERVICES.find((s) => s.slug === slug);
 
+  // Calculate reading time (~200 words/min French)
+  const readingTime = useMemo(() => {
+    if (!service) return '';
+    const allText = [
+      ...service.problems,
+      ...service.whatWeDo,
+      ...service.process,
+      ...service.deliverables,
+      service.complianceNote,
+    ].join(' ');
+    const words = allText.split(/\s+/).filter(Boolean).length;
+    const minutes = Math.max(1, Math.ceil(words / 200));
+    return `~${minutes} min de lecture`;
+  }, [service]);
+
   if (!service) {
     return (
       <main className="min-h-screen flex items-center justify-center">
@@ -198,7 +214,14 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
               {service.title}
             </h1>
             <p className="mt-4 text-lg sm:text-xl text-gold font-medium">{service.subtitle}</p>
-            <div className="mt-8 mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+            <div className="mt-4 flex items-center justify-center gap-4">
+              <div className="mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+              <div className="flex items-center gap-1.5 text-muted-foreground/60 text-sm">
+                <Clock className="w-3.5 h-3.5" />
+                <span>{readingTime}</span>
+              </div>
+              <div className="mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+            </div>
           </motion.div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { Shield, ArrowRight, Check } from 'lucide-react';
 import { JURISDICTIONS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 const REGIONS = [
   {
@@ -54,7 +55,7 @@ function JurisdictionCard({
   return (
     <motion.div
       variants={fadeInUp}
-      className="bg-card border border-border rounded-xl overflow-hidden card-gold-glow"
+      className="bg-card border border-border rounded-xl overflow-hidden card-luxury"
     >
       {/* Top accent gradient */}
       <div className="h-0.5 bg-gradient-to-r from-gold/60 via-gold-light/40 to-transparent" />
@@ -146,7 +147,7 @@ export default function InternationalPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight">
+            <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
               Déploiement international
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
@@ -160,6 +161,7 @@ export default function InternationalPage() {
       {/* Important Disclaimer */}
       <section className="pb-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealOnScroll>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -180,6 +182,7 @@ export default function InternationalPage() {
               </div>
             </div>
           </motion.div>
+          </RevealOnScroll>
         </div>
       </section>
 

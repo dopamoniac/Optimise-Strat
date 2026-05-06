@@ -117,11 +117,11 @@ export function Navigation() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
           isScrolled
-            ? 'dark:bg-charcoal/90 bg-white/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]'
+            ? 'dark:bg-charcoal/90 bg-white/90 backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.04),0_8px_24px_rgba(181,137,46,0.03)]'
             : 'dark:bg-charcoal bg-white'
         )}
         style={{
-          borderBottom: isScrolled ? '1px solid rgba(181, 137, 46, 0.15)' : 'none',
+          borderBottom: isScrolled ? '1px solid rgba(181, 137, 46, 0.12)' : 'none',
         }}
       >
         {/* Thin gold shimmer line at the very top */}
@@ -132,7 +132,7 @@ export function Navigation() {
             {/* Logo */}
             <button
               onClick={() => handleNavigate('')}
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-3 group logo-hover-effect"
               aria-label="Accueil"
             >
               <LogoMark />
@@ -197,12 +197,13 @@ export function Navigation() {
                 <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-500 dark:border-zinc-700 rounded border border-zinc-200 leading-none">⌘K</kbd>
               </button>
 
-              {/* Theme toggle (desktop only) */}
+              {/* Theme toggle (md+ desktop/tablet) */}
               {mounted && (
                 <button
                   onClick={toggleTheme}
-                  className="hidden lg:flex items-center justify-center w-9 h-9 rounded-sm text-graphite dark:text-graphite hover:text-gold transition-colors duration-300"
+                  className="group relative hidden md:flex items-center justify-center w-9 h-9 rounded-sm text-graphite dark:text-graphite hover:text-gold border border-transparent hover:border-gold/20 hover:bg-gold/5 transition-all duration-300"
                   aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+                  title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
                 >
                   <motion.div
                     key={theme}
@@ -211,19 +212,23 @@ export function Navigation() {
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {theme === 'dark' ? (
-                      <Sun className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                      <Sun className="w-5 h-5" strokeWidth={1.5} />
                     ) : (
-                      <Moon className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                      <Moon className="w-5 h-5" strokeWidth={1.5} />
                     )}
                   </motion.div>
+                  {/* Tooltip */}
+                  <span className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-charcoal px-2 py-1 text-[10px] font-sans text-ivory opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    {theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+                  </span>
                 </button>
               )}
 
-              {/* Mobile theme toggle */}
+              {/* Mobile theme toggle (below md) */}
               {mounted && (
                 <button
                   onClick={toggleTheme}
-                  className="lg:hidden flex items-center justify-center w-9 h-9 rounded-sm text-graphite hover:text-gold transition-colors duration-300"
+                  className="md:hidden flex items-center justify-center w-9 h-9 rounded-sm text-graphite hover:text-gold transition-colors duration-300"
                   aria-label={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
                 >
                   {theme === 'dark' ? (
@@ -316,7 +321,7 @@ export function Navigation() {
 
             {/* Panel */}
             <motion.div
-              className="fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-white shadow-2xl lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-gradient-to-b from-white to-[#FAFAF7] shadow-2xl lg:hidden"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -324,10 +329,15 @@ export function Navigation() {
             >
               <div className="flex flex-col h-full">
                 {/* Panel header */}
+                {/* Decorative gold gradient line at top */}
+                <div className="h-[2px] w-full bg-gradient-to-r from-gold via-gold-light to-gold" />
                 <div className="flex items-center justify-between p-5 border-b border-gold/10">
-                  <span className="font-serif text-lg font-medium text-deep-black dark:text-ivory tracking-[0.08em]">
-                    OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <LogoMark className="flex-shrink-0" />
+                    <span className="font-serif text-lg font-medium text-deep-black dark:text-ivory tracking-[0.08em]">
+                      OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
+                    </span>
+                  </div>
                   <button
                     onClick={() => setIsMobileOpen(false)}
                     className="p-1 text-graphite hover:text-gold transition-colors"
@@ -356,12 +366,14 @@ export function Navigation() {
                           {item.label}
                           {/* Gold dot for active items */}
                           {isActive(item.hash) && (
-                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-gold" />
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-gold" />
                           )}
                         </button>
-                        {/* Gold line separator between nav items */}
+                        {/* Gold dot separator between nav items */}
                         {index < NAV_ITEMS.length - 1 && (
-                          <div className="mx-6 h-px bg-gradient-to-r from-gold/20 via-gold/10 to-transparent" />
+                          <div className="flex items-center justify-center py-1">
+                            <div className="w-1 h-1 rounded-full bg-gold/25" />
+                          </div>
                         )}
                       </li>
                     ))}
@@ -400,14 +412,15 @@ export function Navigation() {
                   <button
                     onClick={() => handleNavigate('contact')}
                     className={cn(
-                      'w-full py-3 px-6 rounded-sm',
+                      'w-full py-3.5 px-6 rounded-sm',
                       'bg-gold text-white font-sans text-sm font-semibold',
                       'uppercase tracking-[0.12em]',
                       'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
-                      'border border-gold/30'
+                      'border border-gold/30',
+                      'shadow-[0_2px_8px_rgba(181,137,46,0.25)]'
                     )}
                   >
-                    Réserver un audit
+                    Prendre rendez-vous
                   </button>
                 </div>
               </div>

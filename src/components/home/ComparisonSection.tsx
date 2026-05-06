@@ -46,7 +46,7 @@ export default function ComparisonSection() {
           <motion.div
             variants={fadeUp}
             custom={0}
-            className="rounded-xl border border-gold/20 bg-gold/[0.04] p-6 md:p-8"
+            className="rounded-xl border border-gold/20 bg-gradient-gold-subtle p-6 md:p-8"
           >
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/15">

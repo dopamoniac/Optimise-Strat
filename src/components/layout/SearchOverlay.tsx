@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, FileText, Briefcase, Globe, ArrowRight } from 'lucide-react';
 import { useRouter } from '@/lib/router';
 import { SERVICES, BLOG_POSTS } from '@/lib/constants';
+import { useFocusTrap } from '@/hooks/use-focus-trap';
 
 // ============ TYPES ============
 interface SearchItem {
@@ -104,6 +105,9 @@ function SearchOverlayInner() {
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(containerRef, true);
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
@@ -160,6 +164,7 @@ function SearchOverlayInner() {
 
   return (
     <motion.div
+      ref={containerRef}
       className="fixed inset-0 z-[100]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

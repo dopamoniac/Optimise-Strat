@@ -30,7 +30,7 @@ export default function OffersPreviewSection() {
               key={offer.slug}
               variants={fadeUp}
               custom={i}
-              className={`premium-card-tilt card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border bg-ivory/50 ${
+              className={`premium-card-tilt card-gold-glow card-luxury group relative flex flex-col overflow-hidden rounded-xl border bg-ivory/50 ${
                 offer.featured
                   ? 'border-gold/30 shadow-lg ring-1 ring-gold/20 md:-mt-2 md:mb-[-1rem]'
                   : 'border-border/60 hover:border-gold/20'

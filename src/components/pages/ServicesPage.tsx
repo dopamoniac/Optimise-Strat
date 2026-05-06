@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SERVICES, METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Building2,
@@ -47,11 +48,11 @@ function PageHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight">
+          <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
             {title}
           </h1>
           <div className="mt-6 mx-auto w-24 h-px bg-gold" />
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed text-pretty">
             {subtitle}
           </p>
         </motion.div>
@@ -110,12 +111,13 @@ export default function ServicesPage() {
       {/* Services Grid — Editorial layout */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
-          >
+          <RevealOnScroll>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+            >
             {SERVICES.map((service, idx) => {
               const IconComponent = ICON_MAP[service.icon] || Building2;
               const number = String(idx + 1).padStart(2, '0');
@@ -132,7 +134,7 @@ export default function ServicesPage() {
                       navigate(`services/${service.slug}`);
                     }
                   }}
-                  className="group relative bg-card border border-border/60 rounded-sm p-8 sm:p-10 cursor-pointer card-gold-glow transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                  className="group relative bg-card border border-border/60 rounded-sm p-8 sm:p-10 cursor-pointer card-luxury transition-all duration-300 hover:-translate-y-1 overflow-hidden"
                 >
                   {/* Number watermark */}
                   <span className="absolute top-6 right-6 font-serif text-6xl font-bold text-gold/[0.05] leading-none select-none">
@@ -160,7 +162,7 @@ export default function ServicesPage() {
                     </h3>
 
                     {/* Longer editorial description */}
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-3 font-light">
+                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-3 font-light text-pretty">
                       {service.shortDescription}
                     </p>
 
@@ -181,7 +183,8 @@ export default function ServicesPage() {
                 </motion.article>
               );
             })}
-          </motion.div>
+            </motion.div>
+          </RevealOnScroll>
         </div>
       </section>
 
