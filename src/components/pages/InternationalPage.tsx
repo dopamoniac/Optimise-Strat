@@ -1,25 +1,16 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Shield, ArrowRight } from 'lucide-react';
+import { Shield, ArrowRight, Check } from 'lucide-react';
 import { JURISDICTIONS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-// Group jurisdictions by region for display
 const REGIONS = [
   {
     id: 'europe',
     label: 'Europe',
-    slugs: [
-      'france',
-      'luxembourg',
-      'bulgarie',
-      'roumanie',
-      'pologne',
-      'chypre',
-      'estonie',
-    ],
+    slugs: ['france', 'luxembourg', 'bulgarie', 'roumanie', 'pologne', 'chypre', 'estonie'],
   },
   {
     id: 'moyen-orient',
@@ -38,34 +29,22 @@ const REGIONS = [
   },
 ];
 
-function PageHero({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle: string;
-}) {
-  return (
-    <section className="relative py-24 sm:py-32 text-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 to-transparent pointer-events-none" />
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-        >
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight">
-            {title}
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
-            {subtitle}
-          </p>
-          <div className="mt-8 mx-auto w-24 h-px bg-gold" />
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
+};
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 function JurisdictionCard({
   jurisdiction,
@@ -74,62 +53,74 @@ function JurisdictionCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
-      className="bg-card border border-border rounded-xl p-6 sm:p-8 card-gold-glow"
+      variants={fadeInUp}
+      className="bg-card border border-border rounded-xl overflow-hidden card-gold-glow"
     >
-      {/* Flag + Name */}
-      <div className="flex items-center gap-3 mb-5">
-        <span className="text-3xl">{jurisdiction.flag}</span>
-        <h3 className="font-serif text-xl sm:text-2xl text-foreground">
-          {jurisdiction.name}
-        </h3>
-      </div>
+      {/* Top accent gradient */}
+      <div className="h-0.5 bg-gradient-to-r from-gold/60 via-gold-light/40 to-transparent" />
 
-      {/* Strategic use */}
-      <div className="mb-5">
-        <h4 className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
-          Usage stratégique
-        </h4>
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          {jurisdiction.strategicUse}
-        </p>
-      </div>
+      <div className="p-6 sm:p-8">
+        {/* Flag + Name */}
+        <div className="flex items-center gap-4 mb-6">
+          <span className="text-4xl leading-none">{jurisdiction.flag}</span>
+          <div>
+            <h3 className="font-serif text-2xl sm:text-[28px] text-foreground leading-tight">
+              {jurisdiction.name}
+            </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">{jurisdiction.region}</p>
+          </div>
+        </div>
 
-      {/* Ideal profile */}
-      <div className="mb-5">
-        <h4 className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
-          Profil idéal
-        </h4>
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          {jurisdiction.idealProfile}
-        </p>
-      </div>
-
-      {/* Advantages */}
-      <div className="mb-5">
-        <h4 className="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
-          Avantages
-        </h4>
-        <ul className="space-y-2">
-          {jurisdiction.advantages.map((adv, idx) => (
-            <li key={idx} className="flex items-start gap-2 text-sm">
-              <div className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 flex-shrink-0" />
-              <span className="text-muted-foreground">{adv}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Compliance */}
-      <div className="bg-gold-muted/30 border border-gold/15 rounded-lg p-4">
-        <div className="flex items-start gap-2">
-          <Shield className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {jurisdiction.compliance}
+        {/* Strategic use in gold-bordered callout */}
+        <div className="border border-gold/25 rounded-lg p-4 mb-6 bg-gold-muted/15">
+          <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
+            Usage stratégique
           </p>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            {jurisdiction.strategicUse}
+          </p>
+        </div>
+
+        {/* Ideal profile */}
+        <div className="mb-6">
+          <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
+            Profil idéal
+          </p>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            {jurisdiction.idealProfile}
+          </p>
+        </div>
+
+        {/* Advantages with gold checkmarks */}
+        <div className="mb-6">
+          <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
+            Avantages
+          </p>
+          <ul className="space-y-2.5">
+            {jurisdiction.advantages.map((adv, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 text-sm">
+                <div className="w-5 h-5 rounded-full bg-gold flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Check className="w-3 h-3 text-white" />
+                </div>
+                <span className="text-muted-foreground leading-relaxed">{adv}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Compliance reminder badge */}
+        <div className="bg-gold-muted/20 border border-gold/15 rounded-lg p-4">
+          <div className="flex items-start gap-2">
+            <Shield className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-1">
+                Conformité
+              </p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {jurisdiction.compliance}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -141,10 +132,30 @@ export default function InternationalPage() {
 
   return (
     <main className="min-h-screen">
-      <PageHero
-        title="Déploiement international"
-        subtitle="Des architectures cohérentes dans les juridictions stratégiques"
-      />
+      {/* Hero */}
+      <section className="relative py-28 sm:py-36 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
+        {/* Decorative gold circles */}
+        <div className="absolute top-20 left-[6%] w-48 h-48 rounded-full border border-gold/12 pointer-events-none" />
+        <div className="absolute top-10 right-[12%] w-72 h-72 rounded-full border border-gold/8 pointer-events-none" />
+        <div className="absolute bottom-4 left-[30%] w-24 h-24 rounded-full border border-gold/10 pointer-events-none" />
+
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          >
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight">
+              Déploiement international
+            </h1>
+            <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+              Des architectures cohérentes dans les juridictions stratégiques
+            </p>
+            <div className="mt-8 mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+          </motion.div>
+        </div>
+      </section>
 
       {/* Important Disclaimer */}
       <section className="pb-12">
@@ -153,15 +164,20 @@ export default function InternationalPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-gold-muted/30 border border-gold/20 rounded-xl p-6 sm:p-8"
+            className="border-2 border-gold/25 rounded-xl p-6 sm:p-8 bg-gold-muted/20"
           >
             <div className="flex items-start gap-3">
               <Shield className="w-5 h-5 text-gold mt-0.5 flex-shrink-0" />
-              <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
-                Nous recommandons une juridiction uniquement lorsqu&apos;elle
-                est cohérente avec votre activité, votre résidence, vos flux et
-                vos objectifs.
-              </p>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
+                  Principe fondamental
+                </p>
+                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                  Nous recommandons une juridiction uniquement lorsqu&apos;elle
+                  est cohérente avec votre activité, votre résidence, vos flux et
+                  vos objectifs.
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -171,12 +187,12 @@ export default function InternationalPage() {
       <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Tabs defaultValue="europe" className="w-full">
-            <TabsList className="mb-8 sm:mb-12 flex flex-wrap gap-2 bg-transparent h-auto p-0">
+            <TabsList className="mb-10 sm:mb-14 flex flex-wrap gap-1 bg-transparent h-auto p-0 border-b border-border">
               {REGIONS.map((region) => (
                 <TabsTrigger
                   key={region.id}
                   value={region.id}
-                  className="data-[state=active]:bg-gold/10 data-[state=active]:text-gold data-[state=active]:border-gold/30 border border-border rounded-lg px-5 py-2.5 text-sm font-medium text-muted-foreground transition-all"
+                  className="data-[state=active]:text-gold data-[state=active]:border-gold data-[state=active]:bg-transparent border-b-2 border-transparent rounded-none px-5 py-3 text-sm font-medium text-muted-foreground transition-all duration-300 relative -mb-px hover:text-foreground"
                 >
                   {region.label}
                 </TabsTrigger>
@@ -185,7 +201,12 @@ export default function InternationalPage() {
 
             {REGIONS.map((region) => (
               <TabsContent key={region.id} value={region.id}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <motion.div
+                  variants={staggerContainer}
+                  initial="hidden"
+                  animate="visible"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+                >
                   {region.slugs
                     .map((slug) =>
                       JURISDICTIONS.find((j) => j.slug === slug)
@@ -197,10 +218,38 @@ export default function InternationalPage() {
                         jurisdiction={jurisdiction!}
                       />
                     ))}
-                </div>
+                </motion.div>
               </TabsContent>
             ))}
           </Tabs>
+        </div>
+      </section>
+
+      {/* Compliance Disclaimer */}
+      <section className="py-16 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5 }}
+            className="bg-charcoal rounded-xl p-8 sm:p-10"
+          >
+            <div className="flex items-start gap-3">
+              <Shield className="w-6 h-6 text-gold mt-0.5 flex-shrink-0" />
+              <div>
+                <h3 className="font-serif text-xl text-white mb-3">
+                  Notre engagement conformité
+                </h3>
+                <p className="text-white/60 text-sm leading-relaxed">
+                  Chaque recommandation est formulée dans le strict respect des législations
+                  locales et internationales. Nous coordonnons l&apos;ensemble des obligations
+                  déclaratives (CRS, FATCA) et veillons à la substance réelle de chaque structure.
+                  La conformité n&apos;est pas une contrainte — c&apos;est un avantage compétitif.
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -212,8 +261,9 @@ export default function InternationalPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="text-center bg-card border border-border rounded-xl p-10 sm:p-14"
+            className="relative text-center bg-card border border-border rounded-xl p-10 sm:p-14 overflow-hidden"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
               Discutons de votre stratégie internationale
             </h2>

@@ -5,14 +5,48 @@ import { useRouter } from '@/lib/router';
 import { LogoMark } from '@/components/luxury/LogoMark';
 import { NAV_ITEMS, MEGA_MENU_SERVICES, BRAND } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { Linkedin, Twitter, ArrowUp } from 'lucide-react';
+import { Linkedin, Twitter, ArrowUp, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function Footer() {
   const { navigate } = useRouter();
   const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    setStatus('loading');
+    setErrorMessage('');
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatus('success');
+        setEmail('');
+        // Reset after a few seconds so user can subscribe with another email
+        setTimeout(() => setStatus('idle'), 5000);
+      } else {
+        setStatus('error');
+        setErrorMessage(data.error || 'Une erreur est survenue. Veuillez réessayer.');
+      }
+    } catch {
+      setStatus('error');
+      setErrorMessage('Erreur de connexion. Veuillez réessayer.');
+    }
   };
 
   return (
@@ -122,30 +156,74 @@ export function Footer() {
               <p className="text-xs text-ivory/40 leading-relaxed">
                 Recevez nos analyses juridiques et fiscales.
               </p>
-              <div className="flex rounded-sm overflow-hidden">
-                <input
-                  type="email"
-                  placeholder="Votre email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={cn(
-                    'flex-1 min-w-0 px-4 py-3 text-sm font-sans',
-                    'bg-deep-black border border-ivory/10 text-ivory placeholder-ivory/25',
-                    'focus:border-gold focus:outline-none transition-all duration-300',
-                    'focus:shadow-[0_0_0_2px_rgba(181,137,46,0.15)]'
-                  )}
-                />
-                <button
-                  className={cn(
-                    'px-5 py-3 bg-gold text-white text-xs font-sans font-semibold',
-                    'uppercase tracking-[0.1em]',
-                    'hover:bg-gold-light transition-colors duration-300',
-                    'border border-gold/20'
-                  )}
+
+              {status === 'success' ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-sm bg-gold/10 border border-gold/15"
                 >
-                  OK
-                </button>
-              </div>
+                  <Check className="w-3.5 h-3.5 text-gold flex-shrink-0" strokeWidth={2} />
+                  <span className="text-xs font-sans text-gold-light">
+                    Merci pour votre inscription !
+                  </span>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2">
+                  <div className="flex rounded-sm overflow-hidden">
+                    <input
+                      type="email"
+                      placeholder="Votre email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (status === 'error') {
+                          setStatus('idle');
+                          setErrorMessage('');
+                        }
+                      }}
+                      required
+                      disabled={status === 'loading'}
+                      className={cn(
+                        'flex-1 min-w-0 px-4 py-3 text-sm font-sans',
+                        'bg-deep-black border border-ivory/10 text-ivory placeholder-ivory/25',
+                        'focus:border-gold focus:outline-none transition-all duration-300',
+                        'focus:shadow-[0_0_0_2px_rgba(181,137,46,0.15)]',
+                        'disabled:opacity-50',
+                        status === 'error' && 'border-red-400/40 focus:border-red-400/60'
+                      )}
+                    />
+                    <button
+                      type="submit"
+                      disabled={status === 'loading' || !email.trim()}
+                      className={cn(
+                        'px-5 py-3 text-xs font-sans font-semibold',
+                        'uppercase tracking-[0.1em] flex items-center justify-center gap-1.5',
+                        'transition-colors duration-300',
+                        'border border-gold/20',
+                        status === 'loading'
+                          ? 'bg-gold/60 text-white cursor-wait'
+                          : 'bg-gold text-white hover:bg-gold-light disabled:opacity-40 disabled:cursor-not-allowed'
+                      )}
+                    >
+                      {status === 'loading' ? (
+                        <>
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                          <span className="hidden sm:inline">...</span>
+                        </>
+                      ) : (
+                        'OK'
+                      )}
+                    </button>
+                  </div>
+                  {status === 'error' && errorMessage && (
+                    <div className="flex items-center gap-1.5 text-xs text-red-400/80 font-sans">
+                      <AlertCircle className="w-3 h-3 flex-shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+                </form>
+              )}
             </div>
           </div>
         </div>

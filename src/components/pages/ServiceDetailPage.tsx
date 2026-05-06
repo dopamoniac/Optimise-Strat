@@ -12,10 +12,18 @@ import {
   TrendingUp,
   Check,
   ArrowRight,
+  ChevronRight,
+  Clock,
   type LucideIcon,
 } from 'lucide-react';
 import { SERVICES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Building2,
@@ -28,22 +36,74 @@ const ICON_MAP: Record<string, LucideIcon> = {
   TrendingUp,
 };
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: 'easeOut', delay: i * 0.08 },
-  }),
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
 };
 
-function SectionDivider() {
-  return (
-    <div className="py-12 flex items-center justify-center">
-      <div className="w-16 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-    </div>
-  );
-}
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const fadeInScale = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const SERVICE_FAQS: Record<string, { q: string; a: string }[]> = {
+  'creation-societes': [
+    { q: 'Quelle forme juridique choisir pour mon activité ?', a: 'Le choix dépend de votre activité, du nombre d\'associés, de votre régime fiscal souhaité et de vos objectifs de croissance. SAS, SASU, SARL et EURL offrent chacune des avantages spécifiques. Nous analysons votre situation pour recommander la forme optimale.' },
+    { q: 'Combien coûte la création d\'une société ?', a: 'Les coûts varient selon la forme juridique, la complexité de la structuration et les prestations incluses (rédaction des statuts, formalités, coordination bancaire). Nous établissons un devis personnalisé après audit de votre situation.' },
+    { q: 'Quel est le délai de création ?', a: 'Le délai varie de quelques jours à plusieurs semaines selon la forme juridique, la juridiction et la complexité du dossier. Nous coordonnons l\'ensemble des démarches pour optimiser les délais.' },
+  ],
+  'structuration-fiscale': [
+    { q: 'L\'optimisation fiscale est-elle légale ?', a: 'Oui, l\'optimisation fiscale légale est un droit reconnu par le Conseil d\'État. Elle consiste à utiliser les dispositifs prévus par la loi pour minimiser votre charge fiscale. Elle se distingue de l\'évasion et de la fraude fiscales, qui sont illégales.' },
+    { q: 'Quelle est la différence entre optimisation fiscale et fraude fiscale ?', a: 'L\'optimisation fiscale utilise les mécanismes légaux existants (choix de forme juridique, régimes fiscaux, stratégies de rémunération). La fraude fiscale implique la dissimulation d\'informations ou l\'utilisation de mécanismes illégaux. OPTIMISE Strategy ne pratique que l\'optimisation légale.' },
+    { q: 'Quels résultats puis-je espérer d\'une structuration fiscale ?', a: 'Les résultats varient selon votre situation. Ils peuvent inclure une réduction de la charge fiscale globale, une meilleure structuration des revenus, et une capacité de réinvestissement accrue. Chaque plan est personnalisé après audit complet.' },
+  ],
+  'holding-groupe': [
+    { q: 'Quand créer une holding ?', a: 'La création d\'une holding est pertinente dès que vous possédez plusieurs sociétés, souhaitez réinvestir les bénéfices, préparez une transmission, ou cherchez à optimiser votre fiscalité de groupe. Elle devient particulièrement intéressante au-delà d\'un certain volume d\'activité.' },
+    { q: 'Quels sont les avantages d\'une holding ?', a: 'Les principaux avantages incluent : le régime mère-fille (exonération des dividendes reçus), la capacité de réinvestissement, la protection patrimoniale, la facilitation de la transmission, et l\'optimisation de la rémunération globale du dirigeant.' },
+    { q: 'Quelle forme de holding choisir ?', a: 'La SAS holding est la plus flexible et courante. Le choix dépend de votre situation personnelle, du nombre de sociétés à regrouper, et de vos objectifs fiscaux et patrimoniaux. Nous recommandons la forme la plus adaptée après analyse.' },
+  ],
+  'deploiement-international': [
+    { q: 'Quelle juridiction choisir pour mon activité internationale ?', a: 'Le choix dépend de votre résidence fiscale, de la nature de votre activité, de vos flux commerciaux et de vos objectifs. Chaque situation est unique. Nous analysons l\'ensemble des paramètres pour recommander la ou les juridictions les plus cohérentes.' },
+    { q: 'Faut-il une substance réelle dans chaque juridiction ?', a: 'Oui, la substance est un critère fondamental de conformité. Chaque structure doit avoir une réalité économique : bureaux, employés, décisions locales. Une structure sans substance expose à des risques fiscaux et juridiques importants.' },
+    { q: 'Comment gérer la conformité multi-juridictions ?', a: 'La conformité implique le respect des obligations locales dans chaque pays (comptabilité, déclarations fiscales, KYC). Nous coordonnons l\'ensemble avec des partenaires locaux qualifiés et assurons le suivi des obligations internationales (CRS, FATCA).' },
+  ],
+  'comptes-bancaires': [
+    { q: 'Pourquoi est-il difficile d\'ouvrir un compte bancaire professionnel ?', a: 'Les banques appliquent des critères stricts en matière de KYC (Know Your Customer) et de lutte anti-blanchiment. Les refus sont fréquents pour les nouvelles structures, les activités internationales ou les secteurs considérés à risque. Notre accompagnement améliore significativement vos chances.' },
+    { q: 'Combien de temps prend l\'ouverture d\'un compte bancaire ?', a: 'Le délai varie de 2 à 8 semaines selon l\'établissement bancaire, la juridiction et la complexité de votre dossier. Nous préparons un dossier complet et ciblons les établissements les plus adaptés pour optimiser ce délai.' },
+    { q: 'Que faire en cas de refus bancaire ?', a: 'Nous analysons les raisons du refus, optimisons votre dossier, et ciblons des établissements alternatifs. Il existe de nombreuses options : banques traditionnelles, néobanques, établissements spécialisés dans l\'international. Nous explorons toutes les pistes.' },
+  ],
+  'comptabilite-conformite': [
+    { q: 'Quelle est la différence entre coordination comptable et expertise comptable ?', a: 'L\'expert-comptable établit les comptes et les déclarations. La coordination comptable que nous proposons consiste à piloter l\'ensemble des intervenants (expert-comptable, avocat, banque) pour assurer la cohérence entre votre structure juridique, votre fiscalité et votre comptabilité.' },
+    { q: 'Quelles sont les obligations déclaratives à respecter ?', a: 'Les obligations varient selon la forme juridique, l\'activité et la juridiction. Elles incluent la liasse fiscale, la TVA, la CVAE/CFE, les déclarations de revenus, les obligations internationales (CRS, FATCA), et potentiellement d\'autres déclarations sectorielles.' },
+    { q: 'Comment assurer la conformité en cas d\'évolution réglementaire ?', a: 'Nous assurons une veille réglementaire permanente et adaptons votre structuration si nécessaire. Les évolutions fiscales et juridiques sont analysées et intégrées dans votre stratégie pour maintenir la conformité et l\'optimisation.' },
+  ],
+  'audit-strategique': [
+    { q: 'À quoi s\'attendre lors d\'un audit stratégique ?', a: 'L\'audit comprend une analyse complète de votre situation personnelle, fiscale, juridique et professionnelle. Nous identifions les forces, faiblesses et opportunités d\'optimisation, puis vous livrons un rapport détaillé avec des recommandations concrètes et un plan d\'action.' },
+    { q: 'L\'audit stratégique est-il obligatoire avant de travailler avec vous ?', a: 'Non, mais il est fortement recommandé. Il permet d\'avoir une vision claire et complète de votre situation, d\'identifier les leviers d\'optimisation les plus pertinents, et de définir la stratégie la plus adaptée. C\'est le point de départ idéal.' },
+    { q: 'Combien de temps dure un audit stratégique ?', a: 'La durée dépend de la complexité de votre situation. En général, l\'audit complet inclut la collecte d\'informations, l\'analyse approfondie et la remise du rapport avec recommandations. Le processus est mené dans un délai adapté à votre urgence.' },
+  ],
+  'developpement-business': [
+    { q: 'En quoi l\'accompagnement business se distingue-t-il du conseil juridique ?', a: 'Notre accompagnement business est orienté croissance et scaling : stratégie de développement, structuration des process, mise en réseau. Le conseil juridique et fiscal reste à la charge de professionnels habilités, avec qui nous coordonnons les interventions.' },
+    { q: 'Quels types d\'entreprises bénéficient de cet accompagnement ?', a: 'Les entreprises en forte croissance, celles qui cherchent à structurer leurs opérations, à passer à l\'échelle supérieure, ou à développer de nouveaux marchés. Cet accompagnement est particulièrement adapté aux entrepreneurs ambitieux avec un projet de croissance clair.' },
+    { q: 'Comment mesurez-vous les résultats de l\'accompagnement ?', a: 'Nous définissons des KPIs dès le départ et assurons un reporting régulier. Les indicateurs peuvent inclure la croissance du CA, l\'optimisation des marges, la structuration des process, et l\'atteinte des objectifs fixés ensemble.' },
+  ],
+};
 
 interface ServiceDetailPageProps {
   slug: string;
@@ -74,208 +134,331 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
   }
 
   const IconComponent = ICON_MAP[service.icon] || Building2;
+  const faqs = SERVICE_FAQS[service.slug] || SERVICE_FAQS['audit-strategique'];
 
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-24 sm:py-32 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 to-transparent pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-28 sm:py-36 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
+        {/* Decorative gold circles */}
+        <div className="absolute top-12 right-[10%] w-64 h-64 rounded-full border border-gold/15 pointer-events-none" />
+        <div className="absolute top-20 right-[15%] w-40 h-40 rounded-full border border-gold/10 pointer-events-none" />
+        <div className="absolute bottom-8 left-[8%] w-32 h-32 rounded-full border border-gold/10 pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Breadcrumb */}
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="flex items-center gap-2 text-sm text-muted-foreground mb-10"
+          >
+            <button
+              onClick={() => navigate('')}
+              className="hover:text-gold transition-colors duration-200"
+            >
+              Accueil
+            </button>
+            <ChevronRight className="w-3.5 h-3.5 text-gold/50" />
+            <button
+              onClick={() => navigate('services')}
+              className="hover:text-gold transition-colors duration-200"
+            >
+              Services
+            </button>
+            <ChevronRight className="w-3.5 h-3.5 text-gold/50" />
+            <span className="text-gold font-medium">{service.title}</span>
+          </motion.nav>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
+            transition={{ duration: 0.6, ease: 'easeOut', delay: 0.15 }}
+            className="flex flex-col items-center text-center"
           >
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gold-muted/60 mb-6">
-              <IconComponent className="w-8 h-8 text-gold" />
+            <div className="relative inline-flex items-center justify-center mb-8">
+              {/* Decorative circle behind icon */}
+              <svg className="absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+2rem)]" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="48" stroke="url(#gold-grad)" strokeWidth="0.5" opacity="0.4" />
+                <circle cx="50" cy="50" r="42" stroke="url(#gold-grad)" strokeWidth="0.3" opacity="0.25" />
+                <defs>
+                  <linearGradient id="gold-grad" x1="0" y1="0" x2="100" y2="100">
+                    <stop offset="0%" stopColor="#B5892E" />
+                    <stop offset="50%" stopColor="#D6B76A" />
+                    <stop offset="100%" stopColor="#B5892E" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div className="relative w-20 h-20 rounded-2xl bg-gold-muted/60 flex items-center justify-center">
+                <IconComponent className="w-10 h-10 text-gold" />
+              </div>
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight">
               {service.title}
             </h1>
-            <p className="mt-4 text-lg text-gold font-medium">{service.subtitle}</p>
-            <div className="mt-8 mx-auto w-24 h-px bg-gold" />
+            <p className="mt-4 text-lg sm:text-xl text-gold font-medium">{service.subtitle}</p>
+            <div className="mt-8 mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
           </motion.div>
         </div>
       </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        {/* Pour qui */}
-        <motion.section
-          custom={0}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-        >
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
-            Pour qui
-          </h2>
-          <p className="text-muted-foreground leading-relaxed text-base sm:text-lg">
-            {service.who}
-          </p>
-        </motion.section>
+      {/* Main Content + Sidebar */}
+      <section className="pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
+            {/* Main Content */}
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              animate="visible"
+              className="flex-1 min-w-0"
+            >
+              {/* Problèmes résolus */}
+              <motion.section variants={fadeInUp} className="mb-14">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                  Problèmes résolus
+                </h2>
+                <ul className="space-y-4">
+                  {service.problems.map((problem, idx) => (
+                    <motion.li
+                      key={idx}
+                      variants={fadeInUp}
+                      className="flex items-start gap-3"
+                    >
+                      <span className="flex-shrink-0 w-2 h-2 rounded-full bg-gold mt-2.5" />
+                      <span className="text-muted-foreground leading-relaxed text-[15px]">{problem}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.section>
 
-        <SectionDivider />
+              {/* Divider */}
+              <div className="flex items-center justify-center py-2">
+                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+              </div>
 
-        {/* Problèmes résolus */}
-        <motion.section
-          custom={1}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-        >
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
-            Problèmes résolus
-          </h2>
-          <ul className="space-y-4">
-            {service.problems.map((problem, idx) => (
-              <motion.li
-                key={idx}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="flex items-start gap-3"
-              >
-                <span className="flex-shrink-0 w-2 h-2 rounded-full bg-gold mt-2" />
-                <span className="text-muted-foreground leading-relaxed">{problem}</span>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.section>
+              {/* Notre approche */}
+              <motion.section variants={fadeInUp} className="mt-14 mb-14">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                  Notre approche
+                </h2>
+                <ul className="space-y-4">
+                  {service.whatWeDo.map((item, idx) => (
+                    <motion.li
+                      key={idx}
+                      variants={fadeInUp}
+                      className="flex items-start gap-3"
+                    >
+                      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mt-0.5">
+                        <Check className="w-3.5 h-3.5 text-gold" />
+                      </div>
+                      <span className="text-muted-foreground leading-relaxed text-[15px]">{item}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.section>
 
-        <SectionDivider />
+              {/* Divider */}
+              <div className="flex items-center justify-center py-2">
+                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+              </div>
 
-        {/* Notre approche */}
-        <motion.section
-          custom={2}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-        >
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
-            Notre approche
-          </h2>
-          <ul className="space-y-4">
-            {service.whatWeDo.map((item, idx) => (
-              <motion.li
-                key={idx}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="flex items-start gap-3"
-              >
-                <Check className="flex-shrink-0 w-5 h-5 text-gold mt-0.5" />
-                <span className="text-muted-foreground leading-relaxed">{item}</span>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.section>
-
-        <SectionDivider />
-
-        {/* Notre processus */}
-        <motion.section
-          custom={3}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-        >
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
-            Notre processus
-          </h2>
-          <div className="space-y-0">
-            {service.process.map((step, idx) => (
-              <motion.div
-                key={idx}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="flex items-start gap-4"
-              >
-                <div className="flex flex-col items-center">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
-                    <span className="text-xs font-semibold text-gold">{idx + 1}</span>
-                  </div>
-                  {idx < service.process.length - 1 && (
-                    <div className="w-px h-8 bg-gold/20 my-1" />
-                  )}
+              {/* Processus détaillé */}
+              <motion.section variants={fadeInUp} className="mt-14 mb-14">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8">
+                  Processus détaillé
+                </h2>
+                <div className="space-y-0">
+                  {service.process.map((step, idx) => (
+                    <motion.div
+                      key={idx}
+                      variants={fadeInUp}
+                      className="flex items-start gap-5"
+                    >
+                      <div className="flex flex-col items-center">
+                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
+                          <span className="text-sm font-serif font-semibold text-gold">{idx + 1}</span>
+                        </div>
+                        {idx < service.process.length - 1 && (
+                          <div className="w-px h-12 bg-gradient-to-b from-gold/30 to-gold/5 my-1" />
+                        )}
+                      </div>
+                      <div className="pt-1.5 pb-8">
+                        <p className="text-foreground font-medium text-sm mb-1">
+                          Étape {idx + 1}
+                        </p>
+                        <p className="text-muted-foreground leading-relaxed text-[15px]">{step}</p>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
-                <p className="text-muted-foreground leading-relaxed pb-6">{step}</p>
-              </motion.div>
-            ))}
+              </motion.section>
+
+              {/* Divider */}
+              <div className="flex items-center justify-center py-2">
+                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+              </div>
+
+              {/* Livrables */}
+              <motion.section variants={fadeInUp} className="mt-14 mb-14">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                  Livrables
+                </h2>
+                <div className="bg-card border border-border rounded-xl p-6 sm:p-8">
+                  <ul className="space-y-4">
+                    {service.deliverables.map((item, idx) => (
+                      <motion.li
+                        key={idx}
+                        variants={fadeInScale}
+                        className="flex items-center gap-3"
+                      >
+                        <div className="w-6 h-6 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
+                          <Check className="w-3.5 h-3.5 text-white" />
+                        </div>
+                        <span className="text-muted-foreground text-[15px]">{item}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.section>
+
+              {/* Compliance Note */}
+              <motion.section variants={fadeInUp} className="mb-14">
+                <div className="border-2 border-gold/25 rounded-xl p-6 sm:p-8 bg-gold-muted/20">
+                  <div className="flex items-start gap-3">
+                    <FileCheck className="flex-shrink-0 w-5 h-5 text-gold mt-0.5" />
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
+                        Conformité
+                      </p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {service.complianceNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </motion.section>
+
+              {/* Divider */}
+              <div className="flex items-center justify-center py-2">
+                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+              </div>
+
+              {/* FAQ */}
+              <motion.section variants={fadeInUp} className="mt-14 mb-14">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8">
+                  Questions fréquentes
+                </h2>
+                <Accordion type="single" collapsible className="w-full">
+                  {faqs.map((faq, idx) => (
+                    <AccordionItem
+                      key={idx}
+                      value={`faq-${idx}`}
+                      className="border-border/50"
+                    >
+                      <AccordionTrigger className="text-left text-[15px] text-foreground hover:text-gold transition-colors duration-200 py-4">
+                        {faq.q}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground text-sm leading-relaxed">
+                        {faq.a}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </motion.section>
+            </motion.div>
+
+            {/* Sidebar */}
+            <motion.aside
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="w-full lg:w-80 flex-shrink-0"
+            >
+              <div className="lg:sticky lg:top-28 space-y-6">
+                {/* En résumé */}
+                <div className="bg-card border border-border rounded-xl overflow-hidden card-gold-glow">
+                  <div className="bg-gradient-to-r from-gold/10 to-gold/5 px-6 py-4">
+                    <h3 className="font-serif text-lg text-foreground">En résumé</h3>
+                  </div>
+                  <div className="p-6 space-y-6">
+                    {/* Pour qui */}
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
+                        Pour qui
+                      </p>
+                      <div className="border border-gold/25 rounded-lg p-3">
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {service.who}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Durée typique */}
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-2">
+                        Durée typique
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-gold/70" />
+                        <span className="text-sm text-muted-foreground">
+                          Sur devis après audit
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Processus */}
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
+                        Processus
+                      </p>
+                      <div className="space-y-3">
+                        {service.process.map((step, idx) => (
+                          <div key={idx} className="flex items-start gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
+                              <span className="text-xs font-serif font-semibold text-gold">{idx + 1}</span>
+                            </span>
+                            <span className="text-sm text-muted-foreground leading-relaxed pt-0.5">{step}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick CTA */}
+                <div className="bg-charcoal rounded-xl p-6">
+                  <p className="text-white font-serif text-lg mb-2">
+                    Un projet ?
+                  </p>
+                  <p className="text-white/50 text-xs font-light mb-5 leading-relaxed">
+                    Discutons de votre situation lors d&apos;un premier échange confidentiel.
+                  </p>
+                  <button
+                    onClick={() => navigate('contact')}
+                    className="w-full btn-sweep bg-gold text-white py-2.5 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors duration-300"
+                  >
+                    Prendre rendez-vous
+                  </button>
+                </div>
+              </div>
+            </motion.aside>
           </div>
-        </motion.section>
+        </div>
+      </section>
 
-        <SectionDivider />
-
-        {/* Livrables */}
-        <motion.section
-          custom={4}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-        >
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
-            Livrables
-          </h2>
-          <ul className="space-y-3">
-            {service.deliverables.map((item, idx) => (
-              <motion.li
-                key={idx}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="flex items-center gap-3"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-gold-light" />
-                <span className="text-muted-foreground">{item}</span>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.section>
-
-        <SectionDivider />
-
-        {/* Compliance Note */}
-        <motion.section
-          custom={5}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-        >
-          <div className="bg-gold-muted/30 border border-gold/20 rounded-xl p-6 sm:p-8">
-            <div className="flex items-start gap-3">
-              <FileCheck className="flex-shrink-0 w-5 h-5 text-gold mt-0.5" />
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {service.complianceNote}
-              </p>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Final CTA */}
-        <motion.section
-          custom={6}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          variants={fadeInUp}
-          className="pt-12"
-        >
-          <div className="text-center bg-card border border-border rounded-xl p-10 sm:p-14">
+      {/* Final CTA */}
+      <motion.section
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+        className="pb-24"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative text-center bg-card border border-border rounded-xl p-10 sm:p-14 overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
               Discutons de votre projet
             </h2>
@@ -291,8 +474,8 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
-        </motion.section>
-      </div>
+        </div>
+      </motion.section>
     </main>
   );
 }

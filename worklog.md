@@ -379,3 +379,210 @@ Stage Summary:
 - SearchOverlay refactored for React 19 compliance
 - All animations use framer-motion with staggered entrance effects
 - Zero lint errors across entire project
+
+---
+Task ID: 5-c
+Agent: full-stack-developer
+Task: Improve globals.css, CookieBanner, LegalPages, NotFoundPage, Footer newsletter
+
+Work Log:
+
+**globals.css - Premium CSS Utilities:**
+- Added .glass-card and .glass-card-dark (frosted glass effect with backdrop-blur)
+- Added .text-shadow-gold (subtle gold text shadow)
+- Added @keyframes border-shimmer and .gold-border-animated (animated gold gradient border)
+- Added .image-overlay-gold::after (gradient overlay for images)
+- Added @keyframes scroll-hint and .scroll-hint (elegant scroll indicator)
+- Added .underline-gold (centered gradient underline decoration)
+- Added input:focus-visible/textarea:focus-visible/select:focus-visible (premium gold focus ring)
+- Skipped scrollbar and selection styles to avoid duplicating existing styles
+
+**CookieBanner.tsx:**
+- Added ShieldCheck icon and useRouter for policy navigation link
+- Added subtle gold gradient top border (2px via-gold gradient)
+- Improved copy to more editorial tone: "Votre confidentialité nous engage"
+- Added gold icon badge with ShieldCheck for premium feel
+- Made decline button outline-only (bg-transparent, border-gold/15)
+- Improved mobile layout with flex-col for buttons on small screens
+- Slower, more elegant animation (duration 0.8s, delay 2000ms before showing)
+- Added compliance note: "En acceptant, vous consentez à notre utilisation des cookies."
+- Changed privacy link from <a> to <button> with navigate() for SPA consistency
+- Better backdrop-blur-md and refined shadow
+
+**LegalPages.tsx:**
+- Added breadcrumb navigation (Accueil > Légal > Page Title) with ChevronRight icons
+- Added decorative gold circles in hero background
+- Added FileText icon badge in hero
+- Added "Dernière mise à jour : 15 janvier 2025" with Calendar icon
+- Built TableOfContents component with IntersectionObserver for active heading tracking
+- Table of contents has numbered gold circles that highlight on scroll
+- Jump links with smooth scroll behavior and scroll-mt-28 offset
+- Section headings now have gold accent bar prefix (w-5 h-px bg-gold)
+- Improved legal text readability: leading-[1.8], better spacing (my-3, mt-10 mb-5)
+- Added compliance disclaimer at bottom with ShieldCheck icon and link to contact
+- Redesigned footer links as 2-column grid with active state highlighting
+- Added LEGAL_LABELS map for breadcrumb display names
+
+**NotFoundPage.tsx:**
+- Increased 404 number to text-8xl md:text-9xl
+- Added animated gold ring behind the number (rotating solid + counter-rotating dashed border)
+- Added gold shimmer overlay on the 404 text with pulsing opacity
+- More empathetic description: "Ne vous inquiétez pas, nous sommes là pour vous aider"
+- Added "Suggestions" section with 4 popular page cards (Accueil, Services, Contact, Blog)
+- Suggestion cards have gold icon containers, hover effects, chevron arrows
+- Better mobile layout with 2-column grid for suggestions
+- Changed window.location.hash to navigate() for SPA consistency
+- Removed unused ArrowLeft import, added ChevronRight and page-specific icons
+
+**Footer.tsx:**
+- Newsletter form now POSTs to /api/newsletter with { email }
+- Added useState for form status: idle | loading | success | error
+- Added error message state with inline error display (AlertCircle icon)
+- Loading state shows spinning Loader2 icon and disables input/button
+- Success state shows animated "Merci pour votre inscription!" with Check icon (resets after 5s)
+- Form resets email input on success, clears error on input change
+- Added framer-motion import for success animation
+- Added proper form element with onSubmit handler and email required validation
+
+- Ran ESLint: 0 errors, 1 pre-existing warning (custom font in layout.tsx)
+- Dev server compiles and serves HTTP 200 successfully
+
+Stage Summary:
+- 11 new premium CSS utility classes added to globals.css
+- Cookie banner redesigned with editorial copy and compliance note
+- Legal pages enhanced with TOC, breadcrumbs, date, compliance disclaimer
+- 404 page upgraded with animated gold ring, shimmer, and suggestions grid
+- Footer newsletter form fully functional with API integration and state management
+- All components maintain consistent premium design language
+- Zero lint errors
+
+---
+Task ID: 5-a
+Agent: full-stack-developer
+Task: Split HomePage.tsx into separate files + Add Testimonials section
+
+Work Log:
+- Read the full 1308-line HomePage.tsx to understand all sections and dependencies
+- Created /src/components/home/ directory with 16 files:
+  1. sections.tsx — Shared types, ICON_MAP, fadeUp/fadeIn/staggerContainer animations, KEY_FIGURES, TRUST_MODULES, FAQ_ITEMS, TRUST_BADGES (re-export), useCounter hook, AnimatedSection component, SectionHeader component
+  2. HeroSection.tsx — Hero with parallax gold circles, CTAs, mini trust cards
+  3. TrustBar.tsx — Trust badges horizontal bar with gold dot separators
+  4. KeyFiguresSection.tsx — Dark section with animated counters (20+, 500+, 12, 24mo)
+  5. PositioningSection.tsx — Vision statement section
+  6. ServicesSection.tsx — 8 services grid with icons and links
+  7. MethodPreviewSection.tsx — 5-step methodology timeline preview
+  8. InternationalPreviewSection.tsx — 6 jurisdiction cards with expand/collapse
+  9. TrustCredibilitySection.tsx — 6 trust module cards with animated counters
+  10. ComparisonSection.tsx — OPTIMISE vs. classique two-column comparison
+  11. CaseStudiesPreviewSection.tsx — 3 case study preview cards
+  12. OffersPreviewSection.tsx — 4 pricing offer cards with featured highlight
+  13. FaqSection.tsx — FAQ accordion with 6 questions, expand/collapse animation
+  14. FinalCTASection.tsx — Dark CTA with concentric gold circles
+  15. TestimonialsSection.tsx — NEW "Témoignages" section with 3 anonymous client testimonials, gold star ratings, serif italic quotes, gold-left-border anonymous labels, card-gold-glow hover, decorative marquee of trust dots, centered "Prenez rendez-vous" CTA
+  16. index.tsx — Composes all 14 sections into HomePage default export (TestimonialsSection placed between FaqSection and FinalCTASection)
+- Updated page.tsx lazy import from @/components/pages/HomePage to @/components/home
+- Each section file has 'use client' directive and imports its own dependencies
+- Shared helpers imported from ./sections (no duplication)
+- All existing functionality preserved exactly — pure code relocation
+- Ran ESLint: 0 errors (1 pre-existing warning about fonts)
+
+Stage Summary:
+- HomePage.tsx split from 1 monolithic 1308-line file into 16 focused module files
+- Zero code duplication — all shared logic centralized in sections.tsx
+- New TestimonialsSection added between FAQ and Final CTA with 3 premium anonymous client reviews
+- All framer-motion animations preserved (fadeUp, fadeIn, staggerContainer, parallax)
+- Dev server compiles and serves HTTP 200 successfully
+
+---
+Task ID: 5-b
+Agent: full-stack-developer
+Task: Premium design improvements for 5 sub-pages (ServiceDetailPage, CaseStudiesPage, InternationalPage, OffersPage, BlogArticlePage)
+
+Work Log:
+
+**ServiceDetailPage.tsx:**
+- Added hero banner with decorative gold circle SVGs (3 circles), service icon from ICON_MAP with gradient border decoration
+- Added breadcrumb navigation: Accueil > Services > [Service Name] with gold chevron separators
+- Created "En résumé" sidebar alongside main content with:
+  - Gold-tinted header bar
+  - "Pour qui" section with gold-bordered box
+  - "Durée typique" with Clock icon: "Sur devis après audit"
+  - "Processus" summary: 4 steps with gold numbered circles
+- Main content: stagger entrance animations (staggerContainer + fadeInUp)
+- Improved typography: 15px body text, better spacing between sections
+- "Processus détaillé" section with numbered gold circles and gradient connecting lines
+- Deliverables section in premium card with gold-filled checkmarks
+- Compliance note: upgraded to 2px gold border callout box with gold label
+- Added "Questions fréquentes" accordion with 3 service-specific questions per service (8 services × 3 questions = 24 total FAQs)
+- FAQ data covers: creation-societes, structuration-fiscale, holding-groupe, deploiement-international, comptes-bancaires, comptabilite-conformite, audit-strategique, developpement-business
+- CTA section with gold accent line at top, btn-sweep animation
+- Quick CTA in sidebar (dark charcoal card)
+
+**CaseStudiesPage.tsx:**
+- Added hero with 3 decorative gold circles
+- First case study displayed as FEATURED with full-width timeline layout:
+  - Gold gradient accent line at top
+  - "Cas anonymisé — Étude principale" badge with gold left border
+  - Timeline format with 4 steps (Situation initiale, Objectif, Stratégie, Résultat)
+  - Each step has contextual icon (ClipboardList, Target, Zap, Trophy)
+  - Vertical gold gradient line connecting timeline nodes
+  - Structure implemented in gold-bordered callout
+  - Compliance note at bottom
+- Other case studies in 2-column grid with preview text visible (initial situation shown in card)
+- Each card has gold accent bar at top (gradient)
+- CTA section with gold accent line
+
+**InternationalPage.tsx:**
+- Added hero with 3 decorative gold circles
+- Redesigned tab navigation: gold underline indicator (border-b-2) instead of background pills
+- Tabs use border-bottom style with gold active state and smooth transitions
+- Jurisdiction cards upgraded:
+  - Gold gradient top accent bar
+  - Larger flag (text-4xl) and typography (text-2xl/28px)
+  - "Usage stratégique" in gold-bordered callout box (border-gold/25, bg-gold-muted/15)
+  - Advantages with gold-filled checkmark circles (Check in gold circle)
+  - "Conformité" reminder badge with uppercase label
+- Added compliance disclaimer section at bottom: dark charcoal box with Shield icon
+- Improved overall spacing and gold accents
+
+**OffersPage.tsx:**
+- Added hero with 3 decorative gold circles
+- Gold top gradient on all offer cards (featured: full gradient, others: partial)
+- Added comprehensive comparison table below the cards:
+  - 15 features × 4 offers
+  - CheckCircle2 for included features (gold), X for excluded (muted)
+  - Featured offer column highlighted with gold-tinted background
+  - Responsive: horizontal scroll on mobile (min-w-640px)
+- Added FAQ section with 3 pricing questions (Accordion component)
+- CTA section with gold accent line
+
+**BlogArticlePage.tsx:**
+- Enhanced hero section: added reading time (Clock icon) and date (Calendar icon) metadata
+- Category badge moved higher with more spacing
+- Meta info displayed with separator dot
+- Created "Table des matières" (Table of Contents) sidebar component:
+  - Extracts H2/H3 headings from article content
+  - Only shows if 2+ headings
+  - H3 items indented
+  - Scroll margin offset (scroll-mt-28) for sticky header
+- Added share buttons in premium gold-bordered bar:
+  - LinkedIn, Twitter/X, Mail icons
+  - Gold background circles with hover effects
+- Added author box at bottom: "Rédigé par l'équipe OPTIMISE Strategy" with User icon
+- Improved article typography: text-[15px] for list items, leading-[1.85] for paragraphs, larger headings
+- All sections use framer-motion stagger entrance animations
+- Added staggerContainer and fadeInUp animation variants
+
+- Ran ESLint: 0 errors, 1 pre-existing warning (custom font in layout.tsx)
+- Dev server compiles and serves HTTP 200 successfully
+
+Stage Summary:
+- 5 pages significantly improved with premium editorial design
+- ServiceDetailPage: sidebar layout with summary, process, 24 service-specific FAQs
+- CaseStudiesPage: featured case study with timeline format
+- InternationalPage: gold underline tabs, premium jurisdiction cards
+- OffersPage: 15-feature comparison table, FAQ section
+- BlogArticlePage: TOC, share buttons, author box, reading time
+- Consistent use of decorative gold circles, stagger animations, gold accents
+- All pages maintain responsive design with mobile-first approach
+- Zero lint errors

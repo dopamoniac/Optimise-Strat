@@ -1,0 +1,74 @@
+'use client';
+
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { Building2, ChevronRight } from 'lucide-react';
+import { SERVICES } from '@/lib/constants';
+import { useRouter } from '@/lib/router';
+import { staggerContainer, fadeUp, SectionHeader, ICON_MAP } from './sections';
+
+export default function ServicesSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const { navigate } = useRouter();
+
+  return (
+    <section id="services" className="bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          label="Nos expertises"
+          title="Des solutions stratégiques complètes"
+        />
+
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          variants={staggerContainer}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        >
+          {SERVICES.map((service, i) => {
+            const Icon = ICON_MAP[service.icon] || Building2;
+            return (
+              <motion.div
+                key={service.slug}
+                variants={fadeUp}
+                custom={i}
+                className="card-gold-glow group rounded-xl border border-border/60 bg-ivory/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/20 md:p-8"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/5 transition-colors group-hover:border-gold/40 group-hover:bg-gold/10">
+                    <Icon className="h-6 w-6 text-gold" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-serif text-sm font-medium text-gold/50">
+                        0{i + 1}
+                      </span>
+                      <h3 className="font-serif text-xl font-medium text-foreground">
+                        {service.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gold/70">
+                      {service.subtitle}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {service.shortDescription}
+                    </p>
+                    <button
+                      onClick={() => navigate(`#services/${service.slug}`)}
+                      className="animated-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
+                    >
+                      En savoir plus
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

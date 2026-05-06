@@ -1,8 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowLeft, Home } from 'lucide-react';
+import { Home, Briefcase, MessageSquare, BookOpen, ChevronRight } from 'lucide-react';
 import { useRouter } from '@/lib/router';
+
+const SUGGESTIONS = [
+  { label: 'Accueil', hash: '', icon: Home },
+  { label: 'Services', hash: 'services', icon: Briefcase },
+  { label: 'Contact', hash: 'contact', icon: MessageSquare },
+  { label: 'Blog', hash: 'blog', icon: BookOpen },
+];
 
 export default function NotFoundPage() {
   const { navigate } = useRouter();
@@ -31,23 +38,78 @@ export default function NotFoundPage() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 text-center"
+        className="relative z-10 text-center max-w-lg mx-auto"
       >
-        {/* Large 404 number */}
+        {/* Large 404 number with animated gold ring behind it */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          className="relative inline-block"
         >
-          <span className="block font-serif text-[8rem] font-light leading-none tracking-tight sm:text-[10rem] md:text-[12rem] lg:text-[14rem]"
-            style={{
-              background: 'linear-gradient(135deg, #B5892E 0%, #D6B76A 40%, #F0DCA0 60%, #D6B76A 80%, #B5892E 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
+          {/* Animated gold ring behind the number */}
+          <motion.div
+            className="absolute inset-0 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 0.4 }}
           >
-            404
+            <motion.div
+              className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full border border-gold/15"
+              animate={{
+                rotate: 360,
+                scale: [1, 1.03, 1],
+              }}
+              transition={{
+                rotate: { duration: 20, repeat: Infinity, ease: 'linear' },
+                scale: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            />
+          </motion.div>
+          <motion.div
+            className="absolute inset-0 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 0.6 }}
+          >
+            <motion.div
+              className="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full border border-dashed border-gold/10"
+              animate={{ rotate: -360 }}
+              transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+            />
+          </motion.div>
+
+          {/* The 404 number with gold shimmer */}
+          <span
+            className="relative block font-serif text-8xl md:text-9xl font-light leading-none tracking-tighter sm:tracking-tight"
+          >
+            {/* Shimmer overlay */}
+            <motion.span
+              className="absolute inset-0 gold-shimmer bg-clip-text opacity-30"
+              animate={{ opacity: [0.2, 0.45, 0.2] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              aria-hidden
+              style={{
+                background: 'linear-gradient(90deg, #B5892E, #D6B76A, #F0DCA0, #D6B76A, #B5892E)',
+                backgroundSize: '200% auto',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              404
+            </motion.span>
+            <span
+              className="relative"
+              style={{
+                background: 'linear-gradient(135deg, #B5892E 0%, #D6B76A 40%, #F0DCA0 60%, #D6B76A 80%, #B5892E 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              404
+            </span>
           </span>
         </motion.div>
 
@@ -69,28 +131,62 @@ export default function NotFoundPage() {
           Page introuvable
         </motion.h1>
 
-        {/* Description */}
+        {/* Empathetic description */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
-          className="mx-auto mt-6 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg"
+          className="mx-auto mt-6 max-w-md text-base leading-[1.75] text-muted-foreground md:text-[17px]"
         >
-          La page que vous recherchez n&apos;existe pas ou a été déplacée.
+          Il semble que la page que vous cherchez ait été déplacée ou n&apos;existe plus.
+          <br className="hidden sm:block" />
+          {' '}Ne vous inquiétez pas, nous sommes là pour vous aider à retrouver votre chemin.
         </motion.p>
 
-        {/* CTA Button */}
+        {/* Suggestions section */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 1.0 }}
           className="mt-10"
         >
+          <p className="text-xs font-sans font-semibold uppercase tracking-[0.18em] text-gold mb-4">
+            Suggestions
+          </p>
+          <div className="grid grid-cols-2 gap-2.5">
+            {SUGGESTIONS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.hash}
+                  onClick={() => navigate(item.hash)}
+                  className="group flex items-center gap-3 p-3.5 sm:p-4 rounded-sm bg-white/70 border border-border/50 hover:border-gold/20 hover:bg-white transition-all duration-300 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                >
+                  <div className="w-8 h-8 rounded-full bg-gold/8 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/15 transition-colors duration-300">
+                    <Icon className="w-3.5 h-3.5 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="text-sm font-sans text-graphite group-hover:text-gold transition-colors duration-200 truncate">
+                      {item.label}
+                    </span>
+                    <ChevronRight className="w-3 h-3 text-muted-foreground/30 group-hover:text-gold group-hover:translate-x-0.5 transition-all duration-200 flex-shrink-0" />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Primary CTA Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 1.2 }}
+          className="mt-10"
+        >
           <button
-            onClick={() => {
-              window.location.hash = '';
-            }}
-            className="btn-sweep inline-flex items-center gap-3 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20"
+            onClick={() => navigate('')}
+            className="btn-sweep inline-flex items-center gap-3 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20 border border-gold/20"
           >
             <Home className="h-4 w-4" />
             Retour à l&apos;accueil

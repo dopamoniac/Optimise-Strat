@@ -2,7 +2,16 @@
 
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  Calendar,
+  Linkedin,
+  Twitter,
+  Mail,
+  User,
+} from 'lucide-react';
 import { BLOG_POSTS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { Badge } from '@/components/ui/badge';
@@ -16,12 +25,50 @@ const fadeUp = {
   }),
 };
 
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
+};
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 interface BlogArticlePageProps {
   slug: string;
 }
 
+function extractHeadings(content: string) {
+  const headings: { id: string; text: string; level: number }[] = [];
+  const paragraphs = content.split('\n\n');
+  let h2Count = 0;
+  paragraphs.forEach((block) => {
+    const trimmed = block.trim();
+    if (trimmed.startsWith('## ')) {
+      h2Count++;
+      const text = trimmed.slice(3);
+      headings.push({ id: `heading-${h2Count}`, text, level: 2 });
+    }
+    if (trimmed.startsWith('### ')) {
+      h2Count++;
+      const text = trimmed.slice(4);
+      headings.push({ id: `heading-${h2Count}`, text, level: 3 });
+    }
+  });
+  return headings;
+}
+
 function renderContent(content: string) {
   const paragraphs = content.split('\n\n');
+  let h2Count = 0;
 
   return paragraphs.map((block, idx) => {
     const trimmed = block.trim();
@@ -29,8 +76,13 @@ function renderContent(content: string) {
 
     // H2 heading
     if (trimmed.startsWith('## ')) {
+      h2Count++;
       return (
-        <h2 key={idx} className="font-serif text-2xl sm:text-3xl text-foreground mt-12 mb-6 tracking-tight">
+        <h2
+          key={idx}
+          id={`heading-${h2Count}`}
+          className="font-serif text-2xl sm:text-3xl text-foreground mt-14 mb-6 tracking-tight scroll-mt-28"
+        >
           {trimmed.slice(3)}
         </h2>
       );
@@ -38,8 +90,13 @@ function renderContent(content: string) {
 
     // H3 heading
     if (trimmed.startsWith('### ')) {
+      h2Count++;
       return (
-        <h3 key={idx} className="font-serif text-xl sm:text-2xl text-foreground mt-8 mb-4">
+        <h3
+          key={idx}
+          id={`heading-${h2Count}`}
+          className="font-serif text-xl sm:text-2xl text-foreground mt-10 mb-4 scroll-mt-28"
+        >
           {trimmed.slice(4)}
         </h3>
       );
@@ -55,7 +112,7 @@ function renderContent(content: string) {
             return (
               <li key={liIdx} className="flex items-start gap-3">
                 <span className="text-gold mt-1.5 flex-shrink-0 text-xs">◆</span>
-                <span className="text-muted-foreground leading-relaxed font-light" dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(text) }} />
+                <span className="text-muted-foreground leading-relaxed font-light text-[15px]" dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(text) }} />
               </li>
             );
           })}
@@ -75,7 +132,7 @@ function renderContent(content: string) {
                 <span className="text-gold font-serif font-semibold mt-0.5 flex-shrink-0 text-sm">
                   {String(liIdx + 1).padStart(2, '0')}
                 </span>
-                <span className="text-muted-foreground leading-relaxed font-light" dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(text) }} />
+                <span className="text-muted-foreground leading-relaxed font-light text-[15px]" dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(text) }} />
               </li>
             );
           })}
@@ -87,7 +144,7 @@ function renderContent(content: string) {
     return (
       <p
         key={idx}
-        className="text-muted-foreground leading-[1.8] font-light text-[17px] my-5"
+        className="text-muted-foreground leading-[1.85] font-light text-[17px] my-6"
         dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(trimmed) }}
       />
     );
@@ -95,61 +152,98 @@ function renderContent(content: string) {
 }
 
 function formatInlineMarkdown(text: string): string {
-  // Bold (**text**)
   let result = text.replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground font-medium">$1</strong>');
   return result;
 }
 
-function PageHero({ title, category }: { title: string; category: string }) {
+function ShareButtons({ title }: { title: string }) {
+  const encodedTitle = encodeURIComponent(title);
+  const url = typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : '';
+
   return (
-    <section className="relative pt-32 pb-16 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-background" />
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
-
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <button
-            onClick={() => {
-              window.location.hash = 'blog';
-            }}
-            className="flex items-center gap-2 text-white/50 hover:text-white/80 text-sm font-light transition-colors duration-300 mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Retour aux actualités
-          </button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-4"
+    <div className="border border-gold/25 rounded-xl p-5 bg-gold-muted/10">
+      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
+        Partager cet article
+      </p>
+      <div className="flex items-center gap-3">
+        <a
+          href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-9 h-9 rounded-lg bg-gold/10 hover:bg-gold/20 flex items-center justify-center transition-colors duration-200"
+          aria-label="Partager sur LinkedIn"
         >
-          <Badge
-            variant="secondary"
-            className="text-xs font-light bg-gold/20 text-gold-light border-0 backdrop-blur-sm"
-          >
-            {category}
-          </Badge>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight"
+          <Linkedin className="w-4 h-4 text-gold" />
+        </a>
+        <a
+          href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${url}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-9 h-9 rounded-lg bg-gold/10 hover:bg-gold/20 flex items-center justify-center transition-colors duration-200"
+          aria-label="Partager sur X / Twitter"
         >
-          {title}
-        </motion.h1>
+          <Twitter className="w-4 h-4 text-gold" />
+        </a>
+        <a
+          href={`mailto:?subject=${encodedTitle}&body=${url}`}
+          className="w-9 h-9 rounded-lg bg-gold/10 hover:bg-gold/20 flex items-center justify-center transition-colors duration-200"
+          aria-label="Partager par email"
+        >
+          <Mail className="w-4 h-4 text-gold" />
+        </a>
       </div>
-    </section>
+    </div>
+  );
+}
+
+function TableOfContents({
+  headings,
+}: {
+  headings: { id: string; text: string; level: number }[];
+}) {
+  if (headings.length < 2) return null;
+
+  return (
+    <div className="bg-card border border-border/50 rounded-sm p-6 mb-6">
+      <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">Table des matières</p>
+      <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-5" />
+      <nav>
+        <ul className="space-y-2.5">
+          {headings.map((heading) => (
+            <li key={heading.id}>
+              <a
+                href={`#${heading.id}`}
+                className={`text-sm leading-snug hover:text-gold transition-colors duration-200 block ${
+                  heading.level === 3 ? 'pl-4 text-muted-foreground/70' : 'text-foreground/80 font-medium'
+                }`}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+function AuthorBox() {
+  return (
+    <div className="bg-card border border-border/50 rounded-sm p-6 mt-6">
+      <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">Auteur</p>
+      <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-5" />
+      <div className="flex items-start gap-3">
+        <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0">
+          <User className="w-5 h-5 text-gold" />
+        </div>
+        <div>
+          <p className="font-serif text-foreground text-sm">Rédigé par l&apos;équipe OPTIMISE Strategy</p>
+          <p className="text-muted-foreground text-xs mt-1 leading-relaxed">
+            Conseil en architectures juridiques et fiscales sur mesure depuis 2004.
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -162,6 +256,19 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
     () => BLOG_POSTS.filter((p) => p.slug !== slug && p.published),
     [slug]
   );
+
+  const headings = useMemo(
+    () => (article ? extractHeadings(article.content) : []),
+    [article]
+  );
+
+  // Estimate reading time
+  const readingTime = useMemo(() => {
+    if (!article) return '';
+    const wordCount = article.content.split(/\s+/).length;
+    const minutes = Math.max(1, Math.ceil(wordCount / 250));
+    return `${minutes} min de lecture`;
+  }, [article]);
 
   if (!article) {
     return (
@@ -189,7 +296,80 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHero title={article.title} category={article.category} />
+      {/* Hero */}
+      <section className="relative pt-32 pb-16 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-background" />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
+            backgroundSize: '40px 40px',
+          }}
+        />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Back link */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <button
+              onClick={() => {
+                window.location.hash = 'blog';
+              }}
+              className="flex items-center gap-2 text-white/50 hover:text-white/80 text-sm font-light transition-colors duration-300 mb-8"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Retour aux actualités
+            </button>
+          </motion.div>
+
+          {/* Category badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mb-5"
+          >
+            <Badge
+              variant="secondary"
+              className="text-xs font-light bg-gold/20 text-gold-light border-0 backdrop-blur-sm"
+            >
+              {article.category}
+            </Badge>
+          </motion.div>
+
+          {/* Title */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight mb-6"
+          >
+            {article.title}
+          </motion.h1>
+
+          {/* Meta: reading time & date */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.35 }}
+            className="flex items-center gap-5 text-white/40 text-sm"
+          >
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5" />
+              <span>{readingTime}</span>
+            </div>
+            <div className="w-1 h-1 rounded-full bg-white/20" />
+            <div className="flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Article de fond</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* Article content + Sidebar */}
       <section className="py-16">
@@ -218,8 +398,13 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
               {/* Content */}
               <div className="prose-custom">{renderContent(article.content)}</div>
 
+              {/* Share buttons */}
+              <div className="mt-14">
+                <ShareButtons title={article.title} />
+              </div>
+
               {/* Bottom CTA */}
-              <div className="mt-16 pt-8 border-t border-border/30">
+              <div className="mt-14 pt-8 border-t border-border/30">
                 <div className="bg-charcoal rounded-sm p-8 text-center">
                   <h3 className="font-serif text-xl text-white mb-3">
                     Besoin d&apos;un conseil personnalisé ?
@@ -246,9 +431,13 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
               className="w-full lg:w-80 flex-shrink-0"
             >
               <div className="lg:sticky lg:top-24">
-                <div className="bg-white border border-border/50 rounded-sm p-6">
+                {/* Table of Contents */}
+                <TableOfContents headings={headings} />
+
+                {/* Related Articles */}
+                <div className="bg-white border border-border/50 rounded-sm p-6 mb-6">
                   <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">Articles similaires</p>
-                  <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-6" />
+                  <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-5" />
                   <div className="space-y-5">
                     {otherArticles.map((other) => (
                       <button
@@ -272,7 +461,10 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
                   </div>
                 </div>
 
-                {/* Quick audit CTA in sidebar */}
+                {/* Author */}
+                <AuthorBox />
+
+                {/* Quick audit CTA */}
                 <div className="mt-6 bg-charcoal rounded-sm p-6">
                   <p className="text-white font-serif text-lg mb-2">Audit stratégique</p>
                   <p className="text-white/50 text-xs font-light mb-4 leading-relaxed">

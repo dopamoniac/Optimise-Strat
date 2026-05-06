@@ -309,3 +309,74 @@ input:focus, textarea:focus, select:focus {
 .expand-content > div {
   overflow: hidden;
 }
+
+/* Premium glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(181, 137, 46, 0.1);
+}
+
+.glass-card-dark {
+  background: rgba(23, 23, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(181, 137, 46, 0.15);
+}
+
+/* Premium text shadow */
+.text-shadow-gold {
+  text-shadow: 0 2px 10px rgba(181, 137, 46, 0.15);
+}
+
+/* Gold gradient border animation */
+@keyframes border-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.gold-border-animated {
+  border-image: linear-gradient(90deg, #B5892E, #D6B76A, #B5892E) 1;
+  background-size: 200% 100%;
+  animation: border-shimmer 3s linear infinite;
+}
+
+/* Premium image overlay */
+.image-overlay-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(11, 11, 11, 0.3), rgba(181, 137, 46, 0.1));
+  pointer-events: none;
+}
+
+/* Elegant scroll indicator */
+@keyframes scroll-hint {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(8px); }
+}
+
+.scroll-hint {
+  animation: scroll-hint 2s ease-in-out infinite;
+}
+
+/* Premium underline decoration */
+.underline-gold {
+  position: relative;
+}
+.underline-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #B5892E, transparent);
+}
+
+/* Premium focus ring for inputs (focus-visible specificity) */
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(181, 137, 46, 0.2), 0 0 0 4px rgba(181, 137, 46, 0.05);
+}

@@ -12,7 +12,7 @@ import { BackToTop } from '@/components/layout/BackToTop';
 import { PageSkeleton } from '@/components/luxury/PageSkeleton';
 
 // Lazy load all page components for better initial load
-const HomePage = lazy(() => import('@/components/pages/HomePage'));
+const HomePage = lazy(() => import('@/components/home'));
 const ServicesPage = lazy(() => import('@/components/pages/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('@/components/pages/ServiceDetailPage'));
 const MethodologyPage = lazy(() => import('@/components/pages/MethodologyPage'));
