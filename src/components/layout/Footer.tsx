@@ -85,14 +85,14 @@ export function Footer() {
             <div className="flex items-center gap-3 mt-1 float-gentle">
               <a
                 href="#"
-                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300 icon-hover-bounce"
+                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 social-link-gold-glow icon-hover-bounce"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-3.5 h-3.5" strokeWidth={1.5} />
               </a>
               <a
                 href="#"
-                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300 icon-hover-bounce"
+                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 social-link-gold-glow icon-hover-bounce"
                 aria-label="Twitter / X"
               >
                 <Twitter className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -184,7 +184,7 @@ export function Footer() {
                   </motion.span>
                 </motion.div>
               ) : (
-                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2 focus-ring-gold rounded-sm border border-transparent p-1 -m-1">
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2 input-gold-focus rounded-sm border border-transparent p-1 -m-1">
                   <div className="flex rounded-sm overflow-hidden">
                     <input
                       type="email"
@@ -203,7 +203,7 @@ export function Footer() {
                         'flex-1 min-w-0 px-4 py-3 text-sm font-sans',
                         'bg-deep-black border border-ivory/10 text-ivory placeholder-ivory/25',
                         'focus:border-gold focus:outline-none transition-all duration-300',
-                        'focus:shadow-[0_0_0_3px_rgba(181,137,46,0.25),0_0_12px_rgba(181,137,46,0.1)]',
+                        'focus:shadow-[0_0_0_3px_rgba(181,137,46,0.25),0_0_16px_rgba(181,137,46,0.12),0_0_32px_rgba(181,137,46,0.06)]',
                         'disabled:opacity-50',
                         'rounded-sm',
                         status === 'error' && 'border-red-400/40 focus:border-red-400/60'

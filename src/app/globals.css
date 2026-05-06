@@ -1653,3 +1653,218 @@ html {
     transform: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   Session 5 Enhancement — Styling Improvements & New Features
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Glass-morphism navigation effect on scroll */
+.nav-scrolled {
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-bottom: 1px solid rgba(181, 137, 46, 0.12);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(181, 137, 46, 0.03);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .nav-scrolled {
+  background: rgba(11, 11, 11, 0.82) !important;
+  border-bottom-color: rgba(214, 183, 106, 0.1);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(214, 183, 106, 0.03);
+}
+
+/* 2. Animated gold corner SVG accent for cards */
+.card-corner-accent {
+  position: relative;
+  overflow: hidden;
+}
+.card-corner-accent .corner-tl,
+.card-corner-accent .corner-tr,
+.card-corner-accent .corner-bl,
+.card-corner-accent .corner-br {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-corner-accent .corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #B5892E;
+  border-left: 2px solid #B5892E;
+  border-radius: 2px 0 0 0;
+}
+.card-corner-accent .corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid #B5892E;
+  border-right: 2px solid #B5892E;
+  border-radius: 0 2px 0 0;
+}
+.card-corner-accent .corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid #B5892E;
+  border-left: 2px solid #B5892E;
+  border-radius: 0 0 0 2px;
+}
+.card-corner-accent .corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #B5892E;
+  border-right: 2px solid #B5892E;
+  border-radius: 0 0 2px 0;
+}
+.card-corner-accent.in-view .corner-tl {
+  opacity: 1;
+  animation: corner-draw-tl 0.5s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card-corner-accent.in-view .corner-tr {
+  opacity: 1;
+  animation: corner-draw-tr 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card-corner-accent.in-view .corner-bl {
+  opacity: 1;
+  animation: corner-draw-bl 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card-corner-accent.in-view .corner-br {
+  opacity: 1;
+  animation: corner-draw-br 0.5s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.dark .card-corner-accent .corner-tl,
+.dark .card-corner-accent .corner-tr,
+.dark .card-corner-accent .corner-bl,
+.dark .card-corner-accent .corner-br {
+  border-color: #D6B76A;
+}
+@keyframes corner-draw-tl {
+  0% { opacity: 0; clip-path: inset(0 100% 100% 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes corner-draw-tr {
+  0% { opacity: 0; clip-path: inset(0 0 100% 100%); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes corner-draw-bl {
+  0% { opacity: 0; clip-path: inset(100% 100% 0 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes corner-draw-br {
+  0% { opacity: 0; clip-path: inset(100% 0 0 100%); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* 3. Enhanced gold border glow on form input focus */
+.input-gold-focus {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input-gold-focus:focus-within {
+  box-shadow: 0 0 0 2px rgba(181, 137, 46, 0.2), 0 0 0 4px rgba(181, 137, 46, 0.05);
+}
+.input-gold-focus input,
+.input-gold-focus textarea {
+  border-color: rgba(181, 137, 46, 0.2) !important;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input-gold-focus input:focus,
+.input-gold-focus textarea:focus {
+  border-color: #B5892E !important;
+  box-shadow:
+    0 0 0 3px rgba(181, 137, 46, 0.1),
+    0 0 16px rgba(181, 137, 46, 0.12),
+    0 0 32px rgba(181, 137, 46, 0.06) !important;
+  outline: none;
+}
+.dark .input-gold-focus:focus-within {
+  box-shadow: 0 0 0 2px rgba(214, 183, 106, 0.2), 0 0 0 4px rgba(214, 183, 106, 0.05);
+}
+.dark .input-gold-focus input,
+.dark .input-gold-focus textarea {
+  border-color: rgba(214, 183, 106, 0.2) !important;
+}
+.dark .input-gold-focus input:focus,
+.dark .input-gold-focus textarea:focus {
+  border-color: #D6B76A !important;
+  box-shadow:
+    0 0 0 3px rgba(214, 183, 106, 0.1),
+    0 0 16px rgba(214, 183, 106, 0.12),
+    0 0 32px rgba(214, 183, 106, 0.06) !important;
+}
+
+/* 4. Subtle bounce animation for stat numbers */
+@keyframes stat-bounce-in {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08); }
+  50% { transform: scale(0.97); }
+  70% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.stat-bounce {
+  animation: stat-bounce-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 5. Social link gold glow on hover */
+.social-link-gold-glow {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-link-gold-glow:hover {
+  box-shadow: 0 0 16px rgba(214, 183, 106, 0.3), 0 0 32px rgba(214, 183, 106, 0.1);
+  border-color: rgba(214, 183, 106, 0.5) !important;
+  color: #E9C878 !important;
+  transform: translateY(-2px);
+}
+
+/* 6. Play button pulse ring animation */
+@keyframes play-ring-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+.play-button-pulse {
+  animation: play-ring-pulse 2.5s ease-in-out infinite;
+}
+.play-button-pulse-fast {
+  animation: play-ring-pulse 1.5s ease-in-out infinite;
+}
+
+/* 7. Section progress indicator styles */
+.section-progress-dot {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-progress-dot.active {
+  background: #B5892E;
+  box-shadow: 0 0 8px rgba(181, 137, 46, 0.4);
+  transform: scale(1.3);
+}
+.dark .section-progress-dot.active {
+  background: #D6B76A;
+  box-shadow: 0 0 8px rgba(214, 183, 106, 0.4);
+}
+
+/* 8. Reduced motion overrides for Session 5 Enhancement */
+@media (prefers-reduced-motion: reduce) {
+  .card-corner-accent .corner-tl,
+  .card-corner-accent .corner-tr,
+  .card-corner-accent .corner-bl,
+  .card-corner-accent .corner-br {
+    animation: none !important;
+    opacity: 0.5 !important;
+  }
+  .stat-bounce {
+    animation: none !important;
+  }
+  .play-button-pulse,
+  .play-button-pulse-fast {
+    animation: none !important;
+  }
+}

@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { staggerContainer, fadeUp, useCounter, KEY_FIGURES, formatNumber } from './sections';
+import { cn } from '@/lib/utils';
 
 export default function KeyFiguresSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -63,10 +64,15 @@ function KeyFigureItem({
 
       {/* Number with gold gradient + growth arrow */}
       <div className="flex items-baseline gap-1.5">
-        <span className="text-gold-gradient font-serif text-5xl font-light tracking-tight md:text-6xl">
+        <motion.span
+          className={cn(
+            'text-gold-gradient font-serif text-5xl font-light tracking-tight md:text-6xl',
+            isComplete && 'stat-bounce'
+          )}
+        >
           {formatNumber(displayedValue)}
           <span className="font-serif text-4xl font-light md:text-5xl">{fig.suffix}</span>
-        </span>
+        </motion.span>
         {/* Growth arrow indicator */}
         <motion.span
           initial={{ opacity: 0, y: 4 }}

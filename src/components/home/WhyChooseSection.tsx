@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Shield, Users, CheckCircle, TrendingUp, ChevronDown } from 'lucide-react';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { useRef } from 'react';
 
 // ───────────────────────────────────────────────────────────
 // Reasons data
@@ -95,11 +96,14 @@ function ReasonItem({
   onToggle: () => void;
 }) {
   const Icon = reason.icon;
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, margin: '-40px' });
 
   return (
     <motion.div
+      ref={cardRef}
       variants={fadeUpItem}
-      className={`relative cursor-pointer rounded-xl border transition-colors duration-300 ${
+      className={`relative cursor-pointer rounded-xl border transition-colors duration-300 card-corner-accent ${isInView ? 'in-view' : ''} ${
         isActive
           ? 'border-gold/25 bg-white shadow-sm'
           : 'border-gold/[0.08] bg-white/60 hover:border-gold/15 hover:bg-white/80'
@@ -115,6 +119,11 @@ function ReasonItem({
       }}
       aria-expanded={isActive}
     >
+      {/* Animated gold corner accents */}
+      <span className="corner-tl" />
+      <span className="corner-tr" />
+      <span className="corner-bl" />
+      <span className="corner-br" />
       {/* Gold left border accent when active */}
       <div
         className={`absolute bottom-0 left-0 top-0 w-1 rounded-l-xl transition-all duration-400 ${

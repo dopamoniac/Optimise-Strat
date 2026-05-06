@@ -931,3 +931,146 @@ Work Log:
 5. Add structured data (JSON-LD) for SEO
 6. Consider PWA/offline support
 7. Accessibility audit: ARIA labels, keyboard navigation, screen reader testing
+
+---
+Task ID: Session 5 Enhancement
+Agent: full-stack-developer
+Task: Styling improvements and new features
+
+Work Log:
+- Read worklog.md and all existing components (Navigation, Footer, KeyFiguresSection, WhyChooseSection, VideoTestimonialsSection, page.tsx, home/index.tsx) to understand full project history and design system
+- Added 8 new CSS utility classes to globals.css (~215 lines) before the reduced-motion section:
+  1. `.nav-scrolled` — glass-morphism navigation effect (backdrop-blur-16px + saturate, semi-transparent bg, gold border, multi-layer shadow, dark mode support)
+  2. `.card-corner-accent` — animated gold corner accents with clip-path draw-in animations (4 corners: TL/TR/BL/BR with staggered delays, dark mode, reduced-motion support)
+  3. `.input-gold-focus` — enhanced gold border glow on form input focus (focus-within detection, triple-layer gold box-shadow, dark mode)
+  4. `.stat-bounce` — subtle scale bounce animation for stat numbers (scale 1→1.08→0.97→1.03→1)
+  5. `.social-link-gold-glow` — gold glow on hover for social media links (box-shadow glow, border color change, color shift, translateY lift)
+  6. `.play-button-pulse` / `.play-button-pulse-fast` — pulse ring animations for play button overlay
+  7. `.section-progress-dot` / `.section-progress-dot.active` — section progress indicator dot styles (gold highlight, glow, scale)
+  8. Reduced-motion overrides for all new animations
+
+- Enhanced Navigation.tsx:
+  - Replaced inline Tailwind scroll styles with `.nav-scrolled` CSS class for cleaner glass-morphism effect
+  - Simplified header className (removed inline style attribute for borderBottom)
+
+- Enhanced Footer.tsx:
+  - Social media links: replaced `hover:text-gold hover:border-gold/40 transition-colors duration-300` with `social-link-gold-glow` class for gold glow + lift effect on hover
+  - Newsletter form: changed `focus-ring-gold` to `input-gold-focus` for enhanced animated gold border glow on input focus
+  - Newsletter input: enhanced focus shadow from single-layer to triple-layer gold glow (3px ring + 16px mid + 32px outer)
+
+- Enhanced KeyFiguresSection.tsx:
+  - Added `cn` import from `@/lib/utils`
+  - Added `stat-bounce` CSS class to number display that triggers when counter completes (`isComplete`)
+  - Changed number element from `<span>` to `<motion.span>` for proper animation support
+  - Cleaned up unused imports (useState, useEffect)
+
+- Enhanced WhyChooseSection.tsx:
+  - Added `useInView` and `useRef` imports from React and Framer Motion
+  - Added `cardRef` with `useInView` to each ReasonItem to detect viewport entry
+  - Added `card-corner-accent` class and `in-view` conditional class to each accordion card
+  - Added 4 corner accent spans (`<span className="corner-tl/tr/bl/br" />`) inside each card
+
+- Enhanced VideoTestimonialsSection.tsx:
+  - Added 3-layer play button overlay:
+    1. Outer pulse ring: animated scale/opacity loop (border-2 border-gold/40)
+    2. Middle pulse ring: delayed animated scale/opacity loop (border border-gold/30)
+    3. Gold conic-gradient ring: play-button-pulse CSS animation behind button
+  - Main play button now has `z-10` and `relative` positioning
+  - All rings scale up on hover for interactivity feedback
+
+- Created SectionProgress.tsx (~160 lines):
+  - Fixed right-side vertical progress indicator (desktop only, xl: breakpoint)
+  - 11 section dots corresponding to homepage sections
+  - Uses `useSyncExternalStore` to subscribe to hash changes (avoids setState-in-effect lint error)
+  - IntersectionObserver tracks which section is in viewport (rootMargin: '-30% 0px -60% 0px')
+  - Animated gold progress line fills from top based on active section
+  - Active dot: gold fill + glow + scale(1.3)
+  - AnimatePresence: fades in after 1.5s delay, fades out on page change
+  - Hidden on non-homepage routes
+  - Accessible: aria-label, aria-current, focus-visible ring
+
+- Integrated SectionProgress into page.tsx:
+  - Added import and `{currentPath === '' && <SectionProgress />}` after ScrollProgress
+
+- ESLint: 0 errors (1 pre-existing warning about fonts)
+- Dev server compiles successfully (HTTP 200)
+
+Stage Summary:
+- 6 existing files modified (globals.css, Navigation.tsx, Footer.tsx, KeyFiguresSection.tsx, WhyChooseSection.tsx, VideoTestimonialsSection.tsx)
+- 1 new file created (SectionProgress.tsx)
+- 1 file modified for integration (page.tsx)
+- 8 new CSS utility classes added to globals.css
+- Navigation: glass-morphism scroll effect with nav-scrolled class
+- Footer: social link gold glow + enhanced newsletter input focus
+- KeyFiguresSection: stat-bounce animation when counter completes
+- WhyChooseSection: animated gold corner accents drawn in on viewport entry
+- VideoTestimonialsSection: multi-layer pulsing gold ring play button overlay
+- SectionProgress: desktop-only right-side section tracking indicator
+- All text in French, consistent luxury design system
+- Zero lint errors
+
+---
+Task ID: Session 7 (Main Orchestrator)
+Agent: Main Orchestrator
+Task: Hero image integration, dev server fix, QA testing, styling & feature enhancements
+
+Work Log:
+- Diagnosed preview issue: dev server was being OOM-killed by sandbox environment
+- Confirmed production build succeeds (8.4s compile, 10 static pages generated)
+- Resolved preview by running `bun run dev` and keeping process alive across tool calls
+- Integrated user-uploaded hero background image (luxury office with gold world map + cityscape)
+  - Copied image to `public/images/hero-bg.png`
+  - Redesigned HeroSection: dark background with parallax image, gradient overlays for text readability
+  - Added drop-shadow on text for better readability over the image
+  - Added gold corner SVG accents for premium feel
+  - Changed bg from ivory to charcoal to match the dark luxury image aesthetic
+  - Added next.config.ts image quality configuration [75, 85, 90]
+
+- QA Testing via agent-browser:
+  - Homepage: 8/10 rating from VLM analysis, hero image visible, text readable
+  - Services page: Professional, no layout issues
+  - Contact page: Form properly styled and functional
+  - All navigation working correctly via hash-based SPA routing
+
+- Styling Improvements (via sub-agent):
+  1. Navigation.tsx: Glass-morphism scroll effect with nav-scrolled CSS class
+  2. Footer.tsx: Social link gold glow + enhanced newsletter input focus animation
+  3. KeyFiguresSection.tsx: Stat bounce animation when counter completes
+  4. WhyChooseSection.tsx: Animated gold corner accents drawn in on viewport entry
+  5. VideoTestimonialsSection.tsx: Multi-layer pulsing gold ring play button overlay
+  6. globals.css: 8 new CSS utility classes (nav-scrolled, card-corner-accent, input-gold-focus, stat-bounce, social-link-gold-glow, play-button-pulse, play-button-pulse-fast, section-progress-dot)
+
+- New Features (via sub-agent):
+  1. SectionProgress.tsx: Desktop-only right-side vertical section progress indicator with gold tracking dots
+
+- ESLint: 0 errors throughout (1 pre-existing font warning)
+
+Stage Summary:
+- Hero section redesigned with professional background image (luxury office + world map)
+- Dev server confirmed working with HTTP 200, page loads 252KB of content
+- Visual QA completed on homepage, services, and contact pages via agent-browser
+- 5 components enhanced with new styling
+- 1 new component created (SectionProgress)
+- 8 new CSS utility classes added
+- All French language, consistent luxury design system
+
+## Current Project Status:
+- **Pages**: 15+ pages via hash-based SPA routing
+- **Components**: 25+ reusable components
+- **Hero**: Dark luxury theme with background image, gold gradients, corner accents
+- **CSS**: ~1500+ lines of custom luxury utilities, 60+ utility classes
+- **Features**: Dark mode, search overlay, newsletter, contact form, savings estimator, testimonials carousel, cookie banner/preferences, social proof notifications, floating contact, back to top, scroll progress, section progress, sticky mobile CTA, exit-intent newsletter popup
+- **Lint**: 0 errors, 1 pre-existing warning
+- **QA**: Homepage (8/10), Services (professional), Contact (functional) verified via agent-browser
+
+## Unresolved Issues / Risks:
+1. Dev server is memory-constrained in sandbox - must run `bun run dev` in each session for preview
+2. Next.js Dev Tools "Issues" badge visible in development mode (not visible in production)
+
+## Priority Recommendations for Next Phase:
+1. Test remaining pages (blog article, service detail, admin, legal) via agent-browser
+2. Verify dark mode toggle works with hero section image
+3. Add real images to other sections (team photos, office photos)
+4. Performance optimization: lazy load hero image, optimize bundle size
+5. SEO: Add structured data (JSON-LD) for services and FAQ
+6. Accessibility audit: ensure all interactive elements are keyboard navigable

@@ -88,10 +88,32 @@ function VideoTestimonialCard({
 
         {/* Play button centered */}
         <div className="absolute inset-0 flex items-center justify-center">
+          {/* Outer pulse ring */}
+          <motion.div
+            animate={isHovered ? { scale: 1.3, opacity: 0 } : { scale: 1, opacity: 0.4 }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute h-20 w-20 md:h-24 md:w-24 rounded-full border-2 border-gold/40"
+          />
+          {/* Middle pulse ring */}
+          <motion.div
+            animate={isHovered ? { scale: 1.2, opacity: 0 } : { scale: 1, opacity: 0.25 }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+            className="absolute h-24 w-24 md:h-28 md:w-28 rounded-full border border-gold/30"
+          />
+          {/* Gold ring behind button */}
+          <motion.div
+            animate={isHovered ? { scale: 1.15 } : { scale: 1 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute h-16 w-16 md:h-20 md:w-20 rounded-full play-button-pulse"
+            style={{
+              background: 'conic-gradient(from 0deg, rgba(181,137,46,0.5), rgba(214,183,106,0.2), rgba(181,137,46,0.5))',
+            }}
+          />
+          {/* Main play button */}
           <motion.div
             animate={isHovered ? { scale: 1.12 } : { scale: 1 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-gold/90 shadow-lg shadow-gold/20 md:h-20 md:w-20"
+            className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gold/90 shadow-lg shadow-gold/20 md:h-20 md:w-20 z-10"
           >
             <CirclePlay className="h-8 w-8 text-charcoal md:h-10 md:w-10" />
           </motion.div>

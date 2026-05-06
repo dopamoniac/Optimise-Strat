@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
+import Image from 'next/image';
 import {
   motion,
   useScroll,
@@ -27,6 +28,7 @@ export default function HeroSection() {
     offset: ['start start', 'end start'],
   });
   const circleY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
 
   const heroCards = [
     { icon: Search, title: 'Audit stratégique', desc: 'Diagnostic complet de votre situation' },
@@ -35,26 +37,26 @@ export default function HeroSection() {
   ];
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-ivory">
-      {/* Noise texture overlay */}
-      <div className="noise-overlay pointer-events-none absolute inset-0" />
-
-      {/* Subtle radial vignette overlay (ivory center → slightly darker ivory edges) */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse at center, transparent 30%, rgba(11, 11, 11, 0.04) 80%, rgba(11, 11, 11, 0.08) 100%)',
-        }}
-      />
-
-      {/* Very subtle grid pattern overlay (CSS only) */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(0deg, #B5892E 0px, transparent 1px, transparent 80px), repeating-linear-gradient(90deg, #B5892E 0px, transparent 1px, transparent 80px)',
-        }}
-      />
+    <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-charcoal">
+      {/* Hero Background Image */}
+      <motion.div
+        className="absolute inset-0 z-0"
+        style={{ y: imageY }}
+      >
+        <Image
+          src="/images/hero-bg.png"
+          alt="OPTIMISE Strategy - Cabinet de conseil stratégique"
+          fill
+          priority
+          quality={85}
+          className="object-cover object-center"
+        />
+        {/* Subtle overlay gradient for text readability - shows more of the image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/50 to-charcoal/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-charcoal/40" />
+        {/* Bottom fade for cards area */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-charcoal to-transparent" />
+      </motion.div>
 
       {/* Gold floating particles */}
       <GoldParticles />
@@ -62,36 +64,27 @@ export default function HeroSection() {
       {/* Mouse-following gold light orbs (desktop only) */}
       <HeroEnhancedOverlay />
 
-      {/* Abstract gold horizontal lines */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-0 top-[20%] h-px w-full bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
-        <div className="absolute left-0 top-[40%] h-px w-full bg-gradient-to-r from-transparent via-gold/8 to-transparent" />
-        <div className="absolute left-0 top-[60%] h-px w-full bg-gradient-to-r from-transparent via-gold/6 to-transparent" />
+      {/* Subtle gold line accents */}
+      <div className="pointer-events-none absolute inset-0 z-[1]">
+        <div className="absolute left-0 top-[20%] h-px w-full bg-gradient-to-r from-transparent via-gold/15 to-transparent" />
         <div className="absolute left-0 top-[80%] h-px w-full bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
       </div>
 
-      {/* Animated gold circle motif with parallax */}
-      <motion.div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ y: circleY }}
-      >
-        <svg
-          width="700"
-          height="700"
-          viewBox="0 0 700 700"
-          fill="none"
-          className="h-[400px] w-[400px] opacity-[0.15] md:h-[600px] md:w-[600px] lg:h-[700px] lg:w-[700px]"
-          style={{ animation: 'gold-ring-rotate 60s linear infinite' }}
-        >
-          <circle cx="350" cy="350" r="340" stroke="#B5892E" strokeWidth="0.5" />
-          <circle cx="350" cy="350" r="280" stroke="#B5892E" strokeWidth="0.5" strokeDasharray="8 12" />
-          <circle cx="350" cy="350" r="220" stroke="#D6B76A" strokeWidth="0.5" />
-          <circle cx="350" cy="350" r="160" stroke="#B5892E" strokeWidth="0.3" strokeDasharray="4 8" />
-          <circle cx="350" cy="350" r="100" stroke="#D6B76A" strokeWidth="0.5" />
-          {/* Brand motif: horizontal gold line through the center */}
-          <line x1="0" y1="350" x2="700" y2="350" stroke="#B5892E" strokeWidth="0.5" opacity="0.25" />
-        </svg>
-      </motion.div>
+      {/* Decorative gold corner accents */}
+      <div className="pointer-events-none absolute inset-0 z-[1]">
+        {/* Top-left corner */}
+        <div className="absolute left-6 top-6 hidden lg:block">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none" className="opacity-30">
+            <path d="M0 0 L60 0 L60 2 L2 2 L2 60 L0 60 Z" fill="#B5892E" />
+          </svg>
+        </div>
+        {/* Bottom-right corner */}
+        <div className="absolute bottom-6 right-6 hidden lg:block">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none" className="opacity-30">
+            <path d="M60 60 L0 60 L0 58 L58 58 L58 0 L60 0 Z" fill="#B5892E" />
+          </svg>
+        </div>
+      </div>
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
@@ -101,7 +94,7 @@ export default function HeroSection() {
             <motion.p
               variants={fadeIn}
               custom={0}
-              className="gold-shimmer mb-6 inline-block rounded-sm px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.35em] text-gold"
+              className="gold-shimmer mb-6 inline-block rounded-sm border border-gold/20 bg-charcoal/40 px-5 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-gold backdrop-blur-md"
             >
               OPTIMISE Strategy
             </motion.p>
@@ -110,7 +103,7 @@ export default function HeroSection() {
             <motion.h1
               variants={fadeUp}
               custom={1}
-              className="font-serif text-4xl font-light leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
+              className="font-serif text-4xl font-light leading-[1.1] tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-5xl md:text-6xl lg:text-7xl"
             >
               Structures intelligentes
               <br />
@@ -119,11 +112,22 @@ export default function HeroSection() {
               ambitieux.
             </motion.h1>
 
+            {/* Decorative gold line under headline */}
+            <motion.div
+              variants={fadeIn}
+              custom={1.5}
+              className="mx-auto mt-6 flex items-center justify-center gap-3"
+            >
+              <div className="h-px w-12 bg-gradient-to-r from-transparent to-gold/60" />
+              <div className="h-1.5 w-1.5 rotate-45 border border-gold/60 bg-transparent" />
+              <div className="h-px w-12 bg-gradient-to-l from-transparent to-gold/60" />
+            </motion.div>
+
             {/* Subheadline */}
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl"
+              className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-ivory/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)] sm:text-lg md:text-xl"
             >
               OPTIMISE Strategy conçoit des architectures juridiques, fiscales et
               stratégiques sur mesure pour optimiser légalement votre fiscalité,
@@ -131,7 +135,7 @@ export default function HeroSection() {
               comme à l&apos;international.
             </motion.p>
 
-            {/* CTA Buttons with vertical gold divider — slightly larger with more prominent shadows */}
+            {/* CTA Buttons with vertical gold divider */}
             <motion.div
               variants={fadeUp}
               custom={3}
@@ -139,7 +143,7 @@ export default function HeroSection() {
             >
               <button
                 onClick={() => navigate('contact')}
-                className="btn-sweep btn-ripple inline-flex items-center gap-2.5 rounded-lg bg-gold px-10 py-[18px] text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-[0_8px_30px_rgba(181,137,46,0.25)] shadow-lg shadow-gold/10"
+                className="btn-sweep btn-ripple inline-flex items-center gap-2.5 rounded-lg bg-gold px-10 py-[18px] text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-[0_8px_30px_rgba(181,137,46,0.35)] shadow-lg shadow-gold/20"
               >
                 Réserver un audit stratégique
                 <ArrowRight className="h-4 w-4" />
@@ -148,7 +152,7 @@ export default function HeroSection() {
               <div className="hidden h-8 w-px bg-gold/30 sm:block sm:mx-5" />
               <button
                 onClick={() => navigate('methode')}
-                className="inline-flex items-center gap-2.5 rounded-lg border border-gold/40 bg-charcoal px-10 py-[18px] text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] shadow-lg shadow-charcoal/10"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-gold/40 bg-white/5 px-10 py-[18px] text-sm font-semibold text-gold backdrop-blur-sm transition-all hover:border-gold hover:bg-white/10 hover:shadow-[0_8px_30px_rgba(181,137,46,0.15)]"
               >
                 Découvrir notre méthode
                 <ChevronRight className="h-4 w-4" />
@@ -172,16 +176,16 @@ export default function HeroSection() {
                   key={card.title}
                   variants={fadeUp}
                   custom={i + 4}
-                  className="card-gold-glow flex items-center gap-4 rounded-xl border border-border/30 border-l-2 border-l-gold/60 bg-white/80 p-5 shadow-sm backdrop-blur-sm"
+                  className="card-gold-glow flex items-center gap-4 rounded-xl border border-white/10 border-l-2 border-l-gold/60 bg-charcoal/60 p-5 shadow-lg backdrop-blur-md"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/10">
                     <Icon className="h-5 w-5 text-gold" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-foreground">
+                    <p className="text-sm font-semibold text-white">
                       {card.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{card.desc}</p>
+                    <p className="mt-0.5 text-xs text-ivory/50">{card.desc}</p>
                   </div>
                 </motion.div>
               );
@@ -196,14 +200,14 @@ export default function HeroSection() {
           transition={{ delay: 2, duration: 0.8 }}
           className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-1 sm:hidden"
         >
-          <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-muted-foreground/60">
+          <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-ivory/40">
             Découvrir
           </span>
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <ChevronDown className="w-4 h-4 text-muted-foreground/40" strokeWidth={1.5} />
+            <ChevronDown className="w-4 h-4 text-ivory/30" strokeWidth={1.5} />
           </motion.div>
         </motion.div>
       </div>

@@ -115,14 +115,9 @@ export function Navigation() {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-          isScrolled
-            ? 'dark:bg-charcoal/90 bg-white/90 backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.04),0_8px_24px_rgba(181,137,46,0.03)]'
-            : 'dark:bg-charcoal bg-white'
+          'fixed top-0 left-0 right-0 z-50',
+          isScrolled ? 'nav-scrolled' : 'dark:bg-charcoal bg-white transition-colors duration-500'
         )}
-        style={{
-          borderBottom: isScrolled ? '1px solid rgba(181, 137, 46, 0.12)' : 'none',
-        }}
       >
         {/* Thin gold shimmer line at the very top */}
         <div className="h-[1px] w-full gold-shimmer opacity-60" />
