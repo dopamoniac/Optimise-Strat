@@ -6,7 +6,7 @@ import { staggerContainer, fadeUp, useCounter, KEY_FIGURES, formatNumber } from 
 
 export default function KeyFiguresSection() {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
+  const isInView = useInView(ref, { once: true, margin: '-20px' });
 
   return (
     <section className="relative overflow-hidden bg-gradient-dark noise-dark py-20 md:py-28">

@@ -14,6 +14,7 @@ import OffersPreviewSection from './OffersPreviewSection';
 import FaqSection from './FaqSection';
 import TestimonialsSection from './TestimonialsSection';
 import FinalCTASection from './FinalCTASection';
+import SavingsEstimatorSection from './SavingsEstimatorSection';
 import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 export default function HomePage() {
@@ -32,6 +33,8 @@ export default function HomePage() {
       <LuxurySectionDivider />
       <TrustCredibilitySection />
       <ComparisonSection />
+      <LuxurySectionDivider />
+      <SavingsEstimatorSection />
       <LuxurySectionDivider />
       <CaseStudiesPreviewSection />
       <OffersPreviewSection />

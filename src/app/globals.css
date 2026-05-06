@@ -766,3 +766,274 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   filter: drop-shadow(0 0 8px rgba(181, 137, 46, 0.3));
   transform: scale(1.02);
 }
+
+/* ═══════════════════════════════════════════════════════
+   Session 3 — Advanced Styling & Micro-interactions
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Premium dark mode mega menu */
+.dark .mega-menu-dropdown {
+  background: #1A1A1A;
+  border-color: rgba(214, 183, 106, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 1px rgba(214, 183, 106, 0.1);
+}
+.dark .mega-menu-dropdown:hover {
+  background: rgba(214, 183, 106, 0.03);
+}
+
+/* 2. Smooth custom scrollbar (Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(181, 137, 46, 0.25) transparent;
+}
+
+/* 3. Enhanced gold hover card — lifted with soft glow */
+.card-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 24px rgba(181, 137, 46, 0.08);
+}
+.dark .card-hover-lift:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 24px rgba(214, 183, 106, 0.06);
+}
+
+/* 4. Gold glow button — subtle gold aura on hover */
+.btn-gold-glow {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-gold-glow:hover {
+  box-shadow: 0 0 20px rgba(181, 137, 46, 0.3), 0 4px 12px rgba(181, 137, 46, 0.15);
+  transform: translateY(-1px);
+}
+.btn-gold-glow:active {
+  transform: translateY(0);
+  box-shadow: 0 0 10px rgba(181, 137, 46, 0.2);
+}
+
+/* 5. Elegant text reveal animation */
+@keyframes text-reveal {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.text-reveal {
+  animation: text-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 6. Premium badge / tag styling */
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.1), rgba(214, 183, 106, 0.15));
+  color: #B5892E;
+  border: 1px solid rgba(181, 137, 46, 0.2);
+  transition: all 0.3s ease;
+}
+.badge-gold:hover {
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.15), rgba(214, 183, 106, 0.25));
+  border-color: rgba(181, 137, 46, 0.35);
+}
+.dark .badge-gold {
+  background: linear-gradient(135deg, rgba(214, 183, 106, 0.1), rgba(214, 183, 106, 0.15));
+  color: #D6B76A;
+  border-color: rgba(214, 183, 106, 0.2);
+}
+
+/* 7. Gold pulse dot for live indicators */
+@keyframes gold-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+.gold-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B5892E;
+  animation: gold-pulse-dot 2s ease-in-out infinite;
+}
+
+/* 8. Smooth gradient border using pseudo-element */
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.3), transparent, rgba(181, 137, 46, 0.15));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 9. Premium table/list styling for dark mode */
+.dark .table-luxury tr {
+  border-bottom-color: rgba(214, 183, 106, 0.06);
+}
+.dark .table-luxury tr:hover {
+  background: rgba(214, 183, 106, 0.03);
+}
+
+/* 10. Elegant fade-in-up stagger for lists */
+.stagger-fade-in > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: stagger-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes stagger-item-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-fade-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-fade-in > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-fade-in > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-fade-in > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-fade-in > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-fade-in > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-fade-in > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-fade-in > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* 11. Gold gradient animated background for special sections */
+@keyframes gold-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.bg-gold-gradient-animated {
+  background: linear-gradient(270deg, rgba(181, 137, 46, 0.03), rgba(214, 183, 106, 0.08), rgba(181, 137, 46, 0.03), rgba(214, 183, 106, 0.05));
+  background-size: 300% 300%;
+  animation: gold-gradient-shift 8s ease infinite;
+}
+
+/* 12. Premium select dropdown styling */
+select.input-luxury {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B5892E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+.dark select.input-luxury {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D6B76A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* 13. Smooth counter animation for numbers */
+@keyframes counter-glow {
+  0%, 100% { text-shadow: 0 0 8px rgba(181, 137, 46, 0.1); }
+  50% { text-shadow: 0 0 16px rgba(181, 137, 46, 0.25); }
+}
+.counter-glow {
+  animation: counter-glow 3s ease-in-out infinite;
+}
+
+/* 14. Premium tooltip */
+.tooltip-gold {
+  position: relative;
+}
+.tooltip-gold::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.375rem 0.75rem;
+  background: #171717;
+  color: #F8F6F1;
+  font-size: 0.7rem;
+  font-weight: 400;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 100;
+  border: 1px solid rgba(181, 137, 46, 0.15);
+}
+.tooltip-gold:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 15. Enhanced dark mode mobile panel */
+.dark .mobile-panel {
+  background: linear-gradient(180deg, #1A1A1A 0%, #111111 100%);
+  border-color: rgba(214, 183, 106, 0.1);
+}
+
+/* 16. Premium skeleton loading animation */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-luxury {
+  background: linear-gradient(90deg, #F0EDE6 25%, #F8F6F1 50%, #F0EDE6 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+.dark .skeleton-luxury {
+  background: linear-gradient(90deg, #2A2A2A 25%, #333333 50%, #2A2A2A 75%);
+  background-size: 200% 100%;
+}
+
+/* 17. Subtle border glow animation */
+@keyframes border-glow-pulse {
+  0%, 100% { border-color: rgba(181, 137, 46, 0.1); }
+  50% { border-color: rgba(181, 137, 46, 0.3); }
+}
+.border-glow-pulse {
+  animation: border-glow-pulse 3s ease-in-out infinite;
+}
+
+/* 18. Elegant scale-down on click for interactive elements */
+.click-scale {
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.click-scale:active {
+  transform: scale(0.97);
+}
+
+/* 19. Premium focus-within for form groups */
+.form-group-focus-within:focus-within {
+  border-color: rgba(181, 137, 46, 0.25);
+  box-shadow: 0 0 0 3px rgba(181, 137, 46, 0.05);
+}
+.dark .form-group-focus-within:focus-within {
+  border-color: rgba(214, 183, 106, 0.25);
+  box-shadow: 0 0 0 3px rgba(214, 183, 106, 0.05);
+}
+
+/* 20. Reduced motion: disable all custom animations */
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer,
+  .gold-particle,
+  .subtle-pulse-gold,
+  .gold-pulse-dot,
+  .counter-glow,
+  .border-glow-pulse,
+  .bg-gold-gradient-animated,
+  .text-reveal,
+  .skeleton-luxury {
+    animation: none !important;
+  }
+  .card-hover-lift:hover,
+  .card-gold-glow:hover,
+  .card-luxury:hover,
+  .premium-card-tilt:hover,
+  .btn-gold-glow:hover {
+    transform: none !important;
+  }
+  .stagger-fade-in > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

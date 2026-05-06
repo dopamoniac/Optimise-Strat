@@ -10,6 +10,7 @@ import { CookieBanner } from '@/components/layout/CookieBanner';
 import { StickyMobileCTA } from '@/components/layout/StickyMobileCTA';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
+import { FloatingContact } from '@/components/layout/FloatingContact';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import { PageSkeleton } from '@/components/luxury/PageSkeleton';
 
@@ -135,6 +136,7 @@ function PageRouter() {
       {!isAdminPage && <StickyMobileCTA />}
       {!isAdminPage && <BackToTop />}
       {!isAdminPage && <CookieBanner />}
+      {!isAdminPage && <FloatingContact />}
     </>
   );
 }
