@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 import {
   motion,
   useScroll,
@@ -14,6 +14,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useRouter } from '@/lib/router';
+import { GoldParticles } from '@/components/ui/GoldParticles';
 import { staggerContainer, fadeIn, fadeUp } from './sections';
 
 export default function HeroSection() {
@@ -25,6 +26,19 @@ export default function HeroSection() {
   });
   const circleY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
+  // Check if cookie banner will be visible (no consent stored yet)
+  // Use ref-based approach to avoid react-hooks/set-state-in-effect lint error
+  const cardsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const consent = localStorage.getItem('optimise-cookie-consent');
+    if (consent && cardsRef.current) {
+      cardsRef.current.style.bottom = '';
+      // Remove the Tailwind responsive classes and add default ones
+      cardsRef.current.classList.remove('bottom-28');
+      cardsRef.current.classList.add('bottom-8');
+    }
+  }, []);
+
   const heroCards = [
     { icon: Search, title: 'Audit stratégique', desc: 'Diagnostic complet de votre situation' },
     { icon: Building2, title: 'Architecture sur mesure', desc: 'Structuration juridique et fiscale' },
@@ -35,6 +49,9 @@ export default function HeroSection() {
     <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-ivory">
       {/* Noise texture overlay */}
       <div className="noise-overlay pointer-events-none absolute inset-0" />
+
+      {/* Gold floating particles */}
+      <GoldParticles />
 
       {/* Abstract gold horizontal lines */}
       <div className="pointer-events-none absolute inset-0">
@@ -112,8 +129,8 @@ export default function HeroSection() {
               className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-0"
             >
               <button
-                onClick={() => navigate('#contact')}
-                className="btn-sweep inline-flex items-center gap-2 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg"
+                onClick={() => navigate('contact')}
+                className="btn-sweep btn-ripple inline-flex items-center gap-2 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg"
               >
                 Réserver un audit stratégique
                 <ArrowRight className="h-4 w-4" />
@@ -121,7 +138,7 @@ export default function HeroSection() {
               {/* Thin vertical gold line separator */}
               <div className="hidden h-8 w-px bg-gold/30 sm:block sm:mx-5" />
               <button
-                onClick={() => navigate('#methode')}
+                onClick={() => navigate('methode')}
                 className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
               >
                 Découvrir notre méthode
@@ -136,7 +153,8 @@ export default function HeroSection() {
           initial="hidden"
           animate="visible"
           variants={staggerContainer}
-          className="absolute bottom-8 left-1/2 z-20 w-full max-w-3xl -translate-x-1/2 px-4 sm:bottom-12 sm:px-6"
+          ref={cardsRef}
+          className="absolute bottom-28 left-1/2 z-20 w-full max-w-3xl -translate-x-1/2 px-4 sm:bottom-32 sm:px-6"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {heroCards.map((card, i) => {

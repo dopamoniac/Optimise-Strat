@@ -32,7 +32,7 @@ export default function CaseStudiesPreviewSection() {
               key={cs.slug}
               variants={fadeUp}
               custom={i}
-              className="card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white transition-all duration-300 hover:-translate-y-1 md:flex-row md:flex-col lg:flex-col"
+              className="premium-card-tilt card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white md:flex-row md:flex-col lg:flex-col"
             >
               {/* Gold accent line */}
               <div className="h-1 w-full bg-gradient-to-r from-gold/60 via-gold to-gold/60" />
@@ -59,7 +59,7 @@ export default function CaseStudiesPreviewSection() {
                 </p>
                 <div className="mt-5 border-t border-border/40 pt-4">
                   <button
-                    onClick={() => navigate('#etudes-de-cas')}
+                    onClick={() => navigate('etudes-de-cas')}
                     className="animated-underline inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
                   >
                     Lire le détail
@@ -73,7 +73,7 @@ export default function CaseStudiesPreviewSection() {
 
         <AnimatedSection delay={1} className="mt-12 text-center">
           <button
-            onClick={() => navigate('#etudes-de-cas')}
+            onClick={() => navigate('etudes-de-cas')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
           >
             Voir toutes les études de cas

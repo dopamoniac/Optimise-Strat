@@ -40,6 +40,23 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     window.location.hash = path;
   }, []);
 
+  // Smooth scroll to section if hash contains a # anchor (e.g., #services#section-name)
+  useEffect(() => {
+    const hash = window.location.hash; // e.g., #page-name#section-id
+    const anchorIndex = hash.indexOf('#', 1);
+    if (anchorIndex !== -1) {
+      const sectionId = hash.slice(anchorIndex + 1);
+      // Wait for page to render then scroll to section
+      const timer = setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [currentPath]);
+
   const goBack = useCallback(() => {
     window.history.back();
   }, []);

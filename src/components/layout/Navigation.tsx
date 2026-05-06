@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
@@ -14,8 +14,11 @@ import {
   FileCheck,
   Search,
   TrendingUp,
+  Sun,
+  Moon,
   type LucideIcon,
 } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { useRouter } from '@/lib/router';
 import { NAV_ITEMS, MEGA_MENU_SERVICES } from '@/lib/constants';
 import { LogoMark } from '@/components/luxury/LogoMark';
@@ -41,6 +44,12 @@ export function Navigation() {
   const megaMenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
   const { toggle: toggleSearch } = useSearchToggle();
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   // Register global keyboard shortcut
   useSearchKeyboardShortcut();
@@ -98,14 +107,18 @@ export function Navigation() {
     return currentPath.startsWith(hash);
   };
 
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
   return (
     <>
       <header
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
           isScrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]'
-            : 'bg-white'
+            ? 'dark:bg-charcoal/90 bg-white/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]'
+            : 'dark:bg-charcoal bg-white'
         )}
         style={{
           borderBottom: isScrolled ? '1px solid rgba(181, 137, 46, 0.15)' : 'none',
@@ -141,7 +154,7 @@ export function Navigation() {
                   <button
                     onClick={() => handleNavigate(item.hash)}
                     className={cn(
-                      'px-3 xl:px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.1em]',
+                      'nav-link-hover px-3 xl:px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.1em]',
                       'transition-colors duration-300 flex items-center gap-1',
                       isActive(item.hash)
                         ? 'text-gold'
@@ -171,8 +184,8 @@ export function Navigation() {
               ))}
             </nav>
 
-            {/* Desktop Search + CTA + Mobile Toggle */}
-            <div className="flex items-center gap-3">
+            {/* Desktop Search + Theme Toggle + CTA + Mobile Toggle */}
+            <div className="flex items-center gap-2">
               {/* Search button (desktop only) */}
               <button
                 onClick={toggleSearch}
@@ -181,8 +194,45 @@ export function Navigation() {
               >
                 <Search className="w-4 h-4" />
                 <span className="text-xs font-sans text-zinc-400">Rechercher</span>
-                <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-zinc-100 rounded border border-zinc-200 leading-none">⌘K</kbd>
+                <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-500 dark:border-zinc-700 rounded border border-zinc-200 leading-none">⌘K</kbd>
               </button>
+
+              {/* Theme toggle (desktop only) */}
+              {mounted && (
+                <button
+                  onClick={toggleTheme}
+                  className="hidden lg:flex items-center justify-center w-9 h-9 rounded-sm text-graphite dark:text-graphite hover:text-gold transition-colors duration-300"
+                  aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+                >
+                  <motion.div
+                    key={theme}
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {theme === 'dark' ? (
+                      <Sun className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                    ) : (
+                      <Moon className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                    )}
+                  </motion.div>
+                </button>
+              )}
+
+              {/* Mobile theme toggle */}
+              {mounted && (
+                <button
+                  onClick={toggleTheme}
+                  className="lg:hidden flex items-center justify-center w-9 h-9 rounded-sm text-graphite hover:text-gold transition-colors duration-300"
+                  aria-label={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+                >
+                  {theme === 'dark' ? (
+                    <Sun className="w-4 h-4" strokeWidth={1.5} />
+                  ) : (
+                    <Moon className="w-4 h-4" strokeWidth={1.5} />
+                  )}
+                </button>
+              )}
 
               <button
                 onClick={() => handleNavigate('contact')}
@@ -190,7 +240,7 @@ export function Navigation() {
                   'hidden sm:inline-flex py-2.5 px-6 rounded-sm',
                   'bg-gold text-white font-sans text-xs font-semibold',
                   'uppercase tracking-[0.12em]',
-                  'btn-sweep hover:bg-gold-light transition-colors duration-300',
+                  'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
                   'border border-gold/30'
                 )}
               >
@@ -275,7 +325,7 @@ export function Navigation() {
               <div className="flex flex-col h-full">
                 {/* Panel header */}
                 <div className="flex items-center justify-between p-5 border-b border-gold/10">
-                  <span className="font-serif text-lg font-medium text-deep-black tracking-[0.08em]">
+                  <span className="font-serif text-lg font-medium text-deep-black dark:text-ivory tracking-[0.08em]">
                     OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
                   </span>
                   <button
@@ -353,7 +403,7 @@ export function Navigation() {
                       'w-full py-3 px-6 rounded-sm',
                       'bg-gold text-white font-sans text-sm font-semibold',
                       'uppercase tracking-[0.12em]',
-                      'btn-sweep hover:bg-gold-light transition-colors duration-300',
+                      'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
                       'border border-gold/30'
                     )}
                   >

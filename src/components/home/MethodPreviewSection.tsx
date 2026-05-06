@@ -78,7 +78,7 @@ export default function MethodPreviewSection() {
 
         <AnimatedSection delay={1} className="mt-16 text-center">
           <button
-            onClick={() => navigate('#methode')}
+            onClick={() => navigate('methode')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
           >
             Découvrir notre méthode complète

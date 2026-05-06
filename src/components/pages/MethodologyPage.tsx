@@ -25,7 +25,7 @@ function PageHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight">
+          <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight">
             {title}
           </h1>
           <div className="mt-6 mx-auto w-24 h-px bg-gold" />

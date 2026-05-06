@@ -7,6 +7,7 @@ import { NAV_ITEMS, MEGA_MENU_SERVICES, BRAND } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Linkedin, Twitter, ArrowUp, Check, AlertCircle, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { toast } from 'sonner';
 
 export function Footer() {
   const { navigate } = useRouter();
@@ -37,6 +38,7 @@ export function Footer() {
       if (res.ok && data.success) {
         setStatus('success');
         setEmail('');
+        toast.success('Merci pour votre inscription !');
         // Reset after a few seconds so user can subscribe with another email
         setTimeout(() => setStatus('idle'), 5000);
       } else {
@@ -50,7 +52,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-charcoal text-ivory">
+    <footer className="safe-bottom bg-charcoal text-ivory">
       {/* Thin gold line at the very top of footer */}
       <div className="h-[1px] w-full gold-shimmer" />
 

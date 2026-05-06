@@ -14,21 +14,28 @@ import OffersPreviewSection from './OffersPreviewSection';
 import FaqSection from './FaqSection';
 import TestimonialsSection from './TestimonialsSection';
 import FinalCTASection from './FinalCTASection';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 export default function HomePage() {
   return (
     <main className="min-h-screen">
       <HeroSection />
       <TrustBar />
+      <LuxurySectionDivider />
       <KeyFiguresSection />
       <PositioningSection />
+      <LuxurySectionDivider />
       <ServicesSection />
+      <LuxurySectionDivider />
       <MethodPreviewSection />
       <InternationalPreviewSection />
+      <LuxurySectionDivider />
       <TrustCredibilitySection />
       <ComparisonSection />
+      <LuxurySectionDivider />
       <CaseStudiesPreviewSection />
       <OffersPreviewSection />
+      <LuxurySectionDivider />
       <FaqSection />
       <TestimonialsSection />
       <FinalCTASection />

@@ -9,6 +9,8 @@ import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { StickyMobileCTA } from '@/components/layout/StickyMobileCTA';
 import { BackToTop } from '@/components/layout/BackToTop';
+import { ScrollProgress } from '@/components/layout/ScrollProgress';
+import { ToastProvider } from '@/components/ui/ToastProvider';
 import { PageSkeleton } from '@/components/luxury/PageSkeleton';
 
 // Lazy load all page components for better initial load
@@ -112,7 +114,9 @@ function PageRouter() {
 
   return (
     <>
+      {!isAdminPage && <ScrollProgress />}
       {!isAdminPage && <Navigation />}
+      <ToastProvider />
       <AnimatePresence mode="wait">
         <motion.main
           key={currentPath}
@@ -120,7 +124,7 @@ function PageRouter() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : -8 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className={isAdminPage ? 'min-h-screen' : 'min-h-screen flex-1'}
+          className={isAdminPage ? 'min-h-screen relative' : 'min-h-screen flex-1 relative'}
         >
           <Suspense fallback={<PageSkeleton />}>
             {renderPage()}

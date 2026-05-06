@@ -80,7 +80,7 @@ export function OfferCard({
               'w-full py-3 px-6 rounded-sm font-sans text-sm font-medium',
               'transition-all duration-300',
               featured
-                ? 'bg-gold text-white hover:bg-gold-light btn-sweep'
+                ? 'bg-gold text-white hover:bg-gold-light btn-sweep btn-ripple'
                 : 'bg-deep-black text-ivory hover:bg-graphite btn-sweep'
             )}
           >

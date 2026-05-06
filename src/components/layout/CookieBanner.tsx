@@ -38,6 +38,7 @@ export function CookieBanner() {
     <AnimatePresence>
       {visible && (
         <motion.div
+          data-cookie-banner
           className="fixed bottom-0 left-0 right-0 z-[60] p-4 sm:p-6"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -84,7 +85,7 @@ export function CookieBanner() {
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     <button
                       onClick={handleAccept}
-                      className="py-2.5 px-6 rounded-sm bg-gold text-white text-xs font-sans font-semibold uppercase tracking-[0.12em] btn-sweep hover:bg-gold-light transition-colors duration-300 border border-gold/20"
+                      className="py-2.5 px-6 rounded-sm bg-gold text-white text-xs font-sans font-semibold uppercase tracking-[0.12em] btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300 border border-gold/20"
                     >
                       Accepter les cookies
                     </button>

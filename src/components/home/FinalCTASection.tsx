@@ -3,6 +3,7 @@
 import { ArrowRight } from 'lucide-react';
 import { CTA_DATA } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { GoldParticles } from '@/components/ui/GoldParticles';
 import { AnimatedSection } from './sections';
 
 export default function FinalCTASection() {
@@ -21,6 +22,9 @@ export default function FinalCTASection() {
             'radial-gradient(ellipse at 50% 50%, rgba(181,137,46,0.06) 0%, transparent 60%)',
         }}
       />
+
+      {/* Gold floating particles */}
+      <GoldParticles />
 
       {/* Multiple concentric gold circles */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -49,8 +53,8 @@ export default function FinalCTASection() {
         <AnimatedSection delay={3}>
           <div className="mt-10">
             <button
-              onClick={() => navigate('#contact')}
-              className="btn-sweep inline-flex items-center gap-2 rounded-lg bg-gold px-12 py-5 text-base font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20"
+              onClick={() => navigate('contact')}
+              className="btn-sweep btn-ripple inline-flex items-center gap-2 rounded-lg bg-gold px-12 py-5 text-base font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20"
             >
               {CTA_DATA.button}
               <ArrowRight className="h-5 w-5" />

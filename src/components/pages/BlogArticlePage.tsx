@@ -414,7 +414,7 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
                   </p>
                   <button
                     onClick={() => navigate('contact')}
-                    className="btn-sweep inline-flex items-center gap-2 bg-gold text-white px-6 py-3 rounded-sm text-sm font-medium hover:bg-gold-light transition-colors duration-300"
+                    className="btn-sweep btn-ripple inline-flex items-center gap-2 bg-gold text-white px-6 py-3 rounded-sm text-sm font-medium hover:bg-gold-light transition-colors duration-300"
                   >
                     Réserver un audit
                     <ArrowRight className="w-4 h-4" />
@@ -472,7 +472,7 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
                   </p>
                   <button
                     onClick={() => navigate('contact')}
-                    className="w-full btn-sweep bg-gold text-white py-2.5 rounded-sm text-sm font-medium hover:bg-gold-light transition-colors duration-300"
+                    className="w-full btn-sweep btn-ripple bg-gold text-white py-2.5 rounded-sm text-sm font-medium hover:bg-gold-light transition-colors duration-300"
                   >
                     Prendre rendez-vous
                   </button>

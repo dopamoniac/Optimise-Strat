@@ -1,8 +1,8 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { staggerContainer, fadeUp, useCounter, KEY_FIGURES } from './sections';
+import { staggerContainer, fadeUp, useCounter, KEY_FIGURES, formatNumber } from './sections';
 
 export default function KeyFiguresSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -43,6 +43,7 @@ function KeyFigureItem({
   isInView: boolean;
 }) {
   const displayedValue = useCounter(fig.value, 2, isInView);
+  const isComplete = displayedValue === fig.value;
 
   return (
     <motion.div
@@ -60,11 +61,30 @@ function KeyFigureItem({
         <div className="pointer-events-none absolute bottom-0 left-1/2 h-px w-16 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent md:hidden" />
       )}
 
-      {/* Number with gold gradient */}
-      <span className="text-gold-gradient font-serif text-5xl font-light tracking-tight md:text-6xl">
-        {displayedValue}
-        <span className="font-serif text-4xl font-light md:text-5xl">{fig.suffix}</span>
-      </span>
+      {/* Number with gold gradient + growth arrow */}
+      <div className="flex items-baseline gap-1.5">
+        <span className="text-gold-gradient font-serif text-5xl font-light tracking-tight md:text-6xl">
+          {formatNumber(displayedValue)}
+          <span className="font-serif text-4xl font-light md:text-5xl">{fig.suffix}</span>
+        </span>
+        {/* Growth arrow indicator */}
+        <motion.span
+          initial={{ opacity: 0, y: 4 }}
+          animate={isComplete ? { opacity: 1, y: -2 } : { opacity: 0, y: 4 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="text-gold-light text-lg font-light"
+        >
+          ↑
+        </motion.span>
+      </div>
+
+      {/* Shimmer animation when counter completes */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        animate={isComplete ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-1 mb-2 h-px w-10 origin-center bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+      />
 
       {/* Label */}
       <span className="mt-3 text-xs font-medium uppercase tracking-[0.15em] text-white/50 md:text-sm">

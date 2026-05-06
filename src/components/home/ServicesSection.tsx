@@ -34,7 +34,7 @@ export default function ServicesSection() {
                 key={service.slug}
                 variants={fadeUp}
                 custom={i}
-                className="card-gold-glow group rounded-xl border border-border/60 bg-ivory/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/20 md:p-8"
+                className="premium-card-tilt card-gold-glow group rounded-xl border border-border/60 bg-ivory/50 p-6 hover:border-gold/20 md:p-8"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/5 transition-colors group-hover:border-gold/40 group-hover:bg-gold/10">
@@ -56,7 +56,7 @@ export default function ServicesSection() {
                       {service.shortDescription}
                     </p>
                     <button
-                      onClick={() => navigate(`#services/${service.slug}`)}
+                      onClick={() => navigate(`services/${service.slug}`)}
                       className="animated-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
                     >
                       En savoir plus

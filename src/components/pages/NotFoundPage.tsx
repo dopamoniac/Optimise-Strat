@@ -186,7 +186,7 @@ export default function NotFoundPage() {
         >
           <button
             onClick={() => navigate('')}
-            className="btn-sweep inline-flex items-center gap-3 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20 border border-gold/20"
+            className="btn-sweep btn-ripple inline-flex items-center gap-3 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20 border border-gold/20"
           >
             <Home className="h-4 w-4" />
             Retour à l&apos;accueil

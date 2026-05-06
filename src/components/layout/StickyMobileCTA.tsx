@@ -43,7 +43,7 @@ export function StickyMobileCTA() {
         <motion.div
           className={cn(
             'fixed bottom-0 left-0 right-0 z-40 lg:hidden',
-            'px-4 pb-[env(safe-area-inset-bottom,0px)] pt-2'
+            'safe-bottom px-4 pt-2'
           )}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ export function StickyMobileCTA() {
                 'w-full py-3.5 px-6 rounded-sm',
                 'bg-gold text-white font-sans text-sm font-semibold',
                 'uppercase tracking-[0.1em]',
-                'btn-sweep hover:bg-gold-light transition-colors duration-300',
+                'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
                 'border border-gold/30',
                 'shadow-[0_-4px_20px_rgba(0,0,0,0.15)]'
               )}

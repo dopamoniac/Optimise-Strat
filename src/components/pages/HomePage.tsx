@@ -282,7 +282,7 @@ function HeroSection() {
               className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-0"
             >
               <button
-                onClick={() => navigate('#contact')}
+                onClick={() => navigate('contact')}
                 className="btn-sweep inline-flex items-center gap-2 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg"
               >
                 Réserver un audit stratégique
@@ -291,7 +291,7 @@ function HeroSection() {
               {/* Thin vertical gold line separator */}
               <div className="hidden h-8 w-px bg-gold/30 sm:block sm:mx-5" />
               <button
-                onClick={() => navigate('#methode')}
+                onClick={() => navigate('methode')}
                 className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
               >
                 Découvrir notre méthode
@@ -543,7 +543,7 @@ function ServicesSection() {
                       {service.shortDescription}
                     </p>
                     <button
-                      onClick={() => navigate(`#services/${service.slug}`)}
+                      onClick={() => navigate(`services/${service.slug}`)}
                       className="animated-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
                     >
                       En savoir plus
@@ -634,7 +634,7 @@ function MethodPreviewSection() {
 
         <AnimatedSection delay={1} className="mt-16 text-center">
           <button
-            onClick={() => navigate('#methode')}
+            onClick={() => navigate('methode')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
           >
             Découvrir notre méthode complète
@@ -807,7 +807,7 @@ function InternationalPreviewSection() {
 
         <AnimatedSection delay={1} className="mt-12 text-center">
           <button
-            onClick={() => navigate('#international')}
+            onClick={() => navigate('international')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-gold/10"
           >
             Voir toutes les juridictions
@@ -1102,7 +1102,7 @@ function CaseStudiesPreviewSection() {
                 </p>
                 <div className="mt-5 border-t border-border/40 pt-4">
                   <button
-                    onClick={() => navigate('#etudes-de-cas')}
+                    onClick={() => navigate('etudes-de-cas')}
                     className="animated-underline inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
                   >
                     Lire le détail
@@ -1116,7 +1116,7 @@ function CaseStudiesPreviewSection() {
 
         <AnimatedSection delay={1} className="mt-12 text-center">
           <button
-            onClick={() => navigate('#etudes-de-cas')}
+            onClick={() => navigate('etudes-de-cas')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
           >
             Voir toutes les études de cas
@@ -1272,7 +1272,7 @@ function FinalCTASection() {
         <AnimatedSection delay={3}>
           <div className="mt-10">
             <button
-              onClick={() => navigate('#contact')}
+              onClick={() => navigate('contact')}
               className="btn-sweep inline-flex items-center gap-2 rounded-lg bg-gold px-12 py-5 text-base font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20"
             >
               {CTA_DATA.button}

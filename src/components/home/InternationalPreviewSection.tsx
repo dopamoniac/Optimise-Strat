@@ -98,7 +98,7 @@ export default function InternationalPreviewSection() {
                 key={jurisdiction.slug}
                 variants={fadeUp}
                 custom={i}
-                className="card-gold-glow group relative rounded-xl border border-gold/15 bg-graphite/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:bg-graphite/80"
+                className="premium-card-tilt card-gold-glow group relative rounded-xl border border-gold/15 bg-graphite/50 p-6 hover:border-gold/30 hover:bg-graphite/80"
               >
                 {/* Hover glow overlay */}
                 <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: 'inset 0 0 40px rgba(181, 137, 46, 0.05)' }} />
@@ -165,7 +165,7 @@ export default function InternationalPreviewSection() {
 
         <AnimatedSection delay={1} className="mt-12 text-center">
           <button
-            onClick={() => navigate('#international')}
+            onClick={() => navigate('international')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-gold/10"
           >
             Voir toutes les juridictions

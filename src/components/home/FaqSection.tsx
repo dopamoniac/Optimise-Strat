@@ -67,7 +67,7 @@ export default function FaqSection() {
             Vous avez d&apos;autres questions ?{' '}
             <button
               onClick={() => {
-                window.location.hash = '#contact';
+                window.location.hash = 'contact';
               }}
               className="animated-underline font-medium text-gold transition-colors hover:text-gold-light"
             >

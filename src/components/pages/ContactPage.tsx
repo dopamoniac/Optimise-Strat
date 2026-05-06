@@ -17,6 +17,7 @@ import {
   Shield,
   Check,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import {
   CURRENT_STATUS_OPTIONS,
   REVENUE_RANGE_OPTIONS,
@@ -261,6 +262,7 @@ export default function ContactPage() {
 
       if (res.ok) {
         setIsSuccess(true);
+        toast.success('Votre message a été envoyé avec succès.');
       }
     } catch {
       // Still show success for UX (form submitted to our system)

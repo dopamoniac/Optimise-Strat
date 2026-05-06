@@ -182,6 +182,11 @@ export function useCounter(end: number, duration: number = 1.5, shouldStart: boo
   return count;
 }
 
+// Format number with thousand separator (e.g., 1500 → "1 500")
+export function formatNumber(num: number): string {
+  return num.toLocaleString('fr-FR');
+}
+
 // ───────────────────────────────────────────────────────────
 // Reusable: Section wrapper with in-view animation
 // ───────────────────────────────────────────────────────────

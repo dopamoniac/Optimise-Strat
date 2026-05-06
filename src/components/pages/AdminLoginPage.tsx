@@ -19,7 +19,7 @@ export default function AdminLoginPage() {
   useEffect(() => {
     const auth = localStorage.getItem('optimise_admin_auth');
     if (auth === 'true') {
-      window.location.hash = '#admin';
+      window.location.hash = 'admin';
     }
   }, []);
 
@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
     if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
       localStorage.setItem('optimise_admin_auth', 'true');
       localStorage.setItem('optimise_admin_time', new Date().toISOString());
-      window.location.hash = '#admin';
+      window.location.hash = 'admin';
     } else {
       setError('Identifiants incorrects. Veuillez réessayer.');
       setIsLoading(false);

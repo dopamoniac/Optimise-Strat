@@ -437,7 +437,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                   </p>
                   <button
                     onClick={() => navigate('contact')}
-                    className="w-full btn-sweep bg-gold text-white py-2.5 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors duration-300"
+                    className="w-full btn-sweep btn-ripple bg-gold text-white py-2.5 rounded-lg text-sm font-medium hover:bg-gold-light transition-colors duration-300"
                   >
                     Prendre rendez-vous
                   </button>
@@ -468,7 +468,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             </p>
             <button
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep"
+              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple"
             >
               Prendre rendez-vous
               <ArrowRight className="w-4 h-4" />
