@@ -52,9 +52,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="safe-bottom bg-charcoal text-ivory">
-      {/* Thin gold line at the very top of footer */}
-      <div className="h-[1px] w-full gold-shimmer" />
+    <footer className="safe-bottom bg-charcoal text-ivory grain-subtle relative overflow-hidden">
+      {/* Gold decorative shimmer line at top of footer */}
+      <div className="h-[2px] w-full gold-shimmer" />
 
       {/* Main footer content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
@@ -82,7 +82,7 @@ export function Footer() {
             </p>
 
             {/* Social media links */}
-            <div className="flex items-center gap-3 mt-1">
+            <div className="flex items-center gap-3 mt-1 float-gentle">
               <a
                 href="#"
                 className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 hover:text-gold hover:border-gold/40 transition-colors duration-300 icon-hover-bounce"
@@ -103,7 +103,7 @@ export function Footer() {
           {/* Gold separator - visible on sm+ between columns */}
           {/* Column 2: Services */}
           <div className="flex flex-col gap-4 lg:border-l lg:border-gold/10 lg:pl-8">
-            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
+            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
               Services
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -111,7 +111,7 @@ export function Footer() {
                 <li key={service.hash}>
                   <button
                     onClick={() => navigate(service.hash)}
-                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left link-gold"
+                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left link-gold hover-slide-underline"
                   >
                     {service.label}
                   </button>
@@ -122,7 +122,7 @@ export function Footer() {
 
           {/* Column 3: Navigation */}
           <div className="flex flex-col gap-4 lg:border-l lg:border-gold/10 lg:pl-8">
-            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
+            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
               Navigation
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -130,7 +130,7 @@ export function Footer() {
                 <li key={item.hash}>
                   <button
                     onClick={() => navigate(item.hash)}
-                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left link-gold"
+                    className="font-sans text-sm text-ivory/50 hover:text-gold-light transition-colors duration-200 text-left link-gold hover-slide-underline"
                   >
                     {item.label}
                   </button>
@@ -141,7 +141,7 @@ export function Footer() {
 
           {/* Column 4: Contact & Newsletter */}
           <div className="flex flex-col gap-5 lg:border-l lg:border-gold/10 lg:pl-8">
-            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
+            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
               Contact
             </h4>
             <ul className="flex flex-col gap-2.5 font-sans text-sm text-ivory/50">
@@ -152,7 +152,7 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="flex flex-col gap-3 mt-2">
-              <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
+              <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
                 Newsletter
               </h4>
               <p className="text-xs text-ivory/40 leading-relaxed">
@@ -184,7 +184,7 @@ export function Footer() {
                   </motion.span>
                 </motion.div>
               ) : (
-                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2">
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2 focus-ring-gold rounded-sm border border-transparent p-1 -m-1">
                   <div className="flex rounded-sm overflow-hidden">
                     <input
                       type="email"
@@ -215,7 +215,7 @@ export function Footer() {
                       className={cn(
                         'px-5 py-3 text-xs font-sans font-semibold',
                         'uppercase tracking-[0.1em] flex items-center justify-center gap-1.5',
-                        'transition-colors duration-300',
+                        'transition-colors duration-300 btn-magnetic',
                         'border border-gold/20',
                         status === 'loading'
                           ? 'bg-gold/60 text-white cursor-wait'
@@ -255,21 +255,21 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <button
               onClick={() => navigate('mentions-legales')}
-              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
+              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold hover-slide-underline"
             >
               Mentions légales
             </button>
             <span className="text-ivory/15">·</span>
             <button
               onClick={() => navigate('politique-confidentialite')}
-              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
+              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold hover-slide-underline"
             >
               Confidentialité
             </button>
             <span className="text-ivory/15">·</span>
             <button
               onClick={() => navigate('politique-cookies')}
-              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold"
+              className="text-[11px] font-sans text-ivory/30 hover:text-gold-light transition-colors duration-200 tracking-wide link-gold hover-slide-underline"
             >
               Cookies
             </button>
@@ -280,7 +280,7 @@ export function Footer() {
         <div className="mt-8 flex justify-center">
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-xs font-sans text-ivory/25 hover:text-gold-light transition-colors duration-300 uppercase tracking-[0.15em] group"
+            className="flex items-center gap-2 text-xs font-sans text-ivory/25 hover:text-gold-light transition-colors duration-300 uppercase tracking-[0.15em] group btn-magnetic"
           >
             <span>Retour en haut</span>
             <ArrowUp className="w-3 h-3 transition-transform duration-300 group-hover:-translate-y-0.5" />

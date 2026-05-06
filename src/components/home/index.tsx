@@ -14,9 +14,13 @@ import OffersPreviewSection from './OffersPreviewSection';
 import FaqSection from './FaqSection';
 import TestimonialsSection from './TestimonialsSection';
 import FinalCTASection from './FinalCTASection';
+import VideoTestimonialsSection from './VideoTestimonialsSection';
+import WhyChooseSection from './WhyChooseSection';
 import SavingsEstimatorSection from './SavingsEstimatorSection';
+import BeforeAfterSlider from './BeforeAfterSlider';
 import ProcessStepsSection from './ProcessStepsSection';
 import ClientLogosSection from './ClientLogosSection';
+import EngagementStatsSection from './EngagementStatsSection';
 import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 export default function HomePage() {
@@ -36,15 +40,19 @@ export default function HomePage() {
       <LuxurySectionDivider />
       <TrustCredibilitySection />
       <ClientLogosSection />
+      <EngagementStatsSection />
       <ComparisonSection />
       <LuxurySectionDivider />
       <SavingsEstimatorSection />
+      <BeforeAfterSlider />
       <LuxurySectionDivider />
       <CaseStudiesPreviewSection />
       <OffersPreviewSection />
       <LuxurySectionDivider />
       <FaqSection />
       <TestimonialsSection />
+      <VideoTestimonialsSection />
+      <WhyChooseSection />
       <FinalCTASection />
     </main>
   );

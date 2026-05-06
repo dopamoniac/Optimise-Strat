@@ -11,6 +11,7 @@ import {
 import { OFFERS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 import {
   Accordion,
   AccordionContent,
@@ -79,7 +80,7 @@ function OfferCard({ offer, index }: OfferCardProps) {
   return (
     <motion.div
       variants={fadeInUp}
-      className={`relative bg-card rounded-xl overflow-hidden ${
+      className={`relative bg-card rounded-xl overflow-hidden card-hover-lift ${
         offer.featured
           ? 'border-2 border-gold shadow-lg shadow-gold/10 sm:scale-[1.02] z-10'
           : 'border border-border card-luxury'
@@ -157,7 +158,7 @@ function OfferCard({ offer, index }: OfferCardProps) {
         {/* CTA */}
         <button
           onClick={() => navigate('contact')}
-          className={`w-full py-3 rounded-lg font-medium text-sm transition-all duration-300 btn-sweep ${
+          className={`w-full py-3 rounded-lg font-medium text-sm transition-all duration-300 btn-sweep btn-gold-glow ${
             offer.featured
               ? 'bg-gold text-white hover:bg-gold/90'
               : 'bg-secondary text-foreground hover:bg-gold-muted/60 border border-border'
@@ -177,7 +178,7 @@ export default function OffersPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 overflow-hidden">
+      <section className="relative py-28 sm:py-36 overflow-hidden noise-overlay">
         <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
         {/* Decorative gold circles */}
         <div className="absolute top-10 right-[5%] w-52 h-52 rounded-full border border-gold/10 pointer-events-none" />
@@ -190,7 +191,7 @@ export default function OffersPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
+            <h1 className="gradient-text-hover heading-glow font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
               Nos offres
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
@@ -202,7 +203,7 @@ export default function OffersPage() {
       </section>
 
       {/* Offer Cards */}
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealOnScroll>
           <motion.div
@@ -216,8 +217,12 @@ export default function OffersPage() {
             ))}
           </motion.div>
           </RevealOnScroll>
+          {/* pattern-dots background */}
+          <div className="pattern-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
+
+      <LuxurySectionDivider />
 
       {/* Comparison Table */}
       <section className="py-16 sm:py-24">
@@ -238,12 +243,12 @@ export default function OffersPage() {
               </p>
             </div>
 
-            <div className="bg-card border border-border rounded-xl overflow-hidden">
+            <div className="glass-card rounded-xl overflow-hidden">
               {/* Table Header - scrollable on mobile */}
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px]">
                   <thead>
-                    <tr className="border-b border-border">
+                    <tr className="border-b border-border table-header-gold">
                       <th className="text-left text-xs uppercase tracking-wider text-gold font-semibold px-6 py-4 w-[40%]">
                         Prestation
                       </th>
@@ -298,6 +303,8 @@ export default function OffersPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* FAQ */}
       <section className="py-16 sm:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -307,7 +314,7 @@ export default function OffersPage() {
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 text-center">
+            <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 text-center heading-glow">
               Questions fréquentes
             </h2>
             <Accordion type="single" collapsible className="w-full">
@@ -330,6 +337,8 @@ export default function OffersPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -338,7 +347,7 @@ export default function OffersPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center bg-card border border-border rounded-xl p-10 sm:p-14 overflow-hidden"
+            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden card-hover-lift"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
@@ -350,7 +359,7 @@ export default function OffersPage() {
             </p>
             <button
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple"
+              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple btn-gold-glow"
             >
               Réserver un audit stratégique
               <ArrowRight className="w-4 h-4" />

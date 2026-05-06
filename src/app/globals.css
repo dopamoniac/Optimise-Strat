@@ -1488,3 +1488,168 @@ html {
     opacity: 1 !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   Session 6 — New Micro-interactions & Polish
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Magnetic button effect — subtle scale + glow on proximity (CSS-only) */
+.btn-magnetic {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-magnetic:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(181, 137, 46, 0.2), 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+/* 2. Shimmer text animation for key headings */
+@keyframes text-shimmer-gold {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer-gold {
+  background: linear-gradient(90deg, #B5892E 0%, #D6B76A 25%, #F0DCA0 50%, #D6B76A 75%, #B5892E 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer-gold 4s linear infinite;
+}
+
+/* 3. Elegant card with inner gold line accent */
+.card-inner-accent {
+  position: relative;
+}
+.card-inner-accent::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, #B5892E, transparent);
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card-inner-accent:hover::after {
+  opacity: 1;
+}
+.dark .card-inner-accent::after {
+  background: linear-gradient(to bottom, transparent, #D6B76A, transparent);
+}
+
+/* 4. Premium hover underline with sliding gradient */
+.hover-slide-underline {
+  position: relative;
+  display: inline;
+}
+.hover-slide-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-slide-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* 5. Subtle grain/noise for premium feel on sections */
+.grain-subtle {
+  position: relative;
+}
+.grain-subtle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 6. Float animation for decorative elements */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-gentle {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+.float-gentle-delayed {
+  animation: gentle-float 4s ease-in-out 1s infinite;
+}
+.float-gentle-slow {
+  animation: gentle-float 6s ease-in-out 2s infinite;
+}
+
+/* 7. Premium focus-within group styling */
+.focus-ring-gold:focus-within {
+  border-color: rgba(181, 137, 46, 0.4);
+  box-shadow: 0 0 0 4px rgba(181, 137, 46, 0.06);
+}
+.dark .focus-ring-gold:focus-within {
+  border-color: rgba(214, 183, 106, 0.4);
+  box-shadow: 0 0 0 4px rgba(214, 183, 106, 0.06);
+}
+
+/* 8. Animated gradient border using conic-gradient */
+.border-conic-gold {
+  position: relative;
+  border: none;
+}
+.border-conic-gold::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, transparent, rgba(181,137,46,0.3), transparent, rgba(214,183,106,0.2), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: conic-rotate 8s linear infinite;
+}
+@keyframes conic-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* 9. Elegant hover shadow lift for list items */
+.list-hover-lift {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.list-hover-lift:hover {
+  background: rgba(181, 137, 46, 0.03);
+  padding-left: 1rem;
+  box-shadow: -3px 0 0 0 #B5892E;
+}
+.dark .list-hover-lift:hover {
+  background: rgba(214, 183, 106, 0.05);
+  box-shadow: -3px 0 0 0 #D6B76A;
+}
+
+/* 10. Reduced motion overrides for new animations */
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer-gold,
+  .float-gentle,
+  .float-gentle-delayed,
+  .float-gentle-slow,
+  .border-conic-gold::before {
+    animation: none !important;
+  }
+  .btn-magnetic:hover,
+  .btn-magnetic:active {
+    transform: none !important;
+  }
+}

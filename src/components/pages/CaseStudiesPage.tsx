@@ -14,6 +14,7 @@ import {
 import { CASE_STUDIES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -57,7 +58,7 @@ function FeaturedCaseStudy({
   return (
     <motion.div
       variants={fadeInUp}
-      className="relative bg-card border border-border rounded-xl overflow-hidden card-luxury"
+      className="relative bg-card border border-border rounded-xl overflow-hidden card-luxury card-hover-lift"
     >
       {/* Gold accent line at top */}
       <div className="h-1 bg-gradient-to-r from-gold via-gold-light to-gold" />
@@ -156,7 +157,7 @@ function CaseStudyCard({ caseStudy, index }: CaseStudyCardProps) {
   return (
     <motion.div
       variants={fadeInUp}
-      className="bg-card border border-border rounded-xl overflow-hidden card-luxury"
+      className="bg-card border border-border rounded-xl overflow-hidden card-luxury card-hover-lift card-gold-border"
     >
       {/* Header */}
       <div className="p-6 sm:p-8">
@@ -254,7 +255,7 @@ export default function CaseStudiesPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 overflow-hidden">
+      <section className="relative py-28 sm:py-36 overflow-hidden noise-overlay">
         <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
         {/* Decorative gold circles */}
         <div className="absolute top-16 left-[5%] w-56 h-56 rounded-full border border-gold/10 pointer-events-none" />
@@ -267,7 +268,7 @@ export default function CaseStudiesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
+            <h1 className="gradient-text-hover heading-glow font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
               Études de cas
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
@@ -279,7 +280,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* Featured Case Study */}
-      <section className="py-8 sm:py-12">
+      <section className="py-8 sm:py-12 relative">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={staggerContainer}
@@ -289,8 +290,12 @@ export default function CaseStudiesPage() {
           >
             <FeaturedCaseStudy caseStudy={featured} />
           </motion.div>
+          {/* pattern-dots overlay */}
+          <div className="pattern-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
+
+      <LuxurySectionDivider />
 
       {/* Other Case Studies */}
       <section className="py-16 sm:py-24">
@@ -315,6 +320,8 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -323,7 +330,7 @@ export default function CaseStudiesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center bg-card border border-border rounded-xl p-10 sm:p-14 overflow-hidden"
+            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden card-hover-lift noise-overlay"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
@@ -336,7 +343,7 @@ export default function CaseStudiesPage() {
             </p>
             <button
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple"
+              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple btn-gold-glow"
             >
               Prendre rendez-vous
               <ArrowRight className="w-4 h-4" />

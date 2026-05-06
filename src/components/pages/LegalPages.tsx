@@ -6,6 +6,7 @@ import { ChevronRight, Calendar, FileText, ShieldCheck } from 'lucide-react';
 import { LEGAL_CONTENT } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -101,7 +102,7 @@ function renderLegalContent(content: string) {
     if (isHeading) {
       return (
         <div key={idx} className="mt-10 mb-5 scroll-mt-28" id={headingId}>
-          <h2 className="font-serif text-xl sm:text-[22px] text-foreground mb-4 tracking-wide flex items-center gap-3">
+          <h2 className="font-serif text-xl sm:text-[22px] text-foreground dark:text-foreground mb-4 tracking-wide flex items-center gap-3">
             <span className="w-5 h-px bg-gold flex-shrink-0" />
             {firstLine}
           </h2>
@@ -190,12 +191,12 @@ function Breadcrumb({ slug }: { slug: string }) {
     >
       <button
         onClick={() => navigate('')}
-        className="text-ivory/40 hover:text-ivory/70 transition-colors duration-200"
+        className="text-ivory/40 hover:text-ivory/70 transition-all duration-300"
       >
         Accueil
       </button>
       <ChevronRight className="w-3 h-3 text-ivory/20" strokeWidth={1.5} />
-      <span className="text-ivory/40 hover:text-ivory/70 transition-colors duration-200 cursor-pointer" onClick={() => navigate('mentions-legales')}>
+      <span className="text-ivory/40 hover:text-ivory/70 transition-all duration-300 cursor-pointer" onClick={() => navigate('mentions-legales')}>
         Légal
       </span>
       <ChevronRight className="w-3 h-3 text-ivory/20" strokeWidth={1.5} />
@@ -297,7 +298,7 @@ function TableOfContents({ headings }: { headings: SectionHeading[] }) {
       transition={{ duration: 0.5, delay: 0.2 }}
       className="mb-8 p-5 sm:p-6 bg-ivory/60 border border-gold/[0.08] rounded-sm"
     >
-      <p className="text-xs font-sans font-semibold uppercase tracking-[0.18em] text-gold mb-4">
+      <p className="text-xs font-sans font-semibold uppercase tracking-[0.18em] text-gold mb-4 heading-glow">
         Sommaire
       </p>
       <ol className="flex flex-col gap-1.5">
@@ -309,13 +310,13 @@ function TableOfContents({ headings }: { headings: SectionHeading[] }) {
                 e.preventDefault();
                 document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className={`flex items-center gap-2.5 text-sm font-sans transition-colors duration-200 py-1 group ${
+              className={`flex items-center gap-2.5 text-sm font-sans transition-all duration-200 py-1 group ${
                 activeId === id
-                  ? 'text-gold font-medium'
-                  : 'text-muted-foreground hover:text-gold'
+                  ? 'text-gold dark:text-gold font-medium'
+                  : 'text-muted-foreground dark:text-muted-foreground hover:text-gold dark:hover:text-gold'
               }`}
             >
-              <span className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 text-[10px] transition-colors duration-200 ${
+              <span className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 text-[10px] transition-all duration-200 ${
                 activeId === id
                   ? 'border-gold bg-gold/10 text-gold'
                   : 'border-border text-muted-foreground/50 group-hover:border-gold/50 group-hover:text-gold'
@@ -385,12 +386,12 @@ export default function LegalPages({ slug }: LegalPagesProps) {
 
             {/* Content */}
             <RevealOnScroll>
-            <div className="bg-white border border-border/40 rounded-sm p-6 sm:p-8 lg:p-10 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+            <div className="glass-card rounded-lg p-6 sm:p-8 lg:p-10">
               {renderLegalContent(legalData.content)}
 
               {/* Compliance Disclaimer */}
               <div className="mt-12 pt-6 border-t border-gold/10">
-                <div className="flex items-start gap-3">
+                <div className="glass-card rounded-lg p-5 flex items-start gap-3">
                   <div className="w-8 h-8 rounded-full bg-gold/5 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <ShieldCheck className="w-4 h-4 text-gold" strokeWidth={1.5} />
                   </div>
@@ -417,8 +418,10 @@ export default function LegalPages({ slug }: LegalPagesProps) {
             </div>
             </RevealOnScroll>
 
+            <LuxurySectionDivider />
+
             {/* Footer links */}
-            <div className="mt-10 p-5 bg-ivory/50 border border-gold/[0.06] rounded-sm">
+            <div className="mt-10 p-5 glass-card rounded-lg">
               <p className="text-xs font-sans font-semibold uppercase tracking-[0.18em] text-gold mb-4">
                 Pages légales
               </p>

@@ -19,6 +19,7 @@ import {
 import { useMemo } from 'react';
 import { SERVICES } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 import {
   Accordion,
   AccordionContent,
@@ -155,8 +156,9 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 overflow-hidden">
+      <section className="relative py-28 sm:py-36 overflow-hidden noise-overlay">
         <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 pattern-dots pointer-events-none opacity-[0.04]" />
         {/* Decorative gold circles */}
         <div className="absolute top-12 right-[10%] w-64 h-64 rounded-full border border-gold/15 pointer-events-none" />
         <div className="absolute top-20 right-[15%] w-40 h-40 rounded-full border border-gold/10 pointer-events-none" />
@@ -210,7 +212,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 <IconComponent className="w-10 h-10 text-gold" />
               </div>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight heading-glow">
               {service.title}
             </h1>
             <p className="mt-4 text-lg sm:text-xl text-gold font-medium">{service.subtitle}</p>
@@ -239,7 +241,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             >
               {/* Problèmes résolus */}
               <motion.section variants={fadeInUp} className="mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6 heading-glow">
                   Problèmes résolus
                 </h2>
                 <ul className="space-y-4">
@@ -247,23 +249,21 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                     <motion.li
                       key={idx}
                       variants={fadeInUp}
-                      className="flex items-start gap-3"
                     >
-                      <span className="flex-shrink-0 w-2 h-2 rounded-full bg-gold mt-2.5" />
-                      <span className="text-muted-foreground leading-relaxed text-[15px]">{problem}</span>
+                      <div className="flex items-start gap-3 card-press rounded-lg p-2 -m-2">
+                        <span className="flex-shrink-0 w-2 h-2 rounded-full bg-gold mt-2.5" />
+                        <span className="text-muted-foreground leading-relaxed text-[15px]">{problem}</span>
+                      </div>
                     </motion.li>
                   ))}
                 </ul>
               </motion.section>
 
-              {/* Divider */}
-              <div className="flex items-center justify-center py-2">
-                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-              </div>
+              <LuxurySectionDivider />
 
               {/* Notre approche */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6 heading-glow">
                   Notre approche
                 </h2>
                 <ul className="space-y-4">
@@ -282,14 +282,11 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 </ul>
               </motion.section>
 
-              {/* Divider */}
-              <div className="flex items-center justify-center py-2">
-                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-              </div>
+              <LuxurySectionDivider />
 
               {/* Processus détaillé */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 heading-glow">
                   Processus détaillé
                 </h2>
                 <div className="space-y-0">
@@ -300,7 +297,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                       className="flex items-start gap-5"
                     >
                       <div className="flex flex-col items-center">
-                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
+                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center step-connector-dot">
                           <span className="text-sm font-serif font-semibold text-gold">{idx + 1}</span>
                         </div>
                         {idx < service.process.length - 1 && (
@@ -318,17 +315,14 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 </div>
               </motion.section>
 
-              {/* Divider */}
-              <div className="flex items-center justify-center py-2">
-                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-              </div>
+              <LuxurySectionDivider />
 
               {/* Livrables */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6 heading-glow">
                   Livrables
                 </h2>
-                <div className="bg-card border border-border rounded-xl p-6 sm:p-8">
+                <div className="glass-card rounded-xl card-hover-lift p-6 sm:p-8">
                   <ul className="space-y-4">
                     {service.deliverables.map((item, idx) => (
                       <motion.li
@@ -348,7 +342,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
               {/* Compliance Note */}
               <motion.section variants={fadeInUp} className="mb-14">
-                <div className="border-2 border-gold/25 rounded-xl p-6 sm:p-8 bg-gold-muted/20">
+                <div className="card-gold-border rounded-xl p-6 sm:p-8 bg-gold-muted/20">
                   <div className="flex items-start gap-3">
                     <FileCheck className="flex-shrink-0 w-5 h-5 text-gold mt-0.5" />
                     <div>
@@ -363,14 +357,11 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 </div>
               </motion.section>
 
-              {/* Divider */}
-              <div className="flex items-center justify-center py-2">
-                <div className="w-20 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-              </div>
+              <LuxurySectionDivider />
 
               {/* FAQ */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 heading-glow">
                   Questions fréquentes
                 </h2>
                 <Accordion type="single" collapsible className="w-full">
@@ -401,7 +392,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             >
               <div className="lg:sticky lg:top-28 space-y-6">
                 {/* En résumé */}
-                <div className="bg-card border border-border rounded-xl overflow-hidden card-gold-glow">
+                <div className="bg-card border border-border rounded-xl overflow-hidden card-gold-glow glass-card card-hover-lift">
                   <div className="bg-gradient-to-r from-gold/10 to-gold/5 px-6 py-4">
                     <h3 className="font-serif text-lg text-foreground">En résumé</h3>
                   </div>
@@ -451,7 +442,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 </div>
 
                 {/* Quick CTA */}
-                <div className="bg-charcoal rounded-xl p-6">
+                <div className="bg-charcoal rounded-xl noise-dark p-6">
                   <p className="text-white font-serif text-lg mb-2">
                     Un projet ?
                   </p>
@@ -480,7 +471,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
         className="pb-24"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative text-center bg-card border border-border rounded-xl p-10 sm:p-14 overflow-hidden">
+          <div className="relative text-center glass-card rounded-xl card-hover-lift p-10 sm:p-14 overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
               Discutons de votre projet
@@ -491,7 +482,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             </p>
             <button
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple"
+              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple btn-gold-glow"
             >
               Prendre rendez-vous
               <ArrowRight className="w-4 h-4" />
