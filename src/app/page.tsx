@@ -1,29 +1,45 @@
 'use client';
 
-import { useEffect, useState, useCallback, Suspense } from 'react';
+import { useEffect, useState, useCallback, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { RouterProvider } from '@/lib/router';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
-import HomePage from '@/components/pages/HomePage';
-import ServicesPage from '@/components/pages/ServicesPage';
-import ServiceDetailPage from '@/components/pages/ServiceDetailPage';
-import MethodologyPage from '@/components/pages/MethodologyPage';
-import InternationalPage from '@/components/pages/InternationalPage';
-import CaseStudiesPage from '@/components/pages/CaseStudiesPage';
-import OffersPage from '@/components/pages/OffersPage';
-import AboutPage from '@/components/pages/AboutPage';
-import BlogPage from '@/components/pages/BlogPage';
-import BlogArticlePage from '@/components/pages/BlogArticlePage';
-import ContactPage from '@/components/pages/ContactPage';
-import AdminLoginPage from '@/components/pages/AdminLoginPage';
-import AdminDashboard from '@/components/pages/AdminDashboard';
-import LegalPages from '@/components/pages/LegalPages';
+import { StickyMobileCTA } from '@/components/layout/StickyMobileCTA';
+import { BackToTop } from '@/components/layout/BackToTop';
+
+// Lazy load all page components for better initial load
+const HomePage = lazy(() => import('@/components/pages/HomePage'));
+const ServicesPage = lazy(() => import('@/components/pages/ServicesPage'));
+const ServiceDetailPage = lazy(() => import('@/components/pages/ServiceDetailPage'));
+const MethodologyPage = lazy(() => import('@/components/pages/MethodologyPage'));
+const InternationalPage = lazy(() => import('@/components/pages/InternationalPage'));
+const CaseStudiesPage = lazy(() => import('@/components/pages/CaseStudiesPage'));
+const OffersPage = lazy(() => import('@/components/pages/OffersPage'));
+const AboutPage = lazy(() => import('@/components/pages/AboutPage'));
+const BlogPage = lazy(() => import('@/components/pages/BlogPage'));
+const BlogArticlePage = lazy(() => import('@/components/pages/BlogArticlePage'));
+const ContactPage = lazy(() => import('@/components/pages/ContactPage'));
+const AdminLoginPage = lazy(() => import('@/components/pages/AdminLoginPage'));
+const AdminDashboard = lazy(() => import('@/components/pages/AdminDashboard'));
+const LegalPages = lazy(() => import('@/components/pages/LegalPages'));
+const NotFoundPage = lazy(() => import('@/components/pages/NotFoundPage'));
 
 function PageRouter() {
   const [currentPath, setCurrentPath] = useState('');
   const [isAdminPage, setIsAdminPage] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -39,85 +55,57 @@ function PageRouter() {
 
   // Scroll to top on navigation
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [currentPath]);
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+  }, [currentPath, prefersReducedMotion]);
 
   const renderPage = useCallback(() => {
     const path = currentPath;
 
-    // Root / Homepage
     if (path === '' || path === '/') {
       return <HomePage />;
     }
-
-    // Services overview
     if (path === 'services') {
       return <ServicesPage />;
     }
-
-    // Service detail pages
     if (path.startsWith('services/')) {
       const slug = path.replace('services/', '');
       return <ServiceDetailPage slug={slug} />;
     }
-
-    // Methodology
     if (path === 'methode') {
       return <MethodologyPage />;
     }
-
-    // International
     if (path === 'international') {
       return <InternationalPage />;
     }
-
-    // Case Studies
     if (path === 'etudes-de-cas') {
       return <CaseStudiesPage />;
     }
-
-    // Offers
     if (path === 'offres') {
       return <OffersPage />;
     }
-
-    // About
     if (path === 'a-propos') {
       return <AboutPage />;
     }
-
-    // Blog
     if (path === 'blog') {
       return <BlogPage />;
     }
-
-    // Blog article
     if (path.startsWith('blog/')) {
       const slug = path.replace('blog/', '');
       return <BlogArticlePage slug={slug} />;
     }
-
-    // Contact
     if (path === 'contact') {
       return <ContactPage />;
     }
-
-    // Admin
     if (path === 'admin') {
       return <AdminDashboard />;
     }
-
     if (path === 'admin-login') {
       return <AdminLoginPage />;
     }
-
-    // Legal pages
     if (path === 'mentions-legales' || path === 'politique-confidentialite' || path === 'conditions-utilisation' || path === 'politique-cookies') {
       return <LegalPages slug={path} />;
     }
-
-    // 404 - redirect to home
-    return <HomePage />;
+    return <NotFoundPage />;
   }, [currentPath]);
 
   return (
@@ -126,16 +114,24 @@ function PageRouter() {
       <AnimatePresence mode="wait">
         <motion.main
           key={currentPath}
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : -8 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
           className={isAdminPage ? 'min-h-screen' : 'min-h-screen flex-1'}
         >
-          {renderPage()}
+          <Suspense fallback={
+            <div className="flex items-center justify-center min-h-[60vh]">
+              <div className="w-10 h-10 border-2 border-gold rounded-full border-t-transparent animate-spin" />
+            </div>
+          }>
+            {renderPage()}
+          </Suspense>
         </motion.main>
       </AnimatePresence>
       {!isAdminPage && <Footer />}
+      {!isAdminPage && <StickyMobileCTA />}
+      {!isAdminPage && <BackToTop />}
       {!isAdminPage && <CookieBanner />}
     </>
   );

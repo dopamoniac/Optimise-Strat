@@ -99,10 +99,16 @@ export function Navigation() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
           isScrolled
-            ? 'bg-white/90 backdrop-blur-md border-b border-border shadow-[0_1px_8px_rgba(0,0,0,0.04)]'
+            ? 'bg-white/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]'
             : 'bg-white'
         )}
+        style={{
+          borderBottom: isScrolled ? '1px solid rgba(181, 137, 46, 0.15)' : 'none',
+        }}
       >
+        {/* Thin gold shimmer line at the very top */}
+        <div className="h-[1px] w-full gold-shimmer opacity-60" />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
@@ -112,8 +118,8 @@ export function Navigation() {
               aria-label="Accueil"
             >
               <LogoMark />
-              <span className="hidden sm:block font-serif text-lg font-medium text-deep-black tracking-wide">
-                OPTIMISE<span className="text-gold"> Strategy</span>
+              <span className="hidden sm:block font-serif text-lg font-medium text-deep-black tracking-[0.12em]">
+                OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
               </span>
             </button>
 
@@ -148,10 +154,10 @@ export function Navigation() {
                     )}
                   </button>
 
-                  {/* Active indicator */}
+                  {/* Active gold dot indicator */}
                   {isActive(item.hash) && item.hash !== '' && (
                     <motion.div
-                      className="absolute bottom-0 left-3 xl:left-4 right-3 xl:right-4 h-px bg-gold"
+                      className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold"
                       layoutId="nav-indicator"
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     />
@@ -165,10 +171,11 @@ export function Navigation() {
               <button
                 onClick={() => handleNavigate('contact')}
                 className={cn(
-                  'hidden sm:inline-flex py-2.5 px-5 rounded-sm',
+                  'hidden sm:inline-flex py-2.5 px-6 rounded-sm',
                   'bg-gold text-white font-sans text-xs font-semibold',
-                  'uppercase tracking-wider',
-                  'btn-sweep hover:bg-gold-light transition-colors duration-300'
+                  'uppercase tracking-[0.12em]',
+                  'btn-sweep hover:bg-gold-light transition-colors duration-300',
+                  'border border-gold/30'
                 )}
               >
                 Réserver un audit
@@ -231,13 +238,13 @@ export function Navigation() {
       <AnimatePresence>
         {isMobileOpen && (
           <>
-            {/* Backdrop */}
+            {/* Backdrop with opacity transition */}
             <motion.div
-              className="fixed inset-0 z-40 bg-deep-black/30 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-deep-black/40 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.4, ease: 'easeInOut' }}
               onClick={() => setIsMobileOpen(false)}
             />
 
@@ -251,9 +258,9 @@ export function Navigation() {
             >
               <div className="flex flex-col h-full">
                 {/* Panel header */}
-                <div className="flex items-center justify-between p-5 border-b border-border">
-                  <span className="font-serif text-lg font-medium text-deep-black">
-                    OPTIMISE<span className="text-gold"> Strategy</span>
+                <div className="flex items-center justify-between p-5 border-b border-gold/10">
+                  <span className="font-serif text-lg font-medium text-deep-black tracking-[0.08em]">
+                    OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
                   </span>
                   <button
                     onClick={() => setIsMobileOpen(false)}
@@ -267,31 +274,40 @@ export function Navigation() {
                 {/* Navigation links */}
                 <nav className="flex-1 overflow-y-auto py-4">
                   <ul className="flex flex-col">
-                    {NAV_ITEMS.map((item) => (
+                    {NAV_ITEMS.map((item, index) => (
                       <li key={item.hash}>
                         <button
                           onClick={() => handleNavigate(item.hash)}
                           className={cn(
-                            'w-full px-6 py-3 text-left font-sans text-sm',
+                            'w-full px-6 py-3.5 text-left font-sans text-sm',
                             'transition-colors duration-200',
+                            'relative',
                             isActive(item.hash)
                               ? 'text-gold font-medium bg-gold/5'
                               : 'text-graphite hover:text-gold hover:bg-gold/5'
                           )}
                         >
                           {item.label}
+                          {/* Gold dot for active items */}
+                          {isActive(item.hash) && (
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-gold" />
+                          )}
                         </button>
+                        {/* Gold line separator between nav items */}
+                        {index < NAV_ITEMS.length - 1 && (
+                          <div className="mx-6 h-px bg-gradient-to-r from-gold/20 via-gold/10 to-transparent" />
+                        )}
                       </li>
                     ))}
                   </ul>
 
                   {/* Mobile mega menu services */}
-                  <div className="px-6 pt-4 mt-2 border-t border-border">
+                  <div className="px-6 pt-5 mt-3 border-t border-gold/15">
                     <p className="text-xs font-sans font-semibold uppercase tracking-[0.15em] text-gold mb-3">
                       Nos services
                     </p>
                     <ul className="flex flex-col gap-1">
-                      {MEGA_MENU_SERVICES.map((service) => {
+                      {MEGA_MENU_SERVICES.map((service, index) => {
                         const Icon = megaMenuIcons[service.icon] || Building2;
                         return (
                           <li key={service.hash}>
@@ -302,6 +318,10 @@ export function Navigation() {
                               <Icon className="w-4 h-4 text-gold" strokeWidth={1.5} />
                               {service.label}
                             </button>
+                            {/* Gold separator between services */}
+                            {index < MEGA_MENU_SERVICES.length - 1 && (
+                              <div className="ml-9 h-px bg-gradient-to-r from-gold/8 to-transparent" />
+                            )}
                           </li>
                         );
                       })}
@@ -310,14 +330,15 @@ export function Navigation() {
                 </nav>
 
                 {/* Mobile CTA */}
-                <div className="p-5 border-t border-border">
+                <div className="p-5 border-t border-gold/15">
                   <button
                     onClick={() => handleNavigate('contact')}
                     className={cn(
                       'w-full py-3 px-6 rounded-sm',
                       'bg-gold text-white font-sans text-sm font-semibold',
-                      'uppercase tracking-wider',
-                      'btn-sweep hover:bg-gold-light transition-colors duration-300'
+                      'uppercase tracking-[0.12em]',
+                      'btn-sweep hover:bg-gold-light transition-colors duration-300',
+                      'border border-gold/30'
                     )}
                   >
                     Réserver un audit
@@ -330,7 +351,7 @@ export function Navigation() {
       </AnimatePresence>
 
       {/* Spacer for fixed header */}
-      <div className="h-16 sm:h-20" />
+      <div className="h-[calc(4rem+1px)] sm:h-[calc(5rem+1px)]" />
     </>
   );
 }

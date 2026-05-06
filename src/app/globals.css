@@ -246,3 +246,66 @@ input:focus, textarea:focus, select:focus {
 .btn-sweep:hover::after {
   transform: rotate(30deg) translateX(100%);
 }
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle pulsing glow for emphasis */
+@keyframes subtle-pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(181, 137, 46, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(181, 137, 46, 0); }
+}
+.subtle-pulse-gold {
+  animation: subtle-pulse-gold 3s ease-in-out infinite;
+}
+
+/* Animated underline on hover */
+.animated-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A);
+  transition: width 0.4s ease;
+}
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* Trust module accent line grow */
+.trust-accent-line {
+  transition: width 0.5s ease;
+  width: 60%;
+}
+.group:hover .trust-accent-line {
+  width: 100%;
+}
+
+/* Expandable section animation */
+.expand-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.expand-content.expanded {
+  grid-template-rows: 1fr;
+}
+.expand-content > div {
+  overflow: hidden;
+}

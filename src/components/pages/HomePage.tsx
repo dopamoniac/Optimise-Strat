@@ -1,7 +1,13 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
+import {
+  motion,
+  useInView,
+  useScroll,
+  useTransform,
+  AnimatePresence,
+} from 'framer-motion';
 import {
   Building2,
   Calculator,
@@ -18,6 +24,7 @@ import {
   ArrowRight,
   Check,
   ChevronRight,
+  ChevronDown,
 } from 'lucide-react';
 import {
   SERVICES,
@@ -56,7 +63,11 @@ const fadeUp = {
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94], delay: i * 0.1 },
+    transition: {
+      duration: 0.6,
+      ease: [0.25, 0.46, 0.45, 0.94],
+      delay: i * 0.1,
+    },
   }),
 };
 
@@ -72,6 +83,33 @@ const staggerContainer = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };
+
+// ───────────────────────────────────────────────────────────
+// Counter animation hook
+// ───────────────────────────────────────────────────────────
+function useCounter(end: number, duration: number = 1.5, shouldStart: boolean = false) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!shouldStart) return;
+    let start = 0;
+    const startTime = performance.now();
+
+    function step(currentTime: number) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / (duration * 1000), 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      setCount(Math.round(eased * end));
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }, [end, duration, shouldStart]);
+
+  return count;
+}
 
 // ───────────────────────────────────────────────────────────
 // Reusable: Section wrapper with in-view animation
@@ -139,6 +177,13 @@ function SectionHeader({
 // ───────────────────────────────────────────────────────────
 function HeroSection() {
   const { navigate } = useRouter();
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const circleY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+
   const heroCards = [
     { icon: Search, title: 'Audit stratégique', desc: 'Diagnostic complet de votre situation' },
     { icon: Building2, title: 'Architecture sur mesure', desc: 'Structuration juridique et fiscale' },
@@ -146,23 +191,29 @@ function HeroSection() {
   ];
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-ivory">
+    <section ref={sectionRef} className="relative min-h-screen overflow-hidden bg-ivory">
+      {/* Noise texture overlay */}
+      <div className="noise-overlay pointer-events-none absolute inset-0" />
+
       {/* Abstract gold horizontal lines */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-0 top-[20%] h-px w-full bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
         <div className="absolute left-0 top-[40%] h-px w-full bg-gradient-to-r from-transparent via-gold/8 to-transparent" />
         <div className="absolute left-0 top-[60%] h-px w-full bg-gradient-to-r from-transparent via-gold/6 to-transparent" />
         <div className="absolute left-0 top-[80%] h-px w-full bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
       </div>
 
-      {/* Animated gold circle motif */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+      {/* Animated gold circle motif with parallax */}
+      <motion.div
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        style={{ y: circleY }}
+      >
         <svg
           width="700"
           height="700"
           viewBox="0 0 700 700"
           fill="none"
-          className="h-[400px] w-[400px] opacity-[0.07] md:h-[600px] md:w-[600px] lg:h-[700px] lg:w-[700px]"
+          className="h-[400px] w-[400px] opacity-[0.12] md:h-[600px] md:w-[600px] lg:h-[700px] lg:w-[700px]"
           style={{ animation: 'gold-ring-rotate 60s linear infinite' }}
         >
           <circle cx="350" cy="350" r="340" stroke="#B5892E" strokeWidth="0.5" />
@@ -170,22 +221,20 @@ function HeroSection() {
           <circle cx="350" cy="350" r="220" stroke="#D6B76A" strokeWidth="0.5" />
           <circle cx="350" cy="350" r="160" stroke="#B5892E" strokeWidth="0.3" strokeDasharray="4 8" />
           <circle cx="350" cy="350" r="100" stroke="#D6B76A" strokeWidth="0.5" />
+          {/* Brand motif: horizontal gold line through the center */}
+          <line x1="0" y1="350" x2="700" y2="350" stroke="#B5892E" strokeWidth="0.5" opacity="0.25" />
         </svg>
-      </div>
+      </motion.div>
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            {/* Overline */}
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+            {/* Overline with shimmer */}
             <motion.p
               variants={fadeIn}
               custom={0}
-              className="mb-6 text-xs font-semibold uppercase tracking-[0.25em] text-gold"
+              className="gold-shimmer mb-6 inline-block rounded-sm px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.35em] text-gold"
             >
               OPTIMISE Strategy
             </motion.p>
@@ -215,11 +264,11 @@ function HeroSection() {
               comme à l&apos;international.
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons with vertical gold divider */}
             <motion.div
               variants={fadeUp}
               custom={3}
-              className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
+              className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-0"
             >
               <button
                 onClick={() => navigate('#contact')}
@@ -228,6 +277,8 @@ function HeroSection() {
                 Réserver un audit stratégique
                 <ArrowRight className="h-4 w-4" />
               </button>
+              {/* Thin vertical gold line separator */}
+              <div className="hidden h-8 w-px bg-gold/30 sm:block sm:mx-5" />
               <button
                 onClick={() => navigate('#methode')}
                 className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-charcoal px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-graphite"
@@ -239,7 +290,7 @@ function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Premium mini cards */}
+        {/* Premium mini cards with gold left border */}
         <motion.div
           initial="hidden"
           animate="visible"
@@ -254,13 +305,15 @@ function HeroSection() {
                   key={card.title}
                   variants={fadeUp}
                   custom={i + 4}
-                  className="card-gold-glow flex items-center gap-4 rounded-xl border border-gold/10 bg-white/80 p-5 shadow-sm backdrop-blur-sm"
+                  className="card-gold-glow flex items-center gap-4 rounded-xl border border-border/30 border-l-2 border-l-gold/60 bg-white/80 p-5 shadow-sm backdrop-blur-sm"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/10">
                     <Icon className="h-5 w-5 text-gold" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-foreground">{card.title}</p>
+                    <p className="text-sm font-semibold text-foreground">
+                      {card.title}
+                    </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">{card.desc}</p>
                   </div>
                 </motion.div>
@@ -281,14 +334,23 @@ function TrustBar() {
   const isInView = useInView(ref, { once: true, margin: '-40px' });
 
   return (
-    <section className="border-y border-gold/10 bg-beige/30 py-6">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative border-y border-gold/10 bg-beige/30 py-7">
+      {/* Subtle background pattern */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle, #B5892E 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
           variants={staggerContainer}
-          className="flex flex-wrap items-center justify-center gap-6 md:gap-10 lg:gap-16"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-10 lg:gap-x-16"
         >
           {TRUST_BADGES.map((badge, i) => {
             const Icon = ICON_MAP[badge.icon] || ShieldCheck;
@@ -297,12 +359,18 @@ function TrustBar() {
                 key={badge.label}
                 variants={fadeIn}
                 custom={i}
-                className="editorial-divider flex items-center gap-2 text-sm text-muted-foreground"
+                className="flex items-center gap-2.5 text-sm text-muted-foreground"
               >
-                <Icon className="h-4 w-4 text-gold" />
+                <Icon className="h-5 w-5 text-gold" />
                 <span className="whitespace-nowrap font-medium text-foreground/80">
                   {badge.label}
                 </span>
+                {/* Gold dot separator (not on last item) */}
+                {i < TRUST_BADGES.length - 1 && (
+                  <span className="ml-1 hidden text-gold/40 md:inline">
+                    ·
+                  </span>
+                )}
               </motion.div>
             );
           })}
@@ -345,6 +413,7 @@ function PositioningSection() {
 function ServicesSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const { navigate } = useRouter();
 
   return (
     <section id="services" className="bg-white py-24 md:py-32">
@@ -368,16 +437,21 @@ function ServicesSection() {
                 key={service.slug}
                 variants={fadeUp}
                 custom={i}
-                className="card-gold-glow group rounded-xl border border-border/60 bg-ivory/50 p-6 transition-all hover:border-gold/20 md:p-8"
+                className="card-gold-glow group rounded-xl border border-border/60 bg-ivory/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/20 md:p-8"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10 transition-colors group-hover:bg-gold/15">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/5 transition-colors group-hover:border-gold/40 group-hover:bg-gold/10">
                     <Icon className="h-6 w-6 text-gold" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-serif text-xl font-medium text-foreground">
-                      {service.title}
-                    </h3>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-serif text-sm font-medium text-gold/50">
+                        0{i + 1}
+                      </span>
+                      <h3 className="font-serif text-xl font-medium text-foreground">
+                        {service.title}
+                      </h3>
+                    </div>
                     <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gold/70">
                       {service.subtitle}
                     </p>
@@ -386,7 +460,7 @@ function ServicesSection() {
                     </p>
                     <button
                       onClick={() => navigate(`#services/${service.slug}`)}
-                      className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
+                      className="animated-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
                     >
                       En savoir plus
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -410,7 +484,6 @@ function MethodPreviewSection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const { navigate } = useRouter();
 
-  // Show first 5 of the 6 steps as a preview
   const previewSteps = METHODOLOGY_STEPS.slice(0, 5);
 
   return (
@@ -439,9 +512,25 @@ function MethodPreviewSection() {
                 custom={i}
                 className="relative flex gap-6 md:gap-8"
               >
-                {/* Step number circle */}
-                <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-ivory md:h-14 md:w-14">
-                  <span className="font-serif text-lg font-semibold text-gold md:text-xl">
+                {/* Connecting dots on the vertical line between steps */}
+                {i < previewSteps.length - 1 && (
+                  <div className="absolute bottom-[-28px] left-[23px] flex flex-col items-center gap-3 md:left-[27px]">
+                    <div className="h-1.5 w-1.5 rounded-full bg-gold/30" />
+                    <div className="h-1.5 w-1.5 rounded-full bg-gold/20" />
+                  </div>
+                )}
+
+                {/* Step number circle with gold background */}
+                <div
+                  className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/10 md:h-14 md:w-14 ${
+                    i === 0 ? 'subtle-pulse-gold bg-gold' : ''
+                  }`}
+                >
+                  <span
+                    className={`font-serif text-lg font-semibold md:text-xl ${
+                      i === 0 ? 'text-charcoal' : 'text-gold'
+                    }`}
+                  >
                     {step.number}
                   </span>
                 </div>
@@ -480,6 +569,7 @@ function InternationalPreviewSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const { navigate } = useRouter();
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
 
   const featuredJurisdictions = [
     JURISDICTIONS.find((j) => j.slug === 'france')!,
@@ -491,7 +581,10 @@ function InternationalPreviewSection() {
   ].filter(Boolean);
 
   return (
-    <section id="international" className="relative overflow-hidden bg-charcoal py-24 md:py-32">
+    <section
+      id="international"
+      className="relative overflow-hidden bg-charcoal py-24 md:py-32"
+    >
       {/* Decorative map-like CSS elements */}
       <div className="pointer-events-none absolute inset-0">
         {/* Grid pattern */}
@@ -503,16 +596,43 @@ function InternationalPreviewSection() {
             backgroundSize: '60px 60px',
           }}
         />
-        {/* Decorative circles representing locations */}
+        {/* Decorative circles */}
         <div className="absolute left-[15%] top-[20%] h-32 w-32 rounded-full border border-gold/5" />
         <div className="absolute left-[55%] top-[30%] h-48 w-48 rounded-full border border-gold/5" />
         <div className="absolute left-[35%] top-[60%] h-24 w-24 rounded-full border border-gold/5" />
         <div className="absolute left-[75%] top-[50%] h-36 w-36 rounded-full border border-gold/5" />
         {/* Connection lines */}
-        <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
-          <line x1="20%" y1="25%" x2="55%" y2="35%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
-          <line x1="55%" y1="35%" x2="80%" y2="55%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
-          <line x1="40%" y1="65%" x2="20%" y2="25%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
+        <svg
+          className="absolute inset-0 h-full w-full"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <line
+            x1="20%"
+            y1="25%"
+            x2="55%"
+            y2="35%"
+            stroke="#B5892E"
+            strokeWidth="0.5"
+            opacity="0.08"
+          />
+          <line
+            x1="55%"
+            y1="35%"
+            x2="80%"
+            y2="55%"
+            stroke="#B5892E"
+            strokeWidth="0.5"
+            opacity="0.08"
+          />
+          <line
+            x1="40%"
+            y1="65%"
+            x2="20%"
+            y2="25%"
+            stroke="#B5892E"
+            strokeWidth="0.5"
+            opacity="0.08"
+          />
         </svg>
       </div>
 
@@ -529,27 +649,76 @@ function InternationalPreviewSection() {
           variants={staggerContainer}
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {featuredJurisdictions.map((jurisdiction, i) => (
-            <motion.div
-              key={jurisdiction.slug}
-              variants={fadeUp}
-              custom={i}
-              className="card-gold-glow group rounded-xl border border-gold/15 bg-graphite/50 p-6 transition-all hover:border-gold/30 hover:bg-graphite/80"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <span className="text-3xl">{jurisdiction.flag}</span>
-                <div>
-                  <h3 className="font-serif text-lg font-medium text-white">
-                    {jurisdiction.name}
-                  </h3>
-                  <span className="text-xs text-gold/60">{jurisdiction.region}</span>
+          {featuredJurisdictions.map((jurisdiction, i) => {
+            const isExpanded = expandedSlug === jurisdiction.slug;
+            return (
+              <motion.div
+                key={jurisdiction.slug}
+                variants={fadeUp}
+                custom={i}
+                className="card-gold-glow group relative rounded-xl border border-gold/15 bg-graphite/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:bg-graphite/80"
+              >
+                {/* Hover glow overlay */}
+                <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: 'inset 0 0 40px rgba(181, 137, 46, 0.05)' }} />
+
+                <div className="relative">
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="text-4xl leading-none">
+                      {jurisdiction.flag}
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-lg font-medium text-white">
+                        {jurisdiction.name}
+                      </h3>
+                      <span className="text-xs text-gold/60">
+                        {jurisdiction.region}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed text-white/60">
+                    {jurisdiction.strategicUse.slice(0, 120)}
+                    {!isExpanded && '...'}
+                  </p>
+
+                  {/* Expandable section */}
+                  <div className={`expand-content ${isExpanded ? 'expanded' : ''}`}>
+                    <div>
+                      <div className="mt-3 space-y-2">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-gold/70">
+                          Avantages clés
+                        </p>
+                        <ul className="space-y-1">
+                          {jurisdiction.advantages.slice(0, 3).map((adv) => (
+                            <li
+                              key={adv}
+                              className="flex items-start gap-2 text-sm text-white/50"
+                            >
+                              <Check className="mt-0.5 h-3 w-3 shrink-0 text-gold/60" />
+                              <span>{adv}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() =>
+                      setExpandedSlug(isExpanded ? null : jurisdiction.slug)
+                    }
+                    className="animated-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold/80 transition-colors hover:text-gold"
+                  >
+                    {isExpanded ? 'Voir moins' : 'En savoir plus'}
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
                 </div>
-              </div>
-              <p className="text-sm leading-relaxed text-white/60">
-                {jurisdiction.strategicUse.slice(0, 120)}...
-              </p>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </motion.div>
 
         <AnimatedSection delay={1} className="mt-12 text-center">
@@ -572,32 +741,37 @@ function InternationalPreviewSection() {
 const TRUST_MODULES = [
   {
     title: 'Approche sur mesure',
-    description: 'Chaque architecture est conçue pour votre situation unique.',
+    description:
+      'Chaque architecture est conçue pour votre situation unique.',
     icon: UserCheck,
   },
   {
     title: 'Vision fiscale + juridique + business',
-    description: 'Une approche transversale pour une stratégie complète.',
+    description:
+      'Une approche transversale pour une stratégie complète.',
     icon: Network,
   },
   {
     title: 'Partenaires locaux',
-    description: 'Un réseau de professionnels qualifiés dans chaque juridiction.',
+    description:
+      'Un réseau de professionnels qualifiés dans chaque juridiction.',
     icon: Globe,
   },
   {
     title: 'Conformité prioritaire',
-    description: 'Le respect du cadre légal est au cœur de notre approche.',
+    description:
+      'Le respect du cadre légal est au cœur de notre approche.',
     icon: ShieldCheck,
   },
   {
     title: 'Suivi long terme',
-    description: 'Un accompagnement continu pendant au moins 24 mois.',
+    description:
+      'Un accompagnement continu pendant au moins 24 mois.',
     icon: Clock,
   },
   {
     title: 'Pilotage centralisé',
-    description: 'Un interlocuteur unique pour coordonner l\'ensemble.',
+    description: "Un interlocuteur unique pour coordonner l'ensemble.",
     icon: Award,
   },
 ];
@@ -607,8 +781,11 @@ function TrustCredibilitySection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section className="bg-beige/20 py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden py-24 md:py-32">
+      {/* Subtle background gradient */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-beige/20 via-transparent to-beige/10" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Pourquoi nous choisir"
           title="Les fondements de notre approche"
@@ -624,29 +801,58 @@ function TrustCredibilitySection() {
           {TRUST_MODULES.map((mod, i) => {
             const Icon = mod.icon;
             return (
-              <motion.div
+              <TrustModuleCard
                 key={mod.title}
-                variants={fadeUp}
-                custom={i}
-                className="card-gold-glow group relative overflow-hidden rounded-xl border border-border/60 bg-white p-6 transition-all md:p-8"
-              >
-                {/* Gold accent line on top */}
-                <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-gold via-gold-light to-gold" />
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold/10">
-                  <Icon className="h-5 w-5 text-gold" />
-                </div>
-                <h3 className="font-serif text-lg font-medium text-foreground">
-                  {mod.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {mod.description}
-                </p>
-              </motion.div>
+                mod={mod}
+                Icon={Icon}
+                index={i}
+                isInView={isInView}
+              />
             );
           })}
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function TrustModuleCard({
+  mod,
+  Icon,
+  index,
+  isInView,
+}: {
+  mod: (typeof TRUST_MODULES)[0];
+  Icon: React.ElementType;
+  index: number;
+  isInView: boolean;
+}) {
+  const displayedCount = useCounter(index + 1, 1.2, isInView);
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      custom={index}
+      className="card-gold-glow group relative overflow-hidden rounded-xl border border-border/60 bg-white p-6 transition-all duration-300 hover:-translate-y-1 md:p-8"
+    >
+      {/* Gold accent line on top - animated width */}
+      <div className="trust-accent-line absolute left-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-light to-gold" />
+
+      <div className="mb-4 flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/10">
+          <Icon className="h-5 w-5 text-gold" />
+        </div>
+        <span className="font-serif text-2xl font-light text-gold/30">
+          {String(displayedCount).padStart(2, '0')}
+        </span>
+      </div>
+      <h3 className="font-serif text-lg font-medium text-foreground">
+        {mod.title}
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        {mod.description}
+      </p>
+    </motion.div>
   );
 }
 
@@ -678,13 +884,19 @@ function CaseStudiesPreviewSection() {
               key={cs.slug}
               variants={fadeUp}
               custom={i}
-              className="card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white transition-all md:flex-row md:flex-col lg:flex-col"
+              className="card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white transition-all duration-300 hover:-translate-y-1 md:flex-row md:flex-col lg:flex-col"
             >
               {/* Gold accent line */}
               <div className="h-1 w-full bg-gradient-to-r from-gold/60 via-gold to-gold/60" />
-              <div className="flex flex-1 flex-col p-6">
+
+              {/* Abstract watermark number */}
+              <span className="pointer-events-none absolute -right-4 -top-2 font-serif text-[120px] font-bold leading-none text-gold/[0.04] select-none">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+
+              <div className="relative flex flex-1 flex-col p-6">
                 <div className="mb-3 flex items-center gap-2">
-                  <span className="rounded-md bg-gold/10 px-2.5 py-1 text-xs font-semibold text-gold">
+                  <span className="inline-flex items-center gap-1.5 border-l-2 border-l-gold pl-2.5 text-xs font-semibold text-gold">
                     Cas anonymisé
                   </span>
                   <span className="rounded-md bg-charcoal/5 px-2.5 py-1 text-xs font-medium text-muted-foreground">
@@ -700,7 +912,7 @@ function CaseStudiesPreviewSection() {
                 <div className="mt-5 border-t border-border/40 pt-4">
                   <button
                     onClick={() => navigate('#etudes-de-cas')}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
+                    className="animated-underline inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors hover:text-gold-light"
                   >
                     Lire le détail
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -752,18 +964,32 @@ function OffersPreviewSection() {
               key={offer.slug}
               variants={fadeUp}
               custom={i}
-              className={`card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border bg-ivory/50 transition-all ${
+              className={`card-gold-glow group relative flex flex-col overflow-hidden rounded-xl border bg-ivory/50 transition-all duration-300 hover:-translate-y-1 ${
                 offer.featured
                   ? 'border-gold/30 shadow-lg ring-1 ring-gold/20 md:-mt-2 md:mb-[-1rem]'
                   : 'border-border/60 hover:border-gold/20'
               }`}
             >
-              {/* Featured accent */}
+              {/* Featured: gold gradient background at top */}
               {offer.featured && (
-                <div className="h-1 w-full bg-gradient-to-r from-gold via-gold-light to-gold" />
+                <div className="relative h-20 bg-gradient-to-br from-gold via-gold-light to-gold">
+                  {/* Recommended ribbon */}
+                  <div className="absolute -left-1 top-4 flex items-center">
+                    <div className="flex items-center rounded-r-md bg-gold px-3 py-1 text-xs font-bold text-charcoal shadow-sm">
+                      <Award className="mr-1 h-3 w-3" />
+                      Recommandé
+                    </div>
+                  </div>
+                </div>
               )}
+
+              {/* Regular accent line for non-featured */}
+              {!offer.featured && (
+                <div className="h-1 w-full bg-gradient-to-r from-gold/30 via-gold/60 to-gold/30" />
+              )}
+
               <div className="flex flex-1 flex-col p-6">
-                {offer.featured && (
+                {!offer.featured && offer.slug === 'pack-premium' && (
                   <span className="mb-3 inline-flex w-fit items-center gap-1 rounded-md bg-gold px-2.5 py-1 text-xs font-semibold text-charcoal">
                     <Award className="h-3 w-3" />
                     Recommandé
@@ -780,8 +1006,13 @@ function OffersPreviewSection() {
                 </p>
                 <ul className="mt-4 space-y-2">
                   {offer.includes.slice(0, 4).map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-foreground/70">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-sm text-foreground/70"
+                    >
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gold/10">
+                        <Check className="h-2.5 w-2.5 text-gold" />
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -810,12 +1041,25 @@ function FinalCTASection() {
   const { navigate } = useRouter();
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-charcoal py-24 md:py-32">
-      {/* Subtle decorative elements */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-32 -top-32 h-64 w-64 rounded-full border border-gold/5" />
-        <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full border border-gold/5" />
-        <div className="absolute left-1/2 top-1/2 h-px w-2/3 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-charcoal py-24 md:py-32"
+    >
+      {/* Subtle gold gradient overlay */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 50%, rgba(181,137,46,0.06) 0%, transparent 60%)',
+        }}
+      />
+
+      {/* Multiple concentric gold circles */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="h-[300px] w-[300px] rounded-full border border-gold/[0.06] md:h-[500px] md:w-[500px] lg:h-[700px] lg:w-[700px]" />
+        <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/[0.04] md:h-[380px] md:w-[380px] lg:h-[540px] lg:w-[540px]" />
+        <div className="absolute left-1/2 top-1/2 h-[140px] w-[140px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/[0.08] md:h-[260px] md:w-[260px] lg:h-[380px] lg:w-[380px]" />
+        <div className="absolute left-1/2 top-1/2 h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/[0.10] md:h-[140px] md:w-[140px] lg:h-[220px] lg:w-[220px]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
@@ -838,10 +1082,10 @@ function FinalCTASection() {
           <div className="mt-10">
             <button
               onClick={() => navigate('#contact')}
-              className="btn-sweep inline-flex items-center gap-2 rounded-lg bg-gold px-10 py-5 text-sm font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20"
+              className="btn-sweep inline-flex items-center gap-2 rounded-lg bg-gold px-12 py-5 text-base font-semibold text-charcoal transition-all hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20"
             >
               {CTA_DATA.button}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-5 w-5" />
             </button>
           </div>
         </AnimatedSection>
