@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from '@/lib/router';
 import { GoldParticles } from '@/components/ui/GoldParticles';
+import HeroEnhancedOverlay from './HeroEnhancedOverlay';
 import { staggerContainer, fadeIn, fadeUp } from './sections';
 
 export default function HeroSection() {
@@ -57,6 +58,9 @@ export default function HeroSection() {
 
       {/* Gold floating particles */}
       <GoldParticles />
+
+      {/* Mouse-following gold light orbs (desktop only) */}
+      <HeroEnhancedOverlay />
 
       {/* Abstract gold horizontal lines */}
       <div className="pointer-events-none absolute inset-0">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -11,11 +11,12 @@ import {
   Twitter,
   Mail,
   User,
+  Link as LinkIcon,
+  Check,
 } from 'lucide-react';
 import { BLOG_POSTS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
-import { Badge } from '@/components/ui/badge';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -47,8 +48,22 @@ interface BlogArticlePageProps {
   slug: string;
 }
 
-function extractHeadings(content: string) {
-  const headings: { id: string; text: string; level: number }[] = [];
+interface HeadingItem {
+  id: string;
+  text: string;
+  level: number;
+}
+
+interface RelatedArticle {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  published: boolean;
+}
+
+function extractHeadings(content: string): HeadingItem[] {
+  const headings: HeadingItem[] = [];
   const paragraphs = content.split('\n\n');
   let h2Count = 0;
   paragraphs.forEach((block) => {
@@ -157,13 +172,34 @@ function formatInlineMarkdown(text: string): string {
   return result;
 }
 
+/* ── Share buttons with copy link + glass-morphism row ── */
 function ShareButtons({ title }: { title: string }) {
+  const [copied, setCopied] = useState(false);
+
   const encodedTitle = encodeURIComponent(title);
   const url = typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : '';
 
+  const handleCopyLink = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback for older browsers
+      const input = document.createElement('input');
+      input.value = window.location.href;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  }, []);
+
   return (
-    <div className="border border-gold/25 rounded-xl p-5 bg-gold-muted/10">
-      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
+    <div className="glass-card rounded-xl p-5">
+      <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-4">
         Partager cet article
       </p>
       <div className="flex items-center gap-3">
@@ -171,7 +207,7 @@ function ShareButtons({ title }: { title: string }) {
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-9 h-9 rounded-lg bg-gold/10 hover:bg-gold/20 flex items-center justify-center transition-colors duration-200"
+          className="w-10 h-10 rounded-lg glass-card hover:bg-gold/15 flex items-center justify-center transition-colors duration-200 click-scale"
           aria-label="Partager sur LinkedIn"
         >
           <Linkedin className="w-4 h-4 text-gold" />
@@ -180,58 +216,118 @@ function ShareButtons({ title }: { title: string }) {
           href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${url}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-9 h-9 rounded-lg bg-gold/10 hover:bg-gold/20 flex items-center justify-center transition-colors duration-200"
+          className="w-10 h-10 rounded-lg glass-card hover:bg-gold/15 flex items-center justify-center transition-colors duration-200 click-scale"
           aria-label="Partager sur X / Twitter"
         >
           <Twitter className="w-4 h-4 text-gold" />
         </a>
         <a
           href={`mailto:?subject=${encodedTitle}&body=${url}`}
-          className="w-9 h-9 rounded-lg bg-gold/10 hover:bg-gold/20 flex items-center justify-center transition-colors duration-200"
+          className="w-10 h-10 rounded-lg glass-card hover:bg-gold/15 flex items-center justify-center transition-colors duration-200 click-scale"
           aria-label="Partager par email"
         >
           <Mail className="w-4 h-4 text-gold" />
         </a>
+        <button
+          onClick={handleCopyLink}
+          className="w-10 h-10 rounded-lg glass-card hover:bg-gold/15 flex items-center justify-center transition-colors duration-200 click-scale relative"
+          aria-label="Copier le lien"
+        >
+          {copied ? (
+            <Check className="w-4 h-4 text-emerald-500" />
+          ) : (
+            <LinkIcon className="w-4 h-4 text-gold" />
+          )}
+        </button>
+        {copied && (
+          <motion.span
+            initial={{ opacity: 0, x: -4 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0 }}
+            className="text-xs text-emerald-600 font-medium"
+          >
+            Copié !
+          </motion.span>
+        )}
       </div>
     </div>
   );
 }
 
+/* ── TOC Sidebar with gold left border (desktop only) ── */
 function TableOfContents({
   headings,
 }: {
-  headings: { id: string; text: string; level: number }[];
+  headings: HeadingItem[];
 }) {
+  const [activeId, setActiveId] = useState<string>('');
+
+  // Track active heading on scroll
+  useMemo(() => {
+    if (typeof window === 'undefined' || headings.length === 0) return;
+
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 120;
+      let currentId = '';
+
+      for (const heading of headings) {
+        const el = document.getElementById(heading.id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentId = heading.id;
+        }
+      }
+      setActiveId(currentId);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [headings]);
+
   if (headings.length < 2) return null;
 
   return (
-    <div className="bg-card border border-border/50 rounded-sm p-6 mb-6">
-      <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">Table des matières</p>
-      <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-5" />
-      <nav>
-        <ul className="space-y-2.5">
-          {headings.map((heading) => (
-            <li key={heading.id}>
-              <a
-                href={`#${heading.id}`}
-                className={`text-sm leading-snug hover:text-gold transition-colors duration-200 block ${
-                  heading.level === 3 ? 'pl-4 text-muted-foreground/70' : 'text-foreground/80 font-medium'
-                }`}
-              >
-                {heading.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <div className="hidden lg:block">
+      <div className="border-l-2 border-gold/40 pl-5 mb-6">
+        <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4 font-semibold">
+          Sommaire
+        </p>
+        <nav aria-label="Table des matières">
+          <ul className="space-y-2.5">
+            {headings.map((heading) => (
+              <li key={heading.id}>
+                <a
+                  href={`#${heading.id}`}
+                  className={`text-sm leading-snug transition-colors duration-200 block py-0.5 ${
+                    activeId === heading.id
+                      ? 'text-gold font-medium'
+                      : heading.level === 3
+                        ? 'text-muted-foreground/60 hover:text-gold/80'
+                        : 'text-foreground/70 hover:text-gold'
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById(heading.id);
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </div>
   );
 }
 
+/* ── Author Box with glass-card ── */
 function AuthorBox() {
   return (
-    <div className="bg-card border border-border/50 rounded-sm p-6 mt-6">
-      <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">Auteur</p>
+    <div className="glass-card rounded-xl p-6 mt-6">
+      <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4 font-semibold">Auteur</p>
       <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-5" />
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0">
@@ -248,13 +344,31 @@ function AuthorBox() {
   );
 }
 
+/* ── Related Article Card ── */
+function RelatedArticleCard({ article, onNavigate }: { article: RelatedArticle; onNavigate: (slug: string) => void }) {
+  return (
+    <button
+      onClick={() => onNavigate(article.slug)}
+      className="card-gold-border card-hover-lift card-hover-lift rounded-xl p-5 text-left group w-full"
+    >
+      <span className="tag-luxury mb-3 inline-block">{article.category}</span>
+      <h4 className="font-serif text-foreground text-sm leading-snug group-hover:text-gold transition-colors duration-300 mb-2">
+        {article.title}
+      </h4>
+      <p className="text-muted-foreground/70 text-xs font-light leading-relaxed line-clamp-2">
+        {article.excerpt}
+      </p>
+    </button>
+  );
+}
+
 export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
   const { navigate } = useRouter();
 
   const article = useMemo(() => BLOG_POSTS.find((p) => p.slug === slug), [slug]);
 
   const otherArticles = useMemo(
-    () => BLOG_POSTS.filter((p) => p.slug !== slug && p.published),
+    () => BLOG_POSTS.filter((p) => p.slug !== slug && p.published).slice(0, 3),
     [slug]
   );
 
@@ -270,6 +384,10 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
     const minutes = Math.max(1, Math.ceil(wordCount / 200));
     return `${minutes} min de lecture`;
   }, [article]);
+
+  const handleArticleNavigate = useCallback((articleSlug: string) => {
+    navigate(`blog/${articleSlug}`);
+  }, [navigate]);
 
   if (!article) {
     return (
@@ -296,7 +414,7 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pattern-diagonal">
       {/* Hero */}
       <section className="relative pt-32 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-background" />
@@ -327,42 +445,39 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
             </button>
           </motion.div>
 
-          {/* Category badge */}
+          {/* Category tag */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mb-5"
           >
-            <Badge
-              variant="secondary"
-              className="text-xs font-light bg-gold/20 text-gold-light border-0 backdrop-blur-sm"
-            >
+            <span className="tag-luxury bg-gold/20 text-gold-light border-gold/30">
               {article.category}
-            </Badge>
+            </span>
           </motion.div>
 
-          {/* Title */}
+          {/* Title with heading-glow */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight mb-6"
+            className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight mb-6 heading-glow"
           >
             {article.title}
           </motion.h1>
 
-          {/* Meta: reading time & date */}
+          {/* Meta: reading time badge & date */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.35 }}
-            className="flex items-center gap-5 text-white/40 text-sm"
+            className="flex items-center gap-4 text-white/40 text-sm"
           >
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
-              <span>{readingTime}</span>
-            </div>
+            <span className="badge-gold bg-white/10 text-gold-light border-white/10">
+              <Clock className="w-3 h-3" />
+              {readingTime}
+            </span>
             <div className="w-1 h-1 rounded-full bg-white/20" />
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" />
@@ -386,11 +501,11 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
             >
               {/* Article excerpt */}
               <RevealOnScroll>
-              <div className="border-l-2 border-gold/40 pl-6 mb-10">
-                <p className="font-serif text-xl text-foreground/80 leading-relaxed italic">
-                  {article.excerpt}
-                </p>
-              </div>
+                <div className="border-l-2 border-gold/40 pl-6 mb-10">
+                  <p className="font-serif text-xl text-foreground/80 leading-relaxed italic">
+                    {article.excerpt}
+                  </p>
+                </div>
               </RevealOnScroll>
 
               {/* Editorial divider */}
@@ -400,7 +515,7 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
 
               {/* Content */}
               <RevealOnScroll delay={0.1}>
-              <div className="prose-custom">{renderContent(article.content)}</div>
+                <div className="prose-custom">{renderContent(article.content)}</div>
               </RevealOnScroll>
 
               {/* Share buttons */}
@@ -410,22 +525,42 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
 
               {/* Bottom CTA */}
               <div className="mt-14 pt-8 border-t border-border/30">
-                <div className="bg-charcoal rounded-sm p-8 text-center">
-                  <h3 className="font-serif text-xl text-white mb-3">
-                    Besoin d&apos;un conseil personnalisé ?
+                <div className="glass-card-dark rounded-xl p-8 sm:p-10 text-center">
+                  <h3 className="font-serif text-xl sm:text-2xl text-white mb-3">
+                    Besoin d&apos;un conseil ?
                   </h3>
-                  <p className="text-white/60 text-sm font-light mb-6 max-w-md mx-auto">
+                  <p className="text-white/60 text-sm font-light mb-6 max-w-md mx-auto leading-relaxed">
                     Réservez un audit stratégique pour analyser votre situation et identifier les leviers d&apos;optimisation.
                   </p>
                   <button
                     onClick={() => navigate('contact')}
-                    className="btn-sweep btn-ripple inline-flex items-center gap-2 bg-gold text-white px-6 py-3 rounded-sm text-sm font-medium hover:bg-gold-light transition-colors duration-300"
+                    className="btn-sweep btn-ripple btn-gold-glow inline-flex items-center gap-2 bg-gold text-white px-6 py-3 rounded-sm text-sm font-medium"
                   >
-                    Réserver un audit
+                    Prendre rendez-vous
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
+
+              {/* Articles similaires — bottom section */}
+              {otherArticles.length > 0 && (
+                <RevealOnScroll delay={0.2}>
+                  <div className="mt-16 pt-12 border-t border-border/30">
+                    <h2 className="font-serif text-2xl text-foreground mb-8">
+                      Articles similaires
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                      {otherArticles.map((other) => (
+                        <RelatedArticleCard
+                          key={other.slug}
+                          article={other}
+                          onNavigate={handleArticleNavigate}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              )}
             </motion.article>
 
             {/* Sidebar */}
@@ -439,45 +574,18 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
                 {/* Table of Contents */}
                 <TableOfContents headings={headings} />
 
-                {/* Related Articles */}
-                <div className="bg-white border border-border/50 rounded-sm p-6 mb-6">
-                  <p className="text-gold text-xs tracking-[0.2em] uppercase mb-4">Articles similaires</p>
-                  <div className="w-8 h-[1px] bg-gradient-to-r from-gold/40 to-transparent mb-5" />
-                  <div className="space-y-5">
-                    {otherArticles.map((other) => (
-                      <button
-                        key={other.slug}
-                        onClick={() => navigate(`blog/${other.slug}`)}
-                        className="block text-left group w-full"
-                      >
-                        <p className="text-sm font-medium text-foreground group-hover:text-gold transition-colors duration-300 leading-snug mb-1.5">
-                          {other.title}
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <Badge
-                            variant="secondary"
-                            className="text-[10px] bg-gold-muted/40 text-gold border-0 font-light"
-                          >
-                            {other.category}
-                          </Badge>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 {/* Author */}
                 <AuthorBox />
 
                 {/* Quick audit CTA */}
-                <div className="mt-6 bg-charcoal rounded-sm p-6">
+                <div className="mt-6 glass-card-dark rounded-xl p-6">
                   <p className="text-white font-serif text-lg mb-2">Audit stratégique</p>
                   <p className="text-white/50 text-xs font-light mb-4 leading-relaxed">
                     Analysez votre situation avec un consultant dédié.
                   </p>
                   <button
                     onClick={() => navigate('contact')}
-                    className="w-full btn-sweep btn-ripple bg-gold text-white py-2.5 rounded-sm text-sm font-medium hover:bg-gold-light transition-colors duration-300"
+                    className="w-full btn-sweep btn-ripple btn-gold-glow bg-gold text-white py-2.5 rounded-sm text-sm font-medium"
                   >
                     Prendre rendez-vous
                   </button>

@@ -7,6 +7,7 @@ import { JURISDICTIONS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 const REGIONS = [
   {
@@ -66,7 +67,7 @@ function StatCard({ number, label, icon: Icon }: (typeof STATS)[number]) {
   return (
     <motion.div
       variants={fadeInUp}
-      className="relative text-center p-6 sm:p-8 rounded-xl border border-gold/15 bg-charcoal/80 backdrop-blur-sm group"
+      className="relative text-center p-6 sm:p-8 rounded-xl border border-gold/15 bg-charcoal/80 backdrop-blur-sm group card-hover-lift"
     >
       {/* Gold corner accent */}
       <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-gold/40 rounded-tl-xl" />
@@ -75,7 +76,7 @@ function StatCard({ number, label, icon: Icon }: (typeof STATS)[number]) {
       <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold/10 mb-4 group-hover:bg-gold/20 transition-colors duration-300">
         <Icon className="w-5 h-5 text-gold" />
       </div>
-      <div className="text-gold-gradient font-serif text-4xl sm:text-5xl font-light mb-2">
+      <div className="text-gold-gradient font-serif text-4xl sm:text-5xl font-light mb-2 counter-glow">
         {number}
       </div>
       <div className="text-white/60 text-sm uppercase tracking-widest font-medium">
@@ -93,12 +94,10 @@ function WhyInternationalCard() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative max-w-3xl mx-auto"
+        className="relative max-w-3xl mx-auto card-gold-border"
       >
-        {/* Gradient border wrapper */}
-        <div className="absolute -inset-px rounded-xl bg-gradient-to-br from-gold/40 via-gold/10 to-gold/30 pointer-events-none" />
         <div className="relative bg-card rounded-xl p-8 sm:p-10">
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground text-center mb-2">
+          <h2 className="font-serif text-2xl sm:text-3xl text-foreground text-center mb-2 heading-glow">
             Pourquoi l&apos;international&nbsp;?
           </h2>
           <p className="text-muted-foreground text-center text-sm mb-8 max-w-lg mx-auto leading-relaxed">
@@ -114,7 +113,7 @@ function WhyInternationalCard() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.1 + idx * 0.1 }}
-                className="flex items-center gap-3 p-4 rounded-lg border border-gold/15 bg-gold-muted/15 hover:bg-gold-muted/25 transition-colors duration-300"
+                className="flex items-center gap-3 p-4 rounded-lg border border-gold/15 bg-gold-muted/15 hover:bg-gold-muted/25 transition-colors duration-300 card-press"
               >
                 <div className="w-8 h-8 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
                   <Check className="w-4 h-4 text-white" />
@@ -163,7 +162,7 @@ function JurisdictionCard({
   return (
     <motion.div
       variants={fadeInUp}
-      className="bg-card border border-border rounded-xl overflow-hidden card-luxury group"
+      className="bg-card border border-border rounded-xl overflow-hidden card-luxury card-glass-hover group"
       style={{
         transform: isHovered
           ? `perspective(800px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale(1.01)`
@@ -268,10 +267,25 @@ export default function InternationalPage() {
       {/* Hero */}
       <section className="relative py-28 sm:py-36 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
+        {/* Noise overlay */}
+        <div className="absolute inset-0 noise-overlay pointer-events-none" />
         {/* Decorative gold circles */}
         <div className="absolute top-20 left-[6%] w-48 h-48 rounded-full border border-gold/12 pointer-events-none" />
         <div className="absolute top-10 right-[12%] w-72 h-72 rounded-full border border-gold/8 pointer-events-none" />
         <div className="absolute bottom-4 left-[30%] w-24 h-24 rounded-full border border-gold/10 pointer-events-none" />
+        {/* Animated gold horizontal lines */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+          className="absolute top-1/3 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent origin-center"
+        />
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+          className="absolute top-2/3 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent origin-center"
+        />
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
@@ -345,12 +359,16 @@ export default function InternationalPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* Why International? */}
       <section className="py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <WhyInternationalCard />
         </div>
       </section>
+
+      <LuxurySectionDivider />
 
       {/* Region Tabs */}
       <section className="py-12 sm:py-16">
@@ -394,6 +412,8 @@ export default function InternationalPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* Compliance Disclaimer */}
       <section className="py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -402,9 +422,9 @@ export default function InternationalPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5 }}
-            className="bg-charcoal rounded-xl p-8 sm:p-10"
+            className="bg-charcoal rounded-xl p-8 sm:p-10 relative noise-dark"
           >
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3 relative">
               <Shield className="w-6 h-6 text-gold mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-serif text-xl text-white mb-3">
@@ -422,6 +442,8 @@ export default function InternationalPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -430,7 +452,7 @@ export default function InternationalPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center bg-card border border-border rounded-xl p-10 sm:p-14 overflow-hidden"
+            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
@@ -442,7 +464,7 @@ export default function InternationalPage() {
             </p>
             <button
               onClick={() => navigate('contact')}
-              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-ripple"
+              className="inline-flex items-center gap-2 bg-gold text-white px-8 py-3 rounded-lg font-medium hover:bg-gold/90 transition-colors duration-300 btn-sweep btn-gold-glow btn-ripple"
             >
               Demander une analyse
               <ArrowRight className="w-4 h-4" />

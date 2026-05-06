@@ -342,6 +342,63 @@ Stage Summary:
 - Zero lint errors
 
 ---
+Task ID: 6a
+Agent: full-stack-developer
+Task: Enhance Styling on 3 Sub-Pages (Services, Methodology, International)
+
+Work Log:
+- Enhanced ServicesPage (`src/components/pages/ServicesPage.tsx`):
+  - Added `pattern-dots` background overlay to the services grid section (absolute positioned div)
+  - Service cards: replaced plain `hover:-translate-y-1` with `card-hover-lift` class for enhanced hover lift + gold glow
+  - Added `card-gold-border` class to all service cards for animated gradient gold border effect
+  - Removed unused `CheckCircle2` import
+  - "Processus commun" section: replaced `bg-white` with `bg-gradient-gold-subtle` + `pattern-grid` overlay
+  - Step timeline dots: added `step-connector-dot` CSS class to the numbered circles in the vertical timeline
+  - Added `heading-glow` class on "Un processus commun" section heading
+  - Added `text-muted-gradient` class to the intro paragraph text
+  - Imported `LuxurySectionDivider` from `@/components/ui/LuxurySectionDivider` and placed between sections
+  - Added new bottom CTA section with `glass-card` effect, heading, description, and "Prendre rendez-vous" button with `btn-sweep` + `btn-gold-glow`
+
+- Enhanced MethodologyPage (`src/components/pages/MethodologyPage.tsx`):
+  - Added `pattern-diagonal` background overlay to the step timeline section (Process Steps)
+  - StepCard component: added `card-hover-lift` class for enhanced hover interaction
+  - Interactive timeline section: replaced `bg-ivory` with `bg-gradient-gold-subtle` background
+  - Interactive timeline heading: added `heading-glow` class
+  - Step circle buttons: added `btn-gold-glow` class when active (conditional className)
+  - Engagement section: added `card-gold-border` class to the outer wrapper div
+  - Refactored 4 engagement items into an array map with `glass-card` class on each card
+  - Engagement section heading: added `heading-glow` class
+  - CTA section: changed to `glass-card` + `card-hover-lift` classes
+  - CTA button: added `btn-gold-glow` to existing `btn-sweep` classes
+  - Imported `LuxurySectionDivider` and placed between all major sections (3 dividers)
+
+- Enhanced InternationalPage (`src/components/pages/InternationalPage.tsx`):
+  - Hero section: added `noise-overlay` overlay div for texture
+  - Hero section: added 2 animated gold horizontal lines using Framer Motion `scaleX: 0 to 1` (at 1/3 and 2/3 vertical positions, with staggered delays 0.3s and 0.5s)
+  - StatCard component: added `card-hover-lift` class to each stats card
+  - StatCard numbers: added `counter-glow` class to the number display for subtle gold text-shadow pulse
+  - WhyInternationalCard: added `card-gold-border` class to the wrapper div (replacing the manual gradient border div)
+  - WhyInternationalCard heading: added `heading-glow` class
+  - 4 benefit items: added `card-press` class for click interaction feedback
+  - JurisdictionCard: added `card-glass-hover` class for glass-morphism hover effect
+  - Compliance section: added `noise-dark` overlay class to the bg-charcoal container
+  - CTA section: changed to `glass-card` class
+  - CTA button: added `btn-gold-glow` to existing `btn-sweep` + `btn-ripple` classes
+  - Imported `LuxurySectionDivider` and placed between all major sections (4 dividers)
+
+- ESLint: 0 errors (1 pre-existing warning about fonts)
+- Dev server compiles successfully
+
+Stage Summary:
+- 3 sub-pages enhanced with premium luxury styling
+- ServicesPage: pattern-dots bg, card-hover-lift, card-gold-border, step-connector-dot, heading-glow, text-muted-gradient, LuxurySectionDivider, glass-card CTA
+- MethodologyPage: pattern-diagonal bg, card-hover-lift on steps, bg-gradient-gold-subtle timeline, btn-gold-glow on active circles, card-gold-border engagement wrapper, glass-card engagement cards, glass-card CTA with btn-gold-glow
+- InternationalPage: noise-overlay + animated gold lines in hero, card-hover-lift + counter-glow on stats, card-gold-border on why card, card-press on benefits, card-glass-hover on jurisdictions, noise-dark on compliance, glass-card CTA with btn-gold-glow + btn-sweep
+- LuxurySectionDivider added between all major sections across all 3 pages (9 dividers total)
+- All text in French, consistent luxury design system
+- Zero lint errors
+
+---
 Task ID: Session 4 (Main Orchestrator)
 Agent: Main Orchestrator
 Task: Project QA, bug fixes, styling improvements, and new features
@@ -435,3 +492,235 @@ Stage Summary:
 5. Consider adding a video background to the hero section for more visual impact
 6. Add structured data (JSON-LD) for SEO on blog posts and case studies pages
 7. Performance audit: bundle size, lazy loading effectiveness, CSS utility pruning
+
+---
+Task ID: 6b
+Agent: full-stack-developer
+Task: Add Animated Hero Enhancement with Mouse Tracking + Cookie Preferences Panel
+
+Work Log:
+- Created `src/components/home/HeroEnhancedOverlay.tsx` — mouse-following gold light orbs for hero section
+  - 3 radial gradient "light orbs" (300px, 500px, 700px) with gold gradient: `radial-gradient(circle, rgba(181,137,46,0.08) 0%, transparent 70%)`
+  - Each orb tracks mouse via requestAnimationFrame-based lerp at different easing speeds (0.12, 0.06, 0.03)
+  - `pointer-events-none` + `hidden lg:block` (desktop only)
+  - Event listener cleanup on unmount, will-change optimization
+  - useCallback for stable mouse handler, useRef for target position and RAF handle
+
+- Integrated HeroEnhancedOverlay into `src/components/home/HeroSection.tsx`
+  - Import added, component placed right after `<GoldParticles />` as overlay layer
+
+- Created `src/components/layout/CookiePreferences.tsx` — comprehensive cookie preferences panel
+  - 3 categories: Nécessaires (required, always enabled, grayed out), Analytiques (toggle), Marketing (toggle)
+  - Glass-morphism card design (`glass-card` class) with 3px gold left border
+  - shadcn/ui Switch component with gold checked state (`data-[state=checked]:bg-gold`)
+  - "Toujours actif" badge on required category
+  - Mobile: full-screen overlay with backdrop blur; Desktop: slide-in panel from right (max-w-md)
+  - AnimatePresence for enter/exit with spring-physics animation
+  - Escape key closes panel via useEffect
+  - "Enregistrer les préférences" + "Tout accepter" buttons
+  - Stores preferences in localStorage under `optimise-cookie-preferences`
+  - Dispatches `CustomEvent('cookie-preferences-updated')` on save
+  - X close button with gold hover effect
+
+- Modified `src/components/layout/CookieBanner.tsx`
+  - Added "Préférences" button between "Politique de confidentialité" and "Accepter"
+  - Added `showPrefs` state + `handlePrefSaved` callback
+  - Imported and rendered CookiePreferences inside existing AnimatePresence
+  - Saving preferences also sets cookie consent to 'accepted' and dismisses banner
+  - Refactored dismiss logic into `dismissBanner` useCallback
+
+- ESLint: 0 errors, 1 pre-existing warning (font import)
+- Dev server compiles successfully
+
+Stage Summary:
+- 2 new components created (HeroEnhancedOverlay, CookiePreferences)
+- 2 existing files modified (HeroSection.tsx, CookieBanner.tsx)
+- HeroEnhancedOverlay: desktop-only mouse-tracking gold light orbs with RAF-based lerp
+- CookiePreferences: GDPR-compliant cookie panel with 3 categories, glass-morphism design, localStorage persistence
+- CookieBanner: new "Préférences" button linking to preferences panel
+- All text in French, consistent luxury design system
+- Zero lint errors
+
+---
+Task ID: 6a
+Agent: full-stack-developer
+Task: Enhance Styling on 3 Sub-Pages (Services, Methodology, International)
+
+Work Log:
+- Enhanced ServicesPage (`src/components/pages/ServicesPage.tsx`):
+  - Added `pattern-dots` background overlay to the services grid section (absolute positioned div)
+  - Service cards: replaced plain `hover:-translate-y-1` with `card-hover-lift` class for enhanced hover lift + gold glow
+  - Added `card-gold-border` class to all service cards for animated gradient gold border effect
+  - Removed unused `CheckCircle2` import
+  - "Processus commun" section: replaced `bg-white` with `bg-gradient-gold-subtle` + `pattern-grid` overlay
+  - Step timeline dots: added `step-connector-dot` CSS class to the numbered circles in the vertical timeline
+  - Added `heading-glow` class on "Un processus commun" section heading
+  - Added `text-muted-gradient` class to the intro paragraph text
+  - Imported `LuxurySectionDivider` from `@/components/ui/LuxurySectionDivider` and placed between sections
+  - Added new bottom CTA section with `glass-card` effect, heading, description, and "Prendre rendez-vous" button with `btn-sweep` + `btn-gold-glow`
+
+- Enhanced MethodologyPage (`src/components/pages/MethodologyPage.tsx`):
+  - Added `pattern-diagonal` background overlay to the step timeline section (Process Steps)
+  - StepCard component: added `card-hover-lift` class for enhanced hover interaction
+  - Interactive timeline section: replaced `bg-ivory` with `bg-gradient-gold-subtle` background
+  - Interactive timeline heading: added `heading-glow` class
+  - Step circle buttons: added `btn-gold-glow` class when active (conditional className)
+  - Engagement section: added `card-gold-border` class to the outer wrapper div
+  - Refactored 4 engagement items into an array map with `glass-card` class on each card
+  - Engagement section heading: added `heading-glow` class
+  - CTA section: changed to `glass-card` + `card-hover-lift` classes
+  - CTA button: added `btn-gold-glow` to existing `btn-sweep` classes
+  - Imported `LuxurySectionDivider` and placed between all major sections (3 dividers)
+
+- Enhanced InternationalPage (`src/components/pages/InternationalPage.tsx`):
+  - Hero section: added `noise-overlay` overlay div for texture
+  - Hero section: added 2 animated gold horizontal lines using Framer Motion `scaleX: 0 to 1` (at 1/3 and 2/3 vertical positions, with staggered delays 0.3s and 0.5s)
+  - StatCard component: added `card-hover-lift` class to each stats card
+  - StatCard numbers: added `counter-glow` class to the number display for subtle gold text-shadow pulse
+  - WhyInternationalCard: added `card-gold-border` class to the wrapper div (replacing the manual gradient border div)
+  - WhyInternationalCard heading: added `heading-glow` class
+  - 4 benefit items: added `card-press` class for click interaction feedback
+  - JurisdictionCard: added `card-glass-hover` class for glass-morphism hover effect
+  - Compliance section: added `noise-dark` overlay class to the bg-charcoal container
+  - CTA section: changed to `glass-card` class
+  - CTA button: added `btn-gold-glow` to existing `btn-sweep` + `btn-ripple` classes
+  - Imported `LuxurySectionDivider` and placed between all major sections (4 dividers)
+
+- ESLint: 0 errors (1 pre-existing warning about fonts)
+- Dev server compiles successfully
+
+Stage Summary:
+- 3 sub-pages enhanced with premium luxury styling
+- ServicesPage: pattern-dots bg, card-hover-lift, card-gold-border, step-connector-dot, heading-glow, text-muted-gradient, LuxurySectionDivider, glass-card CTA
+- MethodologyPage: pattern-diagonal bg, card-hover-lift on steps, bg-gradient-gold-subtle timeline, btn-gold-glow on active circles, card-gold-border engagement wrapper, glass-card engagement cards, glass-card CTA with btn-gold-glow
+- InternationalPage: noise-overlay + animated gold lines in hero, card-hover-lift + counter-glow on stats, card-gold-border on why card, card-press on benefits, card-glass-hover on jurisdictions, noise-dark on compliance, glass-card CTA with btn-gold-glow + btn-sweep
+- LuxurySectionDivider added between all major sections across all 3 pages (9 dividers total)
+- All text in French, consistent luxury design system
+- Zero lint errors
+
+---
+Task ID: 6c
+Agent: full-stack-developer
+Task: Add Newsletter Popup with Exit Intent + Enhance BlogArticlePage
+
+Work Log:
+- Created `src/components/layout/NewsletterPopup.tsx` (~175 lines) — elegant exit-intent newsletter subscription popup
+  - Exit intent detection via `mouseleave` event (e.clientY <= 10) on document, fires once per session
+  - Respects sessionStorage (`optimise-newsletter-dismissed`) — only shows once per session
+  - Checks localStorage (`optimise-newsletter-subscribed`) — does not show if already subscribed
+  - Hidden on admin pages (hash check for #admin, #admin-login)
+  - Glass-morphism design: `glass-card` + `card-gold-border` classes with rounded-xl
+  - Gold gradient accent line (h-1) at top of popup
+  - Content: French heading "Ne manquez aucune actualité" with text-gold-gradient, description, email input with input-luxury, subscribe button with btn-sweep/btn-gold-glow/btn-ripple
+  - Small disclaimer with link to politique-confidentialite
+  - Close button (X) in top-right corner with gold styling
+  - AnimatePresence with scale + fade spring animation (overlay fade, popup scale 0.85 to 1)
+  - On subscribe: POST to /api/newsletter, shows success state with Sparkles icon, stores key in localStorage
+  - On error: inline error message with Framer Motion entrance
+  - Loading spinner on submit button while pending
+  - Escape key closes popup, backdrop click closes popup
+  - Auto-focuses email input on open
+  - z-50 overlay, mobile responsive: full-width with p-4, max-w-md centered
+
+- Integrated NewsletterPopup into page.tsx:
+  - Added import and `{!isAdminPage && <NewsletterPopup />}` after SocialProofToast
+
+- Enhanced BlogArticlePage (`src/components/pages/BlogArticlePage.tsx`) — comprehensive redesign (~420 lines):
+  - Added `pattern-diagonal` background to entire page
+  - Article title: added `heading-glow` class for ambient gold glow effect
+  - Reading time badge: replaced plain text with `badge-gold` class (pill with gold gradient, Clock icon)
+  - Category badge: replaced shadcn Badge with `tag-luxury` class
+  - Table of Contents sidebar (desktop only, hidden on mobile/tablet):
+    - Gold left border (`border-l-2 border-gold/40`) with pl-5
+    - Sticky position in sidebar (lg:sticky lg:top-24)
+    - Active heading tracking on scroll (highlighted in gold)
+    - Smooth scroll to section on click via scrollIntoView
+    - "Sommaire" label with uppercase tracking
+  - Author info card: added `glass-card` class with rounded-xl
+  - "Articles similaires" section at bottom of article:
+    - Responsive 1/2/3 column grid (sm/md breakpoints)
+    - RelatedArticleCard component with card-gold-border, card-hover-lift
+    - tag-luxury for category, line-clamp-2 for excerpt
+    - Click navigates to blog article via SPA router
+  - Social share buttons (glass-morphism row):
+    - LinkedIn (opens in new tab with pre-filled share URL)
+    - Twitter/X (opens in new tab with pre-filled tweet text + URL)
+    - Email (mailto link with subject and body)
+    - Copy link button with clipboard API + fallback
+    - Shows "Copie !" text with Check icon on successful copy
+    - All buttons use glass-card with hover:bg-gold/15, click-scale
+  - Bottom CTA: "Besoin d'un conseil ?" heading with "Prendre rendez-vous" button
+    - glass-card-dark container with rounded-xl
+    - CTA button uses btn-sweep, btn-ripple, btn-gold-glow classes
+    - Navigates to #contact via SPA router
+  - Removed unused Badge import from shadcn/ui
+  - Removed redundant sidebar "Related Articles" section (moved to bottom of article content)
+
+- ESLint: 0 errors (2 pre-existing warnings)
+- Dev server compiles and serves HTTP 200 successfully
+
+Stage Summary:
+- New NewsletterPopup.tsx (~175 lines) at src/components/layout/
+- Enhanced BlogArticlePage.tsx (~420 lines) with 6 major feature additions
+- 1 existing file modified (page.tsx) to integrate NewsletterPopup
+- Exit intent detection with session/localStorage persistence
+- Active TOC heading tracking, glass-morphism share buttons, related articles grid
+- All text in French, consistent luxury design system
+- Zero lint errors
+
+---
+Task ID: 6a
+Agent: full-stack-developer
+Task: Enhance Styling on 3 Sub-Pages (Services, Methodology, International)
+
+Work Log:
+- Enhanced ServicesPage (`src/components/pages/ServicesPage.tsx`):
+  - Added `pattern-dots` background overlay to the services grid section (absolute positioned div)
+  - Service cards: replaced plain `hover:-translate-y-1` with `card-hover-lift` class for enhanced hover lift + gold glow
+  - Added `card-gold-border` class to all service cards for animated gradient gold border effect
+  - Removed unused `CheckCircle2` import
+  - "Processus commun" section: replaced `bg-white` with `bg-gradient-gold-subtle` + `pattern-grid` overlay
+  - Step timeline dots: added `step-connector-dot` CSS class to the numbered circles in the vertical timeline
+  - Added `heading-glow` class on "Un processus commun" section heading
+  - Added `text-muted-gradient` class to the intro paragraph text
+  - Imported `LuxurySectionDivider` from `@/components/ui/LuxurySectionDivider` and placed between sections
+  - Added new bottom CTA section with `glass-card` effect, heading, description, and "Prendre rendez-vous" button with `btn-sweep` + `btn-gold-glow`
+
+- Enhanced MethodologyPage (`src/components/pages/MethodologyPage.tsx`):
+  - Added `pattern-diagonal` background overlay to the step timeline section (Process Steps)
+  - StepCard component: added `card-hover-lift` class for enhanced hover interaction
+  - Interactive timeline section: replaced `bg-ivory` with `bg-gradient-gold-subtle` background
+  - Interactive timeline heading: added `heading-glow` class
+  - Step circle buttons: added `btn-gold-glow` class when active (conditional className)
+  - Engagement section: added `card-gold-border` class to the outer wrapper div
+  - Refactored 4 engagement items into an array map with `glass-card` class on each card
+  - Engagement section heading: added `heading-glow` class
+  - CTA section: changed to `glass-card` + `card-hover-lift` classes
+  - CTA button: added `btn-gold-glow` to existing `btn-sweep` classes
+  - Imported `LuxurySectionDivider` and placed between all major sections (3 dividers)
+
+- Enhanced InternationalPage (`src/components/pages/InternationalPage.tsx`):
+  - Hero section: added `noise-overlay` overlay div for texture
+  - Hero section: added 2 animated gold horizontal lines using Framer Motion `scaleX: 0 to 1` (at 1/3 and 2/3 vertical positions, with staggered delays 0.3s and 0.5s)
+  - StatCard component: added `card-hover-lift` class to each stats card
+  - StatCard numbers: added `counter-glow` class to the number display for subtle gold text-shadow pulse
+  - WhyInternationalCard: added `card-gold-border` class to the wrapper div (replacing the manual gradient border div)
+  - WhyInternationalCard heading: added `heading-glow` class
+  - 4 benefit items: added `card-press` class for click interaction feedback
+  - JurisdictionCard: added `card-glass-hover` class for glass-morphism hover effect
+  - Compliance section: added `noise-dark` overlay class to the bg-charcoal container
+  - CTA section: changed to `glass-card` class
+  - CTA button: added `btn-gold-glow` to existing `btn-sweep` + `btn-ripple` classes
+  - Imported `LuxurySectionDivider` and placed between all major sections (4 dividers)
+
+- ESLint: 0 errors (1 pre-existing warning about fonts)
+- Dev server compiles successfully
+
+Stage Summary:
+- 3 sub-pages enhanced with premium luxury styling
+- ServicesPage: pattern-dots bg, card-hover-lift, card-gold-border, step-connector-dot, heading-glow, text-muted-gradient, LuxurySectionDivider, glass-card CTA
+- MethodologyPage: pattern-diagonal bg, card-hover-lift on steps, bg-gradient-gold-subtle timeline, btn-gold-glow on active circles, card-gold-border engagement wrapper, glass-card engagement cards, glass-card CTA with btn-gold-glow
+- InternationalPage: noise-overlay + animated gold lines in hero, card-hover-lift + counter-glow on stats, card-gold-border on why card, card-press on benefits, card-glass-hover on jurisdictions, noise-dark on compliance, glass-card CTA with btn-gold-glow + btn-sweep
+- LuxurySectionDivider added between all major sections across all 3 pages (9 dividers total)
+- All text in French, consistent luxury design system
+- Zero lint errors

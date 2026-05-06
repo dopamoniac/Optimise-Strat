@@ -6,6 +6,7 @@ import { ChevronDown, ArrowRight, Search, Target, LayoutGrid, Rocket, TrendingUp
 import { METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 function PageHero({
   title,
@@ -56,7 +57,7 @@ function StepCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.1 }}
-      className="relative"
+      className="relative card-hover-lift"
     >
       <div className="flex gap-6 sm:gap-8">
         {/* Timeline line + number */}
@@ -145,7 +146,7 @@ function InteractiveTimeline() {
   const ActiveIcon = STEP_ICONS[selectedStep];
 
   return (
-    <section className="py-16 sm:py-24 bg-ivory">
+    <section className="py-16 sm:py-24 bg-gradient-gold-subtle">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <RevealOnScroll>
@@ -153,7 +154,7 @@ function InteractiveTimeline() {
             <p className="text-gold text-sm tracking-[0.2em] uppercase mb-4">
               Vue d&apos;ensemble
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-4">
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-4 heading-glow">
               Votre parcours en 6 étapes
             </h2>
             <div className="w-12 h-px mx-auto bg-gold" />
@@ -177,7 +178,7 @@ function InteractiveTimeline() {
                       {/* Step circle + label */}
                       <button
                         onClick={() => setSelectedStep(index)}
-                        className="flex flex-col items-center gap-3 cursor-pointer group flex-shrink-0 focus:outline-none"
+                        className={`flex flex-col items-center gap-3 cursor-pointer group flex-shrink-0 focus:outline-none ${isActive ? 'btn-gold-glow' : ''}`}
                       >
                         <div
                           className={`w-20 h-20 rounded-full border-2 flex items-center justify-center transition-all duration-500 relative ${
@@ -319,9 +320,10 @@ export default function MethodologyPage() {
         subtitle="Une méthode claire pour des structures complexes"
       />
 
-      {/* Process Steps — Visual timeline */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Process Steps — Visual timeline with pattern-diagonal */}
+      <section className="py-16 sm:py-24 relative">
+        <div className="absolute inset-0 pattern-diagonal pointer-events-none" />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <RevealOnScroll>
           {METHODOLOGY_STEPS.map((step, index) => (
             <StepCard
@@ -335,8 +337,12 @@ export default function MethodologyPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* ===== INTERACTIVE HORIZONTAL TIMELINE ===== */}
       <InteractiveTimeline />
+
+      <LuxurySectionDivider />
 
       {/* ===== ENGAGEMENT SECTION ===== */}
       <section className="py-20 bg-white">
@@ -345,7 +351,7 @@ export default function MethodologyPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
-            className="border border-gold/20 rounded-sm p-8 sm:p-12 relative overflow-hidden"
+            className="border border-gold/20 rounded-sm p-8 sm:p-12 relative overflow-hidden card-gold-border"
           >
             {/* Decorative elements */}
             <div className="absolute -top-12 -right-12 w-24 h-24 rounded-full border border-gold/10" />
@@ -357,57 +363,33 @@ export default function MethodologyPage() {
               <p className="text-gold text-sm tracking-[0.2em] uppercase mb-4">
                 Notre engagement
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4 heading-glow">
                 Un accompagnement durable et rigoureux
               </h2>
               <div className="w-12 h-[1px] mx-auto bg-gradient-to-r from-transparent via-gold to-transparent" />
             </motion.div>
 
             <motion.div variants={fadeUpVariants} custom={1} className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-              <div className="flex gap-3">
-                <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 rounded-full bg-gold" />
+              {[
+                { title: 'Conformité garantie', desc: 'Chaque architecture est conçue dans le strict respect du cadre légal applicable.' },
+                { title: 'Interlocuteur unique', desc: 'Un consultant dédié qui coordonne l\u2019ensemble de votre dossier.' },
+                { title: '24 mois minimum', desc: 'Un engagement de long terme pour assurer la pérennité de votre structure.' },
+                { title: 'Transparence totale', desc: 'Reporting régulier et communication claire à chaque étape.' },
+              ].map((item) => (
+                <div key={item.title} className="glass-card rounded-sm p-5 transition-all duration-300">
+                  <div className="flex gap-3">
+                    <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-2 h-2 rounded-full bg-gold" />
+                    </div>
+                    <div>
+                      <p className="text-foreground text-sm font-medium mb-1">{item.title}</p>
+                      <p className="text-muted-foreground text-sm font-light leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-foreground text-sm font-medium mb-1">Conformité garantie</p>
-                  <p className="text-muted-foreground text-sm font-light leading-relaxed">
-                    Chaque architecture est conçue dans le strict respect du cadre légal applicable.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 rounded-full bg-gold" />
-                </div>
-                <div>
-                  <p className="text-foreground text-sm font-medium mb-1">Interlocuteur unique</p>
-                  <p className="text-muted-foreground text-sm font-light leading-relaxed">
-                    Un consultant dédié qui coordonne l&apos;ensemble de votre dossier.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 rounded-full bg-gold" />
-                </div>
-                <div>
-                  <p className="text-foreground text-sm font-medium mb-1">24 mois minimum</p>
-                  <p className="text-muted-foreground text-sm font-light leading-relaxed">
-                    Un engagement de long terme pour assurer la pérennité de votre structure.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 rounded-full bg-gold" />
-                </div>
-                <div>
-                  <p className="text-foreground text-sm font-medium mb-1">Transparence totale</p>
-                  <p className="text-muted-foreground text-sm font-light leading-relaxed">
-                    Reporting régulier et communication claire à chaque étape.
-                  </p>
-                </div>
-              </div>
+              ))}
             </motion.div>
 
             <motion.div variants={fadeUpVariants} custom={2} className="border-l-2 border-gold pl-6 py-2">
@@ -427,6 +409,8 @@ export default function MethodologyPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -435,7 +419,7 @@ export default function MethodologyPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="text-center bg-card border border-border rounded-sm p-10 sm:p-14 relative overflow-hidden"
+            className="text-center glass-card card-hover-lift rounded-sm p-10 sm:p-14 relative overflow-hidden"
           >
             {/* Decorative circles */}
             <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />
@@ -454,7 +438,7 @@ export default function MethodologyPage() {
               </p>
               <button
                 onClick={() => navigate('contact')}
-                className="inline-flex items-center gap-3 bg-charcoal hover:bg-graphite text-white px-8 py-3.5 rounded-sm text-sm font-medium transition-all duration-300 btn-sweep group"
+                className="inline-flex items-center gap-3 bg-charcoal hover:bg-graphite text-white px-8 py-3.5 rounded-sm text-sm font-medium transition-all duration-300 btn-sweep btn-gold-glow group"
               >
                 Réserver un audit stratégique
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />

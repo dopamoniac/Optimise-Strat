@@ -12,11 +12,11 @@ import {
   TrendingUp,
   ArrowRight,
   type LucideIcon,
-  CheckCircle2,
 } from 'lucide-react';
 import { SERVICES, METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
+import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Building2,
@@ -98,7 +98,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-muted-foreground text-base sm:text-lg font-light leading-relaxed"
+            className="text-muted-foreground text-base sm:text-lg font-light leading-relaxed text-muted-gradient"
           >
             Chaque prestation est conduite selon la même exigence de rigueur et
             de conformité. Notre approche transversale intègre les dimensions
@@ -108,9 +108,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid — Editorial layout */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Services Grid — Editorial layout with pattern-dots background */}
+      <section className="py-16 relative">
+        <div className="absolute inset-0 pattern-dots pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <RevealOnScroll>
             <motion.div
               variants={containerVariants}
@@ -134,7 +135,7 @@ export default function ServicesPage() {
                       navigate(`services/${service.slug}`);
                     }
                   }}
-                  className="group relative bg-card border border-border/60 rounded-sm p-8 sm:p-10 cursor-pointer card-luxury transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                  className="group relative bg-card border border-border/60 rounded-sm p-8 sm:p-10 cursor-pointer card-luxury card-hover-lift card-gold-border transition-all duration-300 overflow-hidden"
                 >
                   {/* Number watermark */}
                   <span className="absolute top-6 right-6 font-serif text-6xl font-bold text-gold/[0.05] leading-none select-none">
@@ -188,9 +189,12 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <LuxurySectionDivider />
+
       {/* ===== PROCESSUS COMMUN SECTION ===== */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 bg-gradient-gold-subtle relative">
+        <div className="absolute inset-0 pattern-grid pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Left: heading */}
             <div className="lg:col-span-2">
@@ -208,7 +212,7 @@ export default function ServicesPage() {
                 </motion.p>
                 <motion.h2
                   variants={itemVariants}
-                  className="font-serif text-3xl sm:text-4xl text-foreground mb-4"
+                  className="font-serif text-3xl sm:text-4xl text-foreground mb-4 heading-glow"
                 >
                   Un processus commun
                 </motion.h2>
@@ -250,7 +254,7 @@ export default function ServicesPage() {
                 >
                   {/* Timeline connector */}
                   <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full border border-gold/30 bg-gold-muted/30 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/10 group-hover:border-gold/50 transition-all duration-300">
+                    <div className="w-10 h-10 rounded-full border border-gold/30 bg-gold-muted/30 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/10 group-hover:border-gold/50 transition-all duration-300 step-connector-dot">
                       <span className="text-gold font-serif text-sm font-medium">
                         {step.number}
                       </span>
@@ -272,6 +276,45 @@ export default function ServicesPage() {
               ))}
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      <LuxurySectionDivider />
+
+      {/* Bottom CTA Section */}
+      <section className="py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5 }}
+            className="text-center glass-card rounded-sm p-10 sm:p-14 relative overflow-hidden"
+          >
+            {/* Decorative circles */}
+            <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />
+            <div className="absolute -bottom-10 -left-10 w-24 h-24 rounded-full border border-gold/[0.07]" />
+            <div className="relative">
+              <p className="text-gold text-sm tracking-[0.2em] uppercase mb-4">
+                Prochaine étape
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
+                Identifiez votre besoin
+              </h2>
+              <div className="w-12 h-[1px] mx-auto mb-6 bg-gradient-to-r from-transparent via-gold to-transparent" />
+              <p className="text-muted-foreground max-w-lg mx-auto mb-8 leading-relaxed font-light">
+                Nos experts analysent votre situation pour vous orienter vers la
+                prestation la plus adaptée à vos objectifs.
+              </p>
+              <button
+                onClick={() => navigate('contact')}
+                className="inline-flex items-center gap-3 bg-charcoal hover:bg-graphite text-white px-8 py-3.5 rounded-sm text-sm font-medium transition-all duration-300 btn-sweep btn-gold-glow group"
+              >
+                Prendre rendez-vous
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              </button>
+            </div>
+          </motion.div>
         </div>
       </section>
     </main>

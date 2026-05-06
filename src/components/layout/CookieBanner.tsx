@@ -1,14 +1,16 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from '@/lib/router';
 import { useFocusTrap } from '@/hooks/use-focus-trap';
+import CookiePreferences from './CookiePreferences';
 
 const COOKIE_KEY = 'optimise-cookie-consent';
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const [showPrefs, setShowPrefs] = useState(false);
   const { navigate } = useRouter();
   const bannerRef = useRef<HTMLDivElement>(null);
 
@@ -23,18 +25,27 @@ export function CookieBanner() {
     }
   }, []);
 
+  const dismissBanner = useCallback(() => {
+    setVisible(false);
+  }, []);
+
   const handleAccept = () => {
     localStorage.setItem(COOKIE_KEY, 'accepted');
-    setVisible(false);
+    dismissBanner();
   };
 
   const handleReject = () => {
     localStorage.setItem(COOKIE_KEY, 'rejected');
-    setVisible(false);
+    dismissBanner();
   };
 
   const handleClose = () => {
-    setVisible(false);
+    dismissBanner();
+  };
+
+  const handlePrefSaved = () => {
+    localStorage.setItem(COOKIE_KEY, 'accepted');
+    dismissBanner();
   };
 
   return (
@@ -68,6 +79,13 @@ export function CookieBanner() {
               </button>
 
               <button
+                onClick={() => setShowPrefs(true)}
+                className="px-3 py-1 rounded-sm border border-gold/15 text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.08em] text-graphite hover:border-gold/40 hover:text-gold transition-all duration-300 bg-transparent whitespace-nowrap"
+              >
+                Préférences
+              </button>
+
+              <button
                 onClick={handleAccept}
                 className="ml-1 px-3 py-1 rounded-sm bg-gold text-white text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.1em] hover:bg-gold-light transition-colors duration-300 border border-gold/20 whitespace-nowrap"
               >
@@ -95,6 +113,12 @@ export function CookieBanner() {
           </div>
         </motion.div>
       )}
+      {/* Cookie Preferences Panel */}
+      <CookiePreferences
+        open={showPrefs}
+        onClose={() => setShowPrefs(false)}
+        onSaved={handlePrefSaved}
+      />
     </AnimatePresence>
   );
 }
