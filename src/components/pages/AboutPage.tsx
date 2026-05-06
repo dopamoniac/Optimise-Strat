@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   Eye,
@@ -17,6 +18,8 @@ import {
   Network,
   ArrowRight,
   Award,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
@@ -116,6 +119,91 @@ const KEY_STATS = [
   { value: '12', label: 'Juridictions', icon: Globe },
   { value: '24 mois', label: 'Accompagnement minimum', icon: Target },
 ];
+
+const TEAM_MEMBERS = [
+  { name: 'Alexandre Dupont', role: 'Fondateur & Directeur Général', bio: "Plus de 20 ans d'expérience en structuration fiscale et juridique.", initials: 'AD' },
+  { name: 'Marie Laurent', role: 'Directrice Associée', bio: 'Spécialiste en déploiement international et droit des sociétés.', initials: 'ML' },
+  { name: 'Thomas Bernard', role: 'Consultant Senior', bio: 'Expert en optimisation fiscale et holdings.', initials: 'TB' },
+  { name: 'Sophie Moreau', role: 'Chargée de Clientèle', bio: 'Accompagnement personnalisé et coordination des dossiers.', initials: 'SM' },
+];
+
+const TIMELINE = [
+  { year: '2004', title: 'Création', description: "Fondation d'OPTIMISE Strategy à Paris." },
+  { year: '2008', title: 'Premier holding', description: 'Mise en place de la première structure de groupe.' },
+  { year: '2012', title: 'Expansion européenne', description: 'Ouverture de bureaux au Luxembourg.' },
+  { year: '2016', title: '500+ structures', description: 'Capacité franchie : plus de 500 structures créées.' },
+  { year: '2019', title: 'International', description: 'Déploiement au Moyen-Orient et en Asie.' },
+  { year: '2024', title: "20 ans d'expertise", description: "Deux décennies d'accompagnement entrepreneurial." },
+];
+
+function TimelineScroller() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scroll = useCallback((direction: 'left' | 'right') => {
+    if (!scrollRef.current) return;
+    const amount = 220;
+    scrollRef.current.scrollBy({
+      left: direction === 'left' ? -amount : amount,
+      behavior: 'smooth',
+    });
+  }, []);
+
+  return (
+    <div className="relative">
+      {/* Scrollable container */}
+      <div
+        ref={scrollRef}
+        className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-thin"
+        style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(191,155,48,0.3) transparent' }}
+      >
+        {TIMELINE.map((item, i) => (
+          <motion.div
+            key={item.year}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1, duration: 0.5 }}
+            className="flex-shrink-0 w-48 snap-center"
+          >
+            {/* Vertical timeline line + dot */}
+            <div className="relative flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full border-2 border-gold/50 bg-white flex items-center justify-center shadow-sm mb-3">
+                <span className="font-serif text-sm text-gold font-semibold">
+                  {item.year}
+                </span>
+              </div>
+              <div className="w-[1px] h-4 mb-3 bg-gradient-to-b from-gold/40 to-transparent" />
+              <h3 className="font-serif text-base text-foreground mb-1 text-center">
+                {item.title}
+              </h3>
+              <p className="text-muted-foreground text-xs leading-relaxed font-light text-center">
+                {item.description}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Navigation arrows */}
+      <div className="flex items-center justify-center gap-4 mt-4">
+        <button
+          onClick={() => scroll('left')}
+          className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center hover:border-gold/60 hover:bg-gold/5 transition-all duration-300"
+          aria-label="Défiler à gauche"
+        >
+          <ChevronLeft className="w-4 h-4 text-gold" />
+        </button>
+        <div className="w-16 h-[1px] bg-gradient-to-r from-gold/20 via-gold/40 to-gold/20" />
+        <button
+          onClick={() => scroll('right')}
+          className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center hover:border-gold/60 hover:bg-gold/5 transition-all duration-300"
+          aria-label="Défiler à droite"
+        >
+          <ChevronRight className="w-4 h-4 text-gold" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
   const { navigate } = useRouter();
@@ -405,6 +493,143 @@ export default function AboutPage() {
               );
             })}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ===== NOTRE ÉQUIPE ===== */}
+      <section className="py-24 relative overflow-hidden">
+        {/* Decorative background circles */}
+        <div className="absolute top-10 left-[-60px] w-[200px] h-[200px] rounded-full border border-gold/[0.06] hidden lg:block" />
+        <div className="absolute bottom-10 right-[-40px] w-[160px] h-[160px] rounded-full border border-gold/[0.08] hidden lg:block" />
+        <div className="absolute top-1/2 left-[-100px] -translate-y-1/2 w-[300px] h-[300px] rounded-full border border-gold/[0.04] hidden lg:block" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-16"
+          >
+            <p className="text-gold text-sm tracking-[0.2em] uppercase mb-4">
+              Notre équipe
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-4">
+              Les experts derrière votre réussite
+            </h2>
+            <div className="w-12 h-[1px] mx-auto bg-gradient-to-r from-transparent via-gold to-transparent" />
+          </motion.div>
+
+          <RevealOnScroll>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-50px' }}
+              variants={stagger}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+            >
+              {TEAM_MEMBERS.map((member, i) => (
+                <motion.div
+                  key={member.name}
+                  variants={fadeUp}
+                  custom={i}
+                  className="card-luxury card-hover-lift bg-white border border-border/50 rounded-sm p-6 sm:p-8 text-center relative overflow-hidden group"
+                >
+                  {/* Subtle gold corner accent */}
+                  <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-gold/[0.04] to-transparent" />
+                  <div className="relative">
+                    <div className="w-20 h-20 rounded-full border-2 border-gold/40 flex items-center justify-center mx-auto mb-5 bg-gradient-to-br from-ivory to-white group-hover:border-gold/60 transition-colors duration-500">
+                      <span className="font-serif text-lg text-gold font-semibold">
+                        {member.initials}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-lg text-foreground mb-1">
+                      {member.name}
+                    </h3>
+                    <p className="text-gold text-sm font-medium tracking-wide mb-3">
+                      {member.role}
+                    </p>
+                    <div className="w-8 h-[1px] mx-auto mb-3 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+                    <p className="text-muted-foreground text-sm leading-relaxed font-light">
+                      {member.bio}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* ===== NOTRE HISTOIRE — INTERACTIVE TIMELINE ===== */}
+      <section className="py-24 bg-gradient-gold-subtle relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-16"
+          >
+            <p className="text-gold text-sm tracking-[0.2em] uppercase mb-4">
+              Notre histoire
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-4">
+              20 ans d&apos;accompagnement
+            </h2>
+            <div className="w-12 h-[1px] mx-auto bg-gradient-to-r from-transparent via-gold to-transparent" />
+          </motion.div>
+
+          {/* Desktop: static horizontal timeline */}
+          <div className="hidden lg:block">
+            <RevealOnScroll>
+              <div className="relative">
+                {/* Gold gradient connecting line */}
+                <div className="absolute top-8 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
+
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: '-50px' }}
+                  variants={stagger}
+                  className="grid grid-cols-6 gap-4"
+                >
+                  {TIMELINE.map((item, i) => (
+                    <motion.div
+                      key={item.year}
+                      variants={fadeUp}
+                      custom={i}
+                      className="relative text-center"
+                    >
+                      {/* Gold circle with year */}
+                      <div className="relative z-10 w-16 h-16 rounded-full border-2 border-gold/50 bg-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        <span className="font-serif text-sm text-gold font-semibold">
+                          {item.year}
+                        </span>
+                      </div>
+                      {/* Vertical gold connector */}
+                      <div className="w-[1px] h-6 mx-auto mb-3 bg-gradient-to-b from-gold/40 to-transparent" />
+                      <h3 className="font-serif text-base text-foreground mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-muted-foreground text-xs leading-relaxed font-light">
+                        {item.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
+            </RevealOnScroll>
+          </div>
+
+          {/* Mobile/Tablet: horizontal scroll timeline with arrows */}
+          <div className="lg:hidden">
+            <RevealOnScroll>
+              <TimelineScroller />
+            </RevealOnScroll>
+          </div>
         </div>
       </section>
 

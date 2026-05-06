@@ -267,7 +267,7 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
   const readingTime = useMemo(() => {
     if (!article) return '';
     const wordCount = article.content.split(/\s+/).length;
-    const minutes = Math.max(1, Math.ceil(wordCount / 250));
+    const minutes = Math.max(1, Math.ceil(wordCount / 200));
     return `${minutes} min de lecture`;
   }, [article]);
 

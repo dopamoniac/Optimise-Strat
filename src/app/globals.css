@@ -1037,3 +1037,237 @@ select.input-luxury {
     animation: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   Session 4 — Additional Polish & Micro-interactions
+   ═══════════════════════════════════════════════════════ */
+
+/* 21. Premium section entrance animation with gold flash */
+@keyframes section-flash {
+  0% { opacity: 0; filter: brightness(1.2); }
+  30% { opacity: 0.5; filter: brightness(1.05); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+.section-entrance {
+  animation: section-flash 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 22. Gold text shadow for hero and key headings */
+.text-shadow-gold-strong {
+  text-shadow:
+    0 1px 2px rgba(181, 137, 46, 0.15),
+    0 4px 8px rgba(181, 137, 46, 0.08),
+    0 8px 20px rgba(181, 137, 46, 0.04);
+}
+
+/* 23. Premium horizontal rule with centered diamond */
+.hr-gold-diamond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(181, 137, 46, 0.25), transparent);
+}
+.hr-gold-diamond::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: rgba(181, 137, 46, 0.4);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* 24. Animated border-radius reveal for cards */
+@keyframes border-radius-reveal {
+  0% { border-radius: 50%; }
+  100% { border-radius: var(--radius); }
+}
+.card-border-reveal {
+  animation: border-radius-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 25. Soft gold inner shadow for elevated elements */
+.shadow-inner-gold {
+  box-shadow: inset 0 1px 0 0 rgba(181, 137, 46, 0.08),
+              inset 0 -1px 0 0 rgba(181, 137, 46, 0.04);
+}
+
+/* 26. Enhanced card with glass effect on hover */
+.card-glass-hover {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-glass-hover:hover {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(181, 137, 46, 0.2);
+}
+.dark .card-glass-hover:hover {
+  background: rgba(26, 26, 26, 0.85);
+  border-color: rgba(214, 183, 106, 0.15);
+}
+
+/* 27. Smooth scroll-behavior globally */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* 28. Animated counter number highlight */
+.number-highlight {
+  position: relative;
+  display: inline-block;
+}
+.number-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #B5892E, transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.number-highlight:hover::after,
+.group:hover .number-highlight::after {
+  transform: scaleX(1);
+}
+
+/* 29. Premium step connector with pulsing dot */
+@keyframes step-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(181, 137, 46, 0.3); }
+  50% { box-shadow: 0 0 0 4px rgba(181, 137, 46, 0); }
+}
+.step-connector-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B5892E;
+  box-shadow: 0 0 0 0 rgba(181, 137, 46, 0.3);
+  animation: step-dot-pulse 2s ease-in-out infinite;
+}
+
+/* 30. Gold bottom fade for sections */
+.fade-bottom-gold::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, rgba(248, 246, 241, 0.8), transparent);
+  pointer-events: none;
+}
+.dark .fade-bottom-gold::after {
+  background: linear-gradient(to top, rgba(11, 11, 11, 0.8), transparent);
+}
+
+/* 31. Gold top fade for sections */
+.fade-top-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(248, 246, 241, 0.8), transparent);
+  pointer-events: none;
+}
+.dark .fade-top-gold::before {
+  background: linear-gradient(to bottom, rgba(11, 11, 11, 0.8), transparent);
+}
+
+/* 32. Elegant underline link with gold gradient */
+.link-underline-gold {
+  position: relative;
+  display: inline;
+  text-decoration: none;
+}
+.link-underline-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A, #B5892E);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline-gold:hover::after {
+  width: 100%;
+}
+
+/* 33. Section background patterns */
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(181, 137, 46, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pattern-grid {
+  background-image:
+    linear-gradient(rgba(181, 137, 46, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(181, 137, 46, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(181, 137, 46, 0.02) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* 34. Premium tag/chip for service labels */
+.tag-luxury {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(181, 137, 46, 0.08);
+  color: #B5892E;
+  border: 1px solid rgba(181, 137, 46, 0.12);
+  transition: all 0.2s ease;
+}
+.tag-luxury:hover {
+  background: rgba(181, 137, 46, 0.15);
+  border-color: rgba(181, 137, 46, 0.25);
+}
+
+/* 35. Animated shine sweep for section titles */
+@keyframes title-shine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+.title-shine {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.title-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: none;
+  animation: title-shine 4s ease-in-out 2s 1;
+}
+
+/* 36. Interactive card press effect */
+.card-press:active {
+  transform: scale(0.985) !important;
+  transition: transform 0.1s ease !important;
+}

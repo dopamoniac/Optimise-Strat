@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight, Search, Target, LayoutGrid, Rocket, TrendingUp, Shield } from 'lucide-react';
 import { METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
@@ -137,6 +137,178 @@ function StepCard({
   );
 }
 
+const STEP_ICONS = [Search, Target, LayoutGrid, Rocket, TrendingUp, Shield];
+
+function InteractiveTimeline() {
+  const [selectedStep, setSelectedStep] = useState(0);
+  const activeStep = METHODOLOGY_STEPS[selectedStep];
+  const ActiveIcon = STEP_ICONS[selectedStep];
+
+  return (
+    <section className="py-16 sm:py-24 bg-ivory">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section header */}
+        <RevealOnScroll>
+          <div className="text-center mb-12 sm:mb-16">
+            <p className="text-gold text-sm tracking-[0.2em] uppercase mb-4">
+              Vue d&apos;ensemble
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-4">
+              Votre parcours en 6 étapes
+            </h2>
+            <div className="w-12 h-px mx-auto bg-gold" />
+          </div>
+        </RevealOnScroll>
+
+        {/* Horizontal stepper */}
+        <RevealOnScroll>
+          <div className="relative mb-12 sm:mb-14">
+            {/* Mobile: horizontal scroll */}
+            <div className="overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-thin">
+              <div className="flex min-w-max sm:min-w-0 sm:justify-between gap-0 sm:gap-0">
+                {METHODOLOGY_STEPS.map((step, index) => {
+                  const StepIcon = STEP_ICONS[index];
+                  const isActive = selectedStep === index;
+                  return (
+                    <div
+                      key={step.number}
+                      className="flex items-center"
+                    >
+                      {/* Step circle + label */}
+                      <button
+                        onClick={() => setSelectedStep(index)}
+                        className="flex flex-col items-center gap-3 cursor-pointer group flex-shrink-0 focus:outline-none"
+                      >
+                        <div
+                          className={`w-20 h-20 rounded-full border-2 flex items-center justify-center transition-all duration-500 relative ${
+                            isActive
+                              ? 'bg-gold border-gold shadow-lg shadow-gold/20'
+                              : 'bg-white border-gold/30 group-hover:border-gold/60'
+                          }`}
+                        >
+                          <span
+                            className={`font-serif text-2xl font-semibold transition-colors duration-300 ${
+                              isActive ? 'text-white' : 'text-gold'
+                            }`}
+                          >
+                            {step.number}
+                          </span>
+                          {/* Active ring */}
+                          {isActive && (
+                            <motion.div
+                              layoutId="activeStepRing"
+                              className="absolute inset-0 rounded-full border-2 border-gold/30"
+                              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                            />
+                          )}
+                        </div>
+                        <div className="flex flex-col items-center gap-1 w-24 sm:w-auto">
+                          <StepIcon
+                            className={`w-4 h-4 transition-colors duration-300 ${
+                              isActive ? 'text-gold' : 'text-gold/50'
+                            }`}
+                          />
+                          <span
+                            className={`text-xs font-medium text-center transition-colors duration-300 leading-tight ${
+                              isActive ? 'text-foreground' : 'text-muted-foreground'
+                            }`}
+                          >
+                            {step.title}
+                          </span>
+                        </div>
+                      </button>
+
+                      {/* Connecting line */}
+                      {index < METHODOLOGY_STEPS.length - 1 && (
+                        <div className="flex-shrink-0 w-10 sm:w-auto sm:flex-1 self-start mt-10">
+                          <div className="w-full h-[2px] relative overflow-hidden">
+                            <div
+                              className={`h-full transition-all duration-500 ${
+                                selectedStep > index
+                                  ? 'bg-gold'
+                                  : selectedStep === index
+                                    ? 'bg-gradient-to-r from-gold to-gold/30'
+                                    : 'bg-gold/20'
+                              }`}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Mobile step indicators (dots) */}
+            <div className="flex sm:hidden justify-center gap-2 mt-4">
+              {METHODOLOGY_STEPS.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedStep(index)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    selectedStep === index
+                      ? 'bg-gold w-6'
+                      : 'bg-gold/30'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </RevealOnScroll>
+
+        {/* Detail panel */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedStep}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="card-luxury bg-white rounded-sm p-6 sm:p-8 lg:p-10"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+              {/* Left: icon + number badge */}
+              <div className="flex items-center gap-4 sm:flex-col sm:items-center sm:gap-3 flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center">
+                  <ActiveIcon className="w-6 h-6 text-gold" />
+                </div>
+                <span className="text-gold font-serif text-lg font-semibold">
+                  {activeStep.number}
+                </span>
+              </div>
+
+              {/* Right: content */}
+              <div className="flex-1 min-w-0">
+                <h3 className="font-serif text-xl sm:text-2xl text-foreground mb-3">
+                  {activeStep.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed font-light mb-6">
+                  {activeStep.description}
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeStep.details.map((detail, idx) => (
+                    <motion.li
+                      key={idx}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.06 }}
+                      className="flex items-center gap-3 text-muted-foreground text-sm"
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-gold-light flex-shrink-0" />
+                      {detail}
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
 export default function MethodologyPage() {
   const { navigate } = useRouter();
 
@@ -162,6 +334,9 @@ export default function MethodologyPage() {
           </RevealOnScroll>
         </div>
       </section>
+
+      {/* ===== INTERACTIVE HORIZONTAL TIMELINE ===== */}
+      <InteractiveTimeline />
 
       {/* ===== ENGAGEMENT SECTION ===== */}
       <section className="py-20 bg-white">

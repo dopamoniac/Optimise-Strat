@@ -152,3 +152,34 @@ Stage Summary:
 - globals.css expanded from ~770 to ~1040 lines with 20 new utility classes
 - Full dark mode support across all new utilities
 - Comprehensive reduced-motion support
+
+---
+Task ID: 4
+Agent: full-stack-developer
+Task: Enhance the About page with Team section and interactive timeline
+
+Work Log:
+- Read existing AboutPage.tsx and project context from worklog.md
+- Added TEAM_MEMBERS constant (4 fictional members: Alexandre Dupont, Marie Laurent, Thomas Bernard, Sophie Moreau)
+- Added TIMELINE constant (6 milestones: 2004–2024 covering company history)
+- Created "Notre Équipe" team section with:
+  - 4-column grid (lg), 2-column (sm), 1-column (mobile) responsive layout
+  - Gold-bordered circles with initials, font-serif names, text-gold roles, short bios
+  - card-luxury and card-hover-lift classes on each card
+  - Decorative gold background circles
+  - RevealOnScroll + Framer Motion stagger animations
+- Created "Notre Histoire" interactive timeline section with:
+  - Desktop: static 6-column grid with gold gradient connecting line, gold circles with year, vertical connectors
+  - Mobile/Tablet: horizontal scrolling TimelineScroller component with snap points and left/right ChevronLeft/ChevronRight arrow navigation
+  - bg-gradient-gold-subtle background
+  - Framer Motion staggered entry animations
+- Added new imports: useRef, useCallback from React; ChevronLeft, ChevronRight from lucide-react
+- All existing content preserved intact
+- ESLint: 0 errors (1 pre-existing warning about fonts)
+
+Stage Summary:
+- AboutPage.tsx enhanced with 2 new sections (~160 lines added)
+- Team section with 4 member cards, responsive grid, luxury styling
+- Interactive timeline with desktop static + mobile scrollable views
+- All French language, consistent luxury design system
+- Zero lint errors
