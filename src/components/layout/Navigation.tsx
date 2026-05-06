@@ -1,0 +1,336 @@
+'use client';
+
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Building2,
+  Calculator,
+  Network,
+  Globe,
+  Landmark,
+  FileCheck,
+  Search,
+  TrendingUp,
+  type LucideIcon,
+} from 'lucide-react';
+import { useRouter } from '@/lib/router';
+import { NAV_ITEMS, MEGA_MENU_SERVICES } from '@/lib/constants';
+import { LogoMark } from '@/components/luxury/LogoMark';
+import { cn } from '@/lib/utils';
+
+const megaMenuIcons: Record<string, LucideIcon> = {
+  Building2,
+  Calculator,
+  Network,
+  Globe,
+  Landmark,
+  FileCheck,
+  Search,
+  TrendingUp,
+};
+
+export function Navigation() {
+  const { currentPath, navigate } = useRouter();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const megaMenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const megaMenuRef = useRef<HTMLDivElement>(null);
+
+  // Scroll detection
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Close mega menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (megaMenuRef.current && !megaMenuRef.current.contains(e.target as Node)) {
+        setIsMegaMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Close menus when navigating
+  const handleNavigate = useCallback((path: string) => {
+    setIsMobileOpen(false);
+    setIsMegaMenuOpen(false);
+    navigate(path);
+  }, [navigate]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isMobileOpen]);
+
+  const handleMegaEnter = useCallback(() => {
+    if (megaMenuTimeout.current) clearTimeout(megaMenuTimeout.current);
+    setIsMegaMenuOpen(true);
+  }, []);
+
+  const handleMegaLeave = useCallback(() => {
+    megaMenuTimeout.current = setTimeout(() => {
+      setIsMegaMenuOpen(false);
+    }, 200);
+  }, []);
+
+  const isActive = (hash: string) => {
+    if (hash === '') return currentPath === '' || currentPath === '/';
+    return currentPath.startsWith(hash);
+  };
+
+  return (
+    <>
+      <header
+        className={cn(
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
+          isScrolled
+            ? 'bg-white/90 backdrop-blur-md border-b border-border shadow-[0_1px_8px_rgba(0,0,0,0.04)]'
+            : 'bg-white'
+        )}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20">
+            {/* Logo */}
+            <button
+              onClick={() => handleNavigate('')}
+              className="flex items-center gap-3 group"
+              aria-label="Accueil"
+            >
+              <LogoMark />
+              <span className="hidden sm:block font-serif text-lg font-medium text-deep-black tracking-wide">
+                OPTIMISE<span className="text-gold"> Strategy</span>
+              </span>
+            </button>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Navigation principale">
+              {NAV_ITEMS.map((item) => (
+                <div
+                  key={item.hash}
+                  ref={item.label === 'Services' ? megaMenuRef : undefined}
+                  className="relative"
+                  onMouseEnter={item.label === 'Services' ? handleMegaEnter : undefined}
+                  onMouseLeave={item.label === 'Services' ? handleMegaLeave : undefined}
+                >
+                  <button
+                    onClick={() => handleNavigate(item.hash)}
+                    className={cn(
+                      'px-3 xl:px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.1em]',
+                      'transition-colors duration-300 flex items-center gap-1',
+                      isActive(item.hash)
+                        ? 'text-gold'
+                        : 'text-graphite hover:text-gold'
+                    )}
+                  >
+                    {item.label}
+                    {item.label === 'Services' && (
+                      <ChevronDown
+                        className={cn(
+                          'w-3 h-3 transition-transform duration-300',
+                          isMegaMenuOpen && 'rotate-180'
+                        )}
+                      />
+                    )}
+                  </button>
+
+                  {/* Active indicator */}
+                  {isActive(item.hash) && item.hash !== '' && (
+                    <motion.div
+                      className="absolute bottom-0 left-3 xl:left-4 right-3 xl:right-4 h-px bg-gold"
+                      layoutId="nav-indicator"
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  )}
+                </div>
+              ))}
+            </nav>
+
+            {/* Desktop CTA + Mobile Toggle */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => handleNavigate('contact')}
+                className={cn(
+                  'hidden sm:inline-flex py-2.5 px-5 rounded-sm',
+                  'bg-gold text-white font-sans text-xs font-semibold',
+                  'uppercase tracking-wider',
+                  'btn-sweep hover:bg-gold-light transition-colors duration-300'
+                )}
+              >
+                Réserver un audit
+              </button>
+
+              <button
+                onClick={() => setIsMobileOpen(!isMobileOpen)}
+                className="lg:hidden p-2 text-graphite hover:text-gold transition-colors duration-200"
+                aria-label={isMobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              >
+                {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Mega Menu */}
+        <AnimatePresence>
+          {isMegaMenuOpen && (
+            <motion.div
+              className="hidden lg:block absolute top-full left-0 right-0 bg-white border-b border-border shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={handleMegaEnter}
+              onMouseLeave={handleMegaLeave}
+            >
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {MEGA_MENU_SERVICES.map((service) => {
+                    const Icon = megaMenuIcons[service.icon] || Building2;
+                    return (
+                      <button
+                        key={service.hash}
+                        onClick={() => handleNavigate(service.hash)}
+                        className={cn(
+                          'flex items-start gap-3 p-4 rounded-sm text-left',
+                          'transition-all duration-300',
+                          'hover:bg-gold/5'
+                        )}
+                      >
+                        <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-4 h-4 text-gold" strokeWidth={1.5} />
+                        </div>
+                        <span className="font-sans text-sm text-graphite leading-snug">
+                          {service.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Mobile Slide-in Panel */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              className="fixed inset-0 z-40 bg-deep-black/30 backdrop-blur-sm lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setIsMobileOpen(false)}
+            />
+
+            {/* Panel */}
+            <motion.div
+              className="fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-white shadow-2xl lg:hidden"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="flex flex-col h-full">
+                {/* Panel header */}
+                <div className="flex items-center justify-between p-5 border-b border-border">
+                  <span className="font-serif text-lg font-medium text-deep-black">
+                    OPTIMISE<span className="text-gold"> Strategy</span>
+                  </span>
+                  <button
+                    onClick={() => setIsMobileOpen(false)}
+                    className="p-1 text-graphite hover:text-gold transition-colors"
+                    aria-label="Fermer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Navigation links */}
+                <nav className="flex-1 overflow-y-auto py-4">
+                  <ul className="flex flex-col">
+                    {NAV_ITEMS.map((item) => (
+                      <li key={item.hash}>
+                        <button
+                          onClick={() => handleNavigate(item.hash)}
+                          className={cn(
+                            'w-full px-6 py-3 text-left font-sans text-sm',
+                            'transition-colors duration-200',
+                            isActive(item.hash)
+                              ? 'text-gold font-medium bg-gold/5'
+                              : 'text-graphite hover:text-gold hover:bg-gold/5'
+                          )}
+                        >
+                          {item.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Mobile mega menu services */}
+                  <div className="px-6 pt-4 mt-2 border-t border-border">
+                    <p className="text-xs font-sans font-semibold uppercase tracking-[0.15em] text-gold mb-3">
+                      Nos services
+                    </p>
+                    <ul className="flex flex-col gap-1">
+                      {MEGA_MENU_SERVICES.map((service) => {
+                        const Icon = megaMenuIcons[service.icon] || Building2;
+                        return (
+                          <li key={service.hash}>
+                            <button
+                              onClick={() => handleNavigate(service.hash)}
+                              className="flex items-center gap-2.5 w-full px-3 py-2 text-left text-sm text-graphite hover:text-gold transition-colors rounded-sm hover:bg-gold/5"
+                            >
+                              <Icon className="w-4 h-4 text-gold" strokeWidth={1.5} />
+                              {service.label}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </nav>
+
+                {/* Mobile CTA */}
+                <div className="p-5 border-t border-border">
+                  <button
+                    onClick={() => handleNavigate('contact')}
+                    className={cn(
+                      'w-full py-3 px-6 rounded-sm',
+                      'bg-gold text-white font-sans text-sm font-semibold',
+                      'uppercase tracking-wider',
+                      'btn-sweep hover:bg-gold-light transition-colors duration-300'
+                    )}
+                  >
+                    Réserver un audit
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Spacer for fixed header */}
+      <div className="h-16 sm:h-20" />
+    </>
+  );
+}

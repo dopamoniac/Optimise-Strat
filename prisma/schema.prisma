@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id                  String   @id @default(cuid())
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  firstName           String
+  lastName            String
+  email               String
+  phone               String?
+  country             String?
+  currentStatus       String?
+  businessActivity    String?
+  revenueRange        String?
+  countriesOfOperation String?
+  objectives          String   @default("[]")
+  timeline            String?
+  budgetRange         String?
+  message             String?
+  status              String   @default("Nouveau")
+  source              String   @default("website")
+  consent             Boolean  @default(false)
+  ipHash              String?
+  honeypot            String?
+  notes               LeadNote[]
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  content   String
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String?
+  content     String   @default("")
+  category    String   @default("Fiscalité")
+  coverImage  String?
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CaseStudy {
+  id                  String   @id @default(cuid())
+  slug                String   @unique
+  title               String
+  summary             String?
+  initialSituation    String   @default("")
+  objective           String   @default("")
+  strategy            String   @default("")
+  structureImplemented String  @default("")
+  result              String   @default("")
+  complianceNote      String   @default("")
+  published           Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model AdminUser {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+}
