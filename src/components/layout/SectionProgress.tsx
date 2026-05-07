@@ -30,11 +30,13 @@ const HOME_SECTIONS: SectionDef[] = [
 // Subscribe to hash changes without setState in effect
 // ───────────────────────────────────────────────────────────
 function subscribeToHash(callback: () => void) {
+  if (typeof window === 'undefined') return () => {};
   window.addEventListener('hashchange', callback);
   return () => window.removeEventListener('hashchange', callback);
 }
 
 function getIsHomePage() {
+  if (typeof window === 'undefined') return true;
   const hash = window.location.hash.slice(1) || '';
   return hash === '' || hash === '/';
 }
@@ -87,6 +89,7 @@ export function SectionProgress() {
   }, [isHomePage]);
 
   const scrollToSection = useCallback((index: number) => {
+    if (typeof window === 'undefined') return;
     const allSections = document.querySelectorAll('section, [data-section-id]');
     if (allSections[index]) {
       allSections[index].scrollIntoView({ behavior: 'smooth' });

@@ -210,31 +210,52 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* ===== PREMIUM HERO BANNER ===== */}
-      <section className="relative pt-40 pb-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-background" />
-        {/* Decorative dot pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-            backgroundSize: '40px 40px',
-          }}
-        />
-        {/* Decorative gold circle motif */}
-        <div className="absolute top-1/2 right-[-80px] -translate-y-1/2 w-[340px] h-[340px] rounded-full border border-gold/20 hidden lg:block" />
-        <div className="absolute top-1/2 right-[-40px] -translate-y-1/2 w-[280px] h-[280px] rounded-full border border-gold/10 hidden lg:block" />
-        <div className="absolute top-1/2 right-[-120px] -translate-y-1/2 w-[400px] h-[400px] rounded-full border border-gold/[0.06] hidden lg:block" />
-        {/* Gold line at bottom */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+      {/* ===== PREMIUM HERO BANNER WITH VIDEO ===== */}
+      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        {/* Background Video */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          >
+            <source src="/videos/about-hero.mp4" type="video/mp4" />
+          </video>
+          {/* Dark overlays for readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/65 to-charcoal/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-charcoal/50" />
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+        </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Decorative gold line accents */}
+        <div className="pointer-events-none absolute inset-0 z-[1]">
+          <div className="absolute left-0 top-[30%] h-px w-full bg-gradient-to-r from-transparent via-gold/15 to-transparent" />
+          <div className="absolute left-0 top-[70%] h-px w-full bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
+        </div>
+
+        {/* Gold corner accents */}
+        <div className="pointer-events-none absolute inset-0 z-[1]">
+          <div className="absolute left-6 top-6 hidden lg:block">
+            <svg width="50" height="50" viewBox="0 0 50 50" fill="none" className="opacity-25">
+              <path d="M0 0 L50 0 L50 1.5 L1.5 L1.5 L50 1.5 L50 50 L0 50 Z" fill="#B5892E" />
+            </svg>
+          </div>
+          <div className="absolute bottom-6 right-6 hidden lg:block">
+            <svg width="50" height="50" viewBox="0 0 50 50" fill="none" className="opacity-25">
+              <path d="M50 50 L0 50 L0 48.5 L48.5 48.5 L48.5 0 L50 0 Z" fill="#B5892E" />
+            </svg>
+          </div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-32">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-gold-light text-sm tracking-[0.3em] uppercase mb-6 font-light"
+            className="gold-shimmer text-gold text-sm tracking-[0.3em] uppercase mb-6 font-semibold inline-block rounded-sm border border-gold/20 bg-charcoal/40 px-4 py-1.5 backdrop-blur-md"
           >
             OPTIMISE Strategy
           </motion.p>
@@ -242,7 +263,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white mb-8 tracking-tight text-balance"
+            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white mb-8 tracking-tight text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
           >
             À propos
           </motion.h1>
@@ -256,7 +277,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-ivory/80 text-lg sm:text-xl max-w-2xl mx-auto font-light leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
           >
             Une vision transversale : business, fiscalité, juridique et finance
           </motion.p>

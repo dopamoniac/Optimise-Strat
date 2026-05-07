@@ -17,11 +17,15 @@ export function CookieBanner() {
   useFocusTrap(bannerRef, visible);
 
   useEffect(() => {
-    const consent = localStorage.getItem(COOKIE_KEY);
-    if (!consent) {
-      // Elegant delay so it doesn't flash on first load
-      const timer = setTimeout(() => setVisible(true), 2000);
-      return () => clearTimeout(timer);
+    try {
+      const consent = localStorage.getItem(COOKIE_KEY);
+      if (!consent) {
+        // Elegant delay so it doesn't flash on first load
+        const timer = setTimeout(() => setVisible(true), 2000);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // localStorage not available (SSR)
     }
   }, []);
 
@@ -30,12 +34,12 @@ export function CookieBanner() {
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem(COOKIE_KEY, 'accepted');
+    try { localStorage.setItem(COOKIE_KEY, 'accepted'); } catch {}
     dismissBanner();
   };
 
   const handleReject = () => {
-    localStorage.setItem(COOKIE_KEY, 'rejected');
+    try { localStorage.setItem(COOKIE_KEY, 'rejected'); } catch {}
     dismissBanner();
   };
 
@@ -44,7 +48,7 @@ export function CookieBanner() {
   };
 
   const handlePrefSaved = () => {
-    localStorage.setItem(COOKIE_KEY, 'accepted');
+    try { localStorage.setItem(COOKIE_KEY, 'accepted'); } catch {}
     dismissBanner();
   };
 

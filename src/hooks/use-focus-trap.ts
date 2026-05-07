@@ -32,10 +32,14 @@ export function useFocusTrap(
     ];
     return Array.from(container.querySelectorAll<HTMLElement>(selectors.join(',')))
       .filter(el => {
-        // Skip hidden elements
-        return !el.hasAttribute('aria-hidden') &&
-               el.offsetParent !== null &&
-               getComputedStyle(el).visibility !== 'hidden';
+        try {
+          // Skip hidden elements
+          return !el.hasAttribute('aria-hidden') &&
+                 el.offsetParent !== null &&
+                 getComputedStyle(el).visibility !== 'hidden';
+        } catch {
+          return false;
+        }
       });
   }, []);
 
