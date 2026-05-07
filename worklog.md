@@ -1074,3 +1074,36 @@ Stage Summary:
 4. Performance optimization: lazy load hero image, optimize bundle size
 5. SEO: Add structured data (JSON-LD) for services and FAQ
 6. Accessibility audit: ensure all interactive elements are keyboard navigable
+
+---
+Task ID: Session 8
+Agent: Main Orchestrator
+Task: Add hero background video, remove bottom cards, improve hero layout
+
+Work Log:
+- Copied user-uploaded cinematic 3D video to public/videos/hero.mp4
+- Rewrote HeroSection.tsx:
+  - Replaced Next.js Image with native HTML5 <video> element (autoPlay, muted, loop, playsInline)
+  - Added poster="/images/hero-bg.png" as fallback before video loads
+  - Removed three bottom mini cards (Audit stratégique, Architecture sur mesure, Suivi 24 mois)
+  - Removed heroCards array and all associated imports (Building2, Search, Clock icons)
+  - Removed unused Image import from next/image
+  - Removed unused circleY/imageY transforms (video doesn't parallax like image)
+  - Improved layout: tighter vertical rhythm, py-32 for breathing room, larger headline on xl (7rem)
+  - Wider decorative gold line separators (w-16 instead of w-12)
+  - More spacing between headline and CTAs (mt-12)
+  - Cleaner transition to next section (h-32 bottom gradient fade)
+  - Moved scroll indicator delay to 2.5s for better visual flow
+
+- QA via agent-browser:
+  - Video element confirmed in DOM
+  - Three cards confirmed removed
+  - Content clean and well-centered (8/10 rating)
+  - Smooth transition from hero to content sections
+
+Stage Summary:
+- Hero section now plays cinematic 3D video background
+- Three bottom mini cards removed for cleaner design
+- Improved typography sizing and spacing
+- ESLint: 0 errors
+- Files modified: HeroSection.tsx, new file public/videos/hero.mp4
