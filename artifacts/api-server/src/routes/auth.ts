@@ -22,12 +22,19 @@ router.post("/auth/admin-login", async (req, res) => {
   try {
     const { email, password } = loginSchema.parse(req.body);
 
+    const isProduction = process.env["NODE_ENV"] === "production";
+
+    if (isProduction && (!process.env["ADMIN_EMAIL"] || !process.env["ADMIN_PASSWORD"])) {
+      req.log.error("ADMIN_EMAIL or ADMIN_PASSWORD env var missing in production — login disabled for safety.");
+      return res.status(503).json({ error: "Configuration serveur manquante" });
+    }
+
+    if (!isProduction && !process.env["ADMIN_PASSWORD"]) {
+      req.log.warn("ADMIN_PASSWORD env var not set — using insecure dev default. Set ADMIN_EMAIL and ADMIN_PASSWORD in production.");
+    }
+
     const adminEmail = process.env["ADMIN_EMAIL"] ?? "admin@optimise.com";
     const adminPassword = process.env["ADMIN_PASSWORD"] ?? "optimise2024";
-
-    if (process.env["NODE_ENV"] !== "production" && !process.env["ADMIN_PASSWORD"]) {
-      req.log.warn("ADMIN_PASSWORD env var not set — using insecure default. Set ADMIN_EMAIL and ADMIN_PASSWORD in production.");
-    }
 
     if (email !== adminEmail || password !== adminPassword) {
       await new Promise((r) => setTimeout(r, 400));

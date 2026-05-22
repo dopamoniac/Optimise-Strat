@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import { createContext, useContext, ReactNode } from 'react';
+import { useLocation, Router as WouterRouter } from 'wouter';
 
 // Router types
 interface RouterContextType {
@@ -19,52 +20,39 @@ const RouterContext = createContext<RouterContextType>({
 
 export const useRouter = () => useContext(RouterContext);
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [currentPath, setCurrentPath] = useState('');
-  const [isNavigating, setIsNavigating] = useState(false);
+function RouterContextProvider({ children }: { children: ReactNode }) {
+  const [location, setLocation] = useLocation();
 
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.slice(1) || '';
-      setIsNavigating(true);
-      setTimeout(() => setIsNavigating(false), 300);
-      setCurrentPath(hash);
-    };
-
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  const navigate = useCallback((path: string) => {
-    window.location.hash = path;
-  }, []);
-
-  // Smooth scroll to section if hash contains a # anchor (e.g., #services#section-name)
-  useEffect(() => {
-    const hash = window.location.hash; // e.g., #page-name#section-id
-    const anchorIndex = hash.indexOf('#', 1);
-    if (anchorIndex !== -1) {
-      const sectionId = hash.slice(anchorIndex + 1);
-      // Wait for page to render then scroll to section
-      const timer = setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 500);
-      return () => clearTimeout(timer);
+  const navigate = (path: string) => {
+    if (path === '' || path === '/') {
+      setLocation('/');
+    } else {
+      setLocation(path.startsWith('/') ? path : '/' + path);
     }
-  }, [currentPath]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-  const goBack = useCallback(() => {
-    window.history.back();
-  }, []);
+  const goBack = () => window.history.back();
+
+  // Expose currentPath without leading slash for full backward-compat with all consumers
+  const currentPath = location === '/' ? '' : location.slice(1);
 
   return (
-    <RouterContext.Provider value={{ currentPath, navigate, goBack, isNavigating }}>
+    <RouterContext.Provider value={{ currentPath, navigate, goBack, isNavigating: false }}>
       {children}
     </RouterContext.Provider>
+  );
+}
+
+export function RouterProvider({ children }: { children: ReactNode }) {
+  // Strip trailing slash from Vite's BASE_URL so wouter base matching works correctly
+  const base = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
+  return (
+    <WouterRouter base={base}>
+      <RouterContextProvider>
+        {children}
+      </RouterContextProvider>
+    </WouterRouter>
   );
 }
 

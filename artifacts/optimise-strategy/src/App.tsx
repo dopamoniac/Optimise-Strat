@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { RouterProvider } from '@/lib/router';
+import { RouterProvider, useRouter } from '@/lib/router';
 import { SearchProvider } from '@/components/layout/SearchOverlay';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
@@ -34,8 +34,9 @@ const LegalPages = lazy(() => import('@/components/pages/LegalPages'));
 const NotFoundPage = lazy(() => import('@/components/pages/NotFoundPage'));
 
 function PageRouter() {
-  const [currentPath, setCurrentPath] = useState('');
-  const [isAdminPage, setIsAdminPage] = useState(false);
+  const { currentPath } = useRouter();
+  const isAdminPage = currentPath === 'admin' || currentPath === 'admin-login';
+
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,22 +48,6 @@ function PageRouter() {
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, []);
-
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.slice(1) || '';
-      setCurrentPath(hash);
-      setIsAdminPage(hash === 'admin' || hash === 'admin-login');
-    };
-
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
-  }, [currentPath, prefersReducedMotion]);
 
   const renderPage = useCallback(() => {
     const path = currentPath;
@@ -108,7 +93,12 @@ function PageRouter() {
     if (path === 'admin-login') {
       return <AdminLoginPage />;
     }
-    if (path === 'mentions-legales' || path === 'politique-confidentialite' || path === 'conditions-utilisation' || path === 'politique-cookies') {
+    if (
+      path === 'mentions-legales' ||
+      path === 'politique-confidentialite' ||
+      path === 'conditions-utilisation' ||
+      path === 'politique-cookies'
+    ) {
       return <LegalPages slug={path} />;
     }
     return <NotFoundPage />;
