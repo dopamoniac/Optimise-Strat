@@ -98,15 +98,15 @@ export function FloatingContact() {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  // Detect admin page
+  // Detect admin page via path
   useEffect(() => {
-    const checkHash = () => {
-      const hash = window.location.hash.slice(1) || '';
-      setIsAdminPage(hash === 'admin' || hash === 'admin-login');
+    const checkPath = () => {
+      const path = window.location.pathname.replace(/^\//, '');
+      setIsAdminPage(path === 'admin' || path === 'admin-login');
     };
-    checkHash();
-    window.addEventListener('hashchange', checkHash);
-    return () => window.removeEventListener('hashchange', checkHash);
+    checkPath();
+    window.addEventListener('popstate', checkPath);
+    return () => window.removeEventListener('popstate', checkPath);
   }, []);
 
   // Show FAB after 300px scroll

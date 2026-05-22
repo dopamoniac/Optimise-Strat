@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { staggerContainer, fadeUp, AnimatedSection, SectionHeader, FAQ_ITEMS } from './sections';
@@ -9,6 +9,11 @@ export default function FaqSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const goToContact = useCallback(() => {
+    window.history.pushState(null, '', '/contact');
+    dispatchEvent(new PopStateEvent('popstate'));
+  }, []);
 
   return (
     <section className="relative py-24 md:py-32">
@@ -66,9 +71,7 @@ export default function FaqSection() {
           <p className="text-sm text-muted-foreground">
             Vous avez d&apos;autres questions ?{' '}
             <button
-              onClick={() => {
-                window.location.hash = 'contact';
-              }}
+              onClick={goToContact}
               className="animated-underline font-medium text-gold transition-colors hover:text-gold-light"
             >
               Contactez-nous

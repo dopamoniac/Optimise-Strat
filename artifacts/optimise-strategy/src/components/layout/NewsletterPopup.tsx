@@ -45,8 +45,8 @@ export default function NewsletterPopup() {
 
   const isAdminPage = useCallback(() => {
     if (typeof window === 'undefined') return true;
-    const hash = window.location.hash.slice(1) || '';
-    return hash === 'admin' || hash === 'admin-login';
+    const path = window.location.pathname.replace(/^\//, '');
+    return path === 'admin' || path === 'admin-login';
   }, []);
 
   useEffect(() => {

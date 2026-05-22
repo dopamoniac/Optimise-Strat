@@ -27,18 +27,18 @@ const HOME_SECTIONS: SectionDef[] = [
 ];
 
 // ───────────────────────────────────────────────────────────
-// Subscribe to hash changes without setState in effect
+// Subscribe to navigation changes without setState in effect
 // ───────────────────────────────────────────────────────────
-function subscribeToHash(callback: () => void) {
+function subscribeToNavigation(callback: () => void) {
   if (typeof window === 'undefined') return () => {};
-  window.addEventListener('hashchange', callback);
-  return () => window.removeEventListener('hashchange', callback);
+  window.addEventListener('popstate', callback);
+  return () => window.removeEventListener('popstate', callback);
 }
 
 function getIsHomePage() {
   if (typeof window === 'undefined') return true;
-  const hash = window.location.hash.slice(1) || '';
-  return hash === '' || hash === '/';
+  const path = window.location.pathname;
+  return path === '/' || path === '';
 }
 
 // ───────────────────────────────────────────────────────────
@@ -47,7 +47,7 @@ function getIsHomePage() {
 export function SectionProgress() {
   const [activeSection, setActiveSection] = useState(0);
   const isHomePage = useSyncExternalStore(
-    subscribeToHash,
+    subscribeToNavigation,
     getIsHomePage,
     () => true // SSR default
   );

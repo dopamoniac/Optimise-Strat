@@ -436,7 +436,8 @@ export default function BlogArticlePage({ slug }: BlogArticlePageProps) {
           >
             <button
               onClick={() => {
-                window.location.hash = 'blog';
+                window.history.pushState(null, '', '/blog');
+                dispatchEvent(new PopStateEvent('popstate'));
               }}
               className="flex items-center gap-2 text-white/50 hover:text-white/80 text-sm font-light transition-colors duration-300 mb-8"
             >

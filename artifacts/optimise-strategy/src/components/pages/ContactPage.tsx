@@ -18,6 +18,7 @@ import {
   Check,
   Clock,
   Mail,
+  MapPin,
   Building2,
   Globe,
 } from 'lucide-react';
@@ -873,7 +874,7 @@ export default function ContactPage() {
                           <MapPin className="w-5 h-5 text-gold" />
                         </div>
                         <p className="text-white/80 text-sm font-medium">Paris, France</p>
-                        <p className="text-white/40 text-xs font-light mt-1">2e arrondissement</p>
+                        <p className="text-white/40 text-xs font-light mt-1">France &amp; International</p>
                       </div>
                     </div>
                   </div>

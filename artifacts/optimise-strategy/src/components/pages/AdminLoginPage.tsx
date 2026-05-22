@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
 
   useEffect(() => {
     fetch('/api/auth/admin-check', { credentials: 'include' })
-      .then(res => { if (res.ok) window.location.hash = 'admin'; })
+      .then(res => { if (res.ok) window.history.pushState(null, '', '/admin'); dispatchEvent(new PopStateEvent('popstate')); })
       .catch(() => {});
   }, []);
 
@@ -33,7 +33,8 @@ export default function AdminLoginPage() {
       });
 
       if (res.ok) {
-        window.location.hash = 'admin';
+        window.history.pushState(null, '', '/admin');
+        dispatchEvent(new PopStateEvent('popstate'));
       } else {
         const data = await res.json().catch(() => ({}));
         setError(data.error || 'Identifiants incorrects. Veuillez réessayer.');

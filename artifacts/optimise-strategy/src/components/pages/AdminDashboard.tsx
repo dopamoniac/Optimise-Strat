@@ -194,7 +194,7 @@ export default function AdminDashboard() {
 
   const fetchBlogPosts = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/blog', { credentials: 'include', credentials: 'include' });
+      const res = await fetch('/api/admin/blog', { credentials: 'include' });
       const data = await res.json();
       setBlogPosts(data.posts || []);
     } catch (err) {
@@ -204,7 +204,7 @@ export default function AdminDashboard() {
 
   const fetchCaseStudies = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/case-studies', { credentials: 'include', credentials: 'include' });
+      const res = await fetch('/api/admin/case-studies', { credentials: 'include' });
       const data = await res.json();
       setCaseStudies(data.studies || []);
     } catch (err) {
@@ -249,7 +249,6 @@ export default function AdminDashboard() {
       await fetch('/api/auth/admin-logout', { method: 'POST', credentials: 'include' });
     } catch { /* ignore */ }
     setIsAuthenticated(false);
-    window.location.hash = 'admin-login';
   };
 
   const handleLeadStatusChange = async (id: string, newStatus: string) => {

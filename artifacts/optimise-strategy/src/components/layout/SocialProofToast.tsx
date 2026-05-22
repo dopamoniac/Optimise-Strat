@@ -54,8 +54,8 @@ export function SocialProofToast() {
 
   useEffect(() => {
     // Hidden on admin pages
-    const hash = window.location.hash.slice(1) || '';
-    if (hash === 'admin' || hash === 'admin-login') return;
+    const path = window.location.pathname.replace(/^\//, '');
+    if (path === 'admin' || path === 'admin-login') return;
 
     const scheduleNext = () => {
       if (dismissedRef.current) return;
