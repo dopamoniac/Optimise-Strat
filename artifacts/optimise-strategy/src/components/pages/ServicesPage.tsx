@@ -81,7 +81,6 @@ export default function ServicesPage() {
         title="Nos expertises"
         subtitle="Des solutions stratégiques complètes pour entrepreneurs ambitieux"
       />
-
       {/* Intro paragraph */}
       <section className="pb-8">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -98,7 +97,6 @@ export default function ServicesPage() {
           </motion.p>
         </div>
       </section>
-
       {/* Services Grid — Editorial layout with pattern-dots background */}
       <section className="py-16 relative">
         <div className="absolute inset-0 pattern-dots pointer-events-none" />
@@ -179,9 +177,7 @@ export default function ServicesPage() {
           </RevealOnScroll>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* ===== PROCESSUS COMMUN SECTION ===== */}
       <section className="py-20 bg-gradient-gold-subtle relative">
         <div className="absolute inset-0 pattern-grid pointer-events-none" />
@@ -269,9 +265,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* Bottom CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -280,7 +274,7 @@ export default function ServicesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="text-center glass-card rounded-sm p-6 sm:p-10 md:p-14 relative overflow-hidden"
+            className="text-center glass-card rounded-sm p-6 sm:p-10 md:p-14 relative overflow-hidden bg-[#000000bf] border-t-[#d3ac58] border-r-[#d3ac58] border-b-[#d3ac58] border-l-[#d3ac58] border-t-[3px] border-r-[3px] border-b-[3px] border-l-[3px]"
           >
             {/* Decorative circles */}
             <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />
