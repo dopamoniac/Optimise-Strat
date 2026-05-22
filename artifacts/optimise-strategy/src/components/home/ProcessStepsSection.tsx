@@ -173,12 +173,8 @@ export default function ProcessStepsSection() {
   return (
     <section
       id="processus"
-      className="bg-gradient-gold-subtle pattern-dots relative overflow-hidden py-24 sm:py-28"
+      className="relative overflow-hidden bg-background py-24 sm:py-28"
     >
-      {/* Decorative top-right circle */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-gold/5" />
-      {/* Decorative bottom-left circle */}
-      <div className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full border border-gold/5" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader

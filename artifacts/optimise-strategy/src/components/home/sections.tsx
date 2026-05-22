@@ -237,13 +237,23 @@ export function SectionHeader({
       variants={fadeUp}
       className="mb-16 text-center"
     >
-      <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-        {label}
-      </span>
-      <h2 className="font-serif text-3xl font-light leading-tight text-foreground md:text-4xl lg:text-5xl">
+      {/* Eyebrow with flanking rules */}
+      <div className="mb-8 flex items-center justify-center gap-4">
+        <div
+          className="h-px w-10"
+          style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }}
+        />
+        <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">
+          {label}
+        </span>
+        <div
+          className="h-px w-10"
+          style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }}
+        />
+      </div>
+      <h2 className="font-serif text-3xl font-extralight leading-tight tracking-tight text-foreground md:text-4xl lg:text-5xl">
         {title}
       </h2>
-      <div className="mx-auto mt-6 h-px w-16 bg-gold/40" />
     </motion.div>
   );
 }

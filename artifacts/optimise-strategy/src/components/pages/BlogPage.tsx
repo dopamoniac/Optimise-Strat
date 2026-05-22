@@ -29,51 +29,22 @@ function getReadingTime(content: string): string {
 
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="relative pt-32 pb-20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/95 to-background" />
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-      {/* Gold decorative circles */}
-      <div className="absolute top-16 right-[-60px] w-[200px] h-[200px] rounded-full border border-gold/10 hidden lg:block" />
-      <div className="absolute bottom-8 right-[-30px] w-[140px] h-[140px] rounded-full border border-gold/[0.06] hidden lg:block" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-gold-light text-sm tracking-[0.3em] uppercase mb-4 font-light"
-        >
-          Blog &amp; Insights
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white mb-6 tracking-tight"
-        >
-          {title}
-        </motion.h1>
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="w-20 h-[1px] mx-auto mb-6 bg-gradient-to-r from-transparent via-gold to-transparent"
-        />
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-white/60 text-lg max-w-2xl mx-auto font-light leading-relaxed"
-        >
-          {subtitle}
-        </motion.p>
+    <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
+      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
+          <div className="mb-10 flex items-center justify-center gap-4">
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
+            <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Blog &amp; Insights</span>
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+          </div>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-extralight tracking-tight leading-[1.06] text-[#EDE8DF]">
+            {title}
+          </h1>
+          <p className="mt-7 text-sm font-light leading-[1.9] text-[#6B6358] max-w-xl mx-auto">
+            {subtitle}
+          </p>
+        </motion.div>
       </div>
     </section>
   );

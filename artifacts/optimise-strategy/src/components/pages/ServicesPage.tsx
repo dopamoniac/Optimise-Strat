@@ -29,30 +29,21 @@ const ICON_MAP: Record<string, LucideIcon> = {
   TrendingUp,
 };
 
-function PageHero({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle: string;
-}) {
+function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="relative py-24 sm:py-32 text-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 to-transparent pointer-events-none" />
-      {/* Decorative gold circles */}
-      <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full border border-gold/10 hidden lg:block" />
-      <div className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full border border-gold/[0.07] hidden lg:block" />
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-        >
-          <h1 className="gradient-text-hover font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
+    <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
+      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
+          <div className="mb-10 flex items-center justify-center gap-4">
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
+            <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Nos expertises</span>
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+          </div>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-extralight tracking-tight leading-[1.06] text-[#EDE8DF]">
             {title}
           </h1>
-          <div className="mt-6 mx-auto w-24 h-px bg-gold" />
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed text-pretty">
+          <p className="mt-7 text-sm font-light leading-[1.9] text-[#6B6358] max-w-xl mx-auto">
             {subtitle}
           </p>
         </motion.div>

@@ -119,8 +119,8 @@ export function Navigation() {
           isScrolled ? 'nav-scrolled' : 'dark:bg-charcoal bg-white transition-colors duration-500'
         )}
       >
-        {/* Thin gold shimmer line at the very top */}
-        <div className="h-[1px] w-full gold-shimmer opacity-60" />
+        {/* Single pixel gold top rule */}
+        <div className="h-px w-full" style={{ background: 'linear-gradient(90deg, transparent, rgba(184,146,42,0.4) 30%, rgba(184,146,42,0.4) 70%, transparent)' }} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
@@ -131,8 +131,8 @@ export function Navigation() {
               aria-label="Accueil"
             >
               <LogoMark />
-              <span className="hidden sm:block font-serif text-lg font-medium text-deep-black tracking-[0.12em]">
-                OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
+              <span className="hidden sm:block text-[13px] font-sans font-medium tracking-[0.16em] text-deep-black dark:text-ivory">
+                OPTIMISE<span className="font-serif font-light italic text-gold ml-1" style={{ fontSize: 15 }}>Strategy</span>
               </span>
             </button>
 
@@ -329,8 +329,8 @@ export function Navigation() {
                 <div className="flex items-center justify-between p-5 border-b border-gold/10">
                   <div className="flex items-center gap-3">
                     <LogoMark className="flex-shrink-0" />
-                    <span className="font-serif text-lg font-medium text-deep-black dark:text-ivory tracking-[0.08em]">
-                      OPTIMISE<span className="text-gold ml-0.5">Strategy</span>
+                    <span className="text-[13px] font-sans font-medium tracking-[0.16em] text-deep-black dark:text-ivory">
+                      OPTIMISE<span className="font-serif font-light italic text-gold ml-1" style={{ fontSize: 15 }}>Strategy</span>
                     </span>
                   </div>
                   <button

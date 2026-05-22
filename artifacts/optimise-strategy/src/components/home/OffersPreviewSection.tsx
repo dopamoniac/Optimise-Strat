@@ -15,7 +15,7 @@ export default function OffersPreviewSection() {
   return (
     <section id="offres" className="relative bg-white py-24 md:py-32 overflow-hidden">
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 pattern-dots pointer-events-none opacity-50" />
+      
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

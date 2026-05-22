@@ -74,29 +74,9 @@ export default function PositioningSection() {
 
   return (
     <section ref={sectionRef} className="relative py-28 md:py-40 overflow-hidden">
-      {/* ── Decorative gold geometric shapes with parallax ── */}
-      <motion.div
-        style={{ y: circleY1 }}
-        className="absolute top-16 right-[-80px] w-[240px] h-[240px] rounded-full border border-gold/[0.07] hidden lg:block pointer-events-none"
-      />
-      <motion.div
-        style={{ y: circleY2 }}
-        className="absolute top-40 right-[-20px] w-[160px] h-[160px] rounded-full border border-gold/[0.04] hidden lg:block pointer-events-none"
-      />
-      <motion.div
-        style={{ y: circleY1 }}
-        className="absolute bottom-20 left-[-60px] w-[200px] h-[200px] rounded-full border border-gold/[0.06] hidden lg:block pointer-events-none"
-      />
-      <motion.div
-        style={{ y: lineY }}
-        className="absolute top-0 left-[15%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.06] to-transparent hidden lg:block pointer-events-none"
-      />
-      <motion.div
-        style={{ y: lineY }}
-        className="absolute top-0 right-[20%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.04] to-transparent hidden lg:block pointer-events-none"
-      />
-      {/* Gold dot grid pattern */}
-      <div className="absolute inset-0 pattern-dots pointer-events-none" />
+      {/* Subtle vertical gold accent lines */}
+      <div className="absolute top-0 left-[15%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.05] to-transparent hidden lg:block pointer-events-none" />
+      <div className="absolute top-0 right-[20%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.04] to-transparent hidden lg:block pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl mb-20">
@@ -114,7 +94,7 @@ export default function PositioningSection() {
             <motion.h2
               variants={fadeUp}
               custom={1}
-              className="font-serif text-3xl font-light leading-tight text-foreground md:text-4xl lg:text-5xl text-center heading-glow"
+              className="font-serif text-3xl font-light leading-tight text-foreground md:text-4xl lg:text-5xl text-center"
             >
               Nous ne créons pas simplement des sociétés. Nous construisons des
               structures.

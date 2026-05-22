@@ -68,8 +68,8 @@ export function Footer() {
             >
               <LogoMark className="flex-shrink-0 [&_circle]:stroke-[#D6B76A] [&_line]:stroke-[#D6B76A]" />
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-medium tracking-[0.08em] text-ivory">
-                  OPTIMISE<span className="text-gold-light ml-0.5">Strategy</span>
+                <span className="text-[13px] font-sans font-medium tracking-[0.16em] text-ivory">
+                  OPTIMISE<span className="font-serif font-light italic text-gold-light ml-1" style={{ fontSize: 15 }}>Strategy</span>
                 </span>
                 <span className="text-[10px] font-sans text-ivory/40 tracking-[0.06em] mt-0.5">
                   Architectures Juridiques & Fiscales Sur Mesure
@@ -86,7 +86,7 @@ export function Footer() {
           {/* Gold separator - visible on sm+ between columns */}
           {/* Column 2: Services */}
           <div className="flex flex-col gap-4 lg:border-l lg:border-gold/10 lg:pl-8">
-            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
+            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
               Services
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -105,7 +105,7 @@ export function Footer() {
 
           {/* Column 3: Navigation */}
           <div className="flex flex-col gap-4 lg:border-l lg:border-gold/10 lg:pl-8">
-            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
+            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
               Navigation
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -124,7 +124,7 @@ export function Footer() {
 
           {/* Column 4: Contact & Newsletter */}
           <div className="flex flex-col gap-5 lg:border-l lg:border-gold/10 lg:pl-8">
-            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
+            <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
               Contact
             </h4>
             <ul className="flex flex-col gap-2.5 font-sans text-sm text-ivory/50">
@@ -135,7 +135,7 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="flex flex-col gap-3 mt-2">
-              <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light heading-glow">
+              <h4 className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-gold-light">
                 Newsletter
               </h4>
               <p className="text-xs text-ivory/40 leading-relaxed">

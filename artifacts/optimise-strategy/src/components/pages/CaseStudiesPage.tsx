@@ -255,26 +255,21 @@ export default function CaseStudiesPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 overflow-hidden noise-overlay">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
-        {/* Decorative gold circles */}
-        <div className="absolute top-16 left-[5%] w-56 h-56 rounded-full border border-gold/10 pointer-events-none" />
-        <div className="absolute bottom-12 right-[8%] w-40 h-40 rounded-full border border-gold/15 pointer-events-none" />
-        <div className="absolute top-24 right-[20%] w-20 h-20 rounded-full border border-gold/10 pointer-events-none" />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-          >
-            <h1 className="gradient-text-hover heading-glow font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
+      <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+        <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
+        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
+            <div className="mb-10 flex items-center justify-center gap-4">
+              <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
+              <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Études de cas</span>
+              <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-extralight tracking-tight leading-[1.06] text-[#EDE8DF]">
               Études de cas
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="mt-7 text-sm font-light leading-[1.9] text-[#6B6358] max-w-xl mx-auto">
               Exemples de missions réalisées pour nos clients
             </p>
-            <div className="mt-8 mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
           </motion.div>
         </div>
       </section>

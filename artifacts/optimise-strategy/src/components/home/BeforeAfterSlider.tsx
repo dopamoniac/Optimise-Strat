@@ -141,7 +141,7 @@ export default function BeforeAfterSlider() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-gold-subtle pattern-dots py-24 md:py-32">
+    <section className="relative overflow-hidden bg-background py-24 md:py-32">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Résultats concrets"

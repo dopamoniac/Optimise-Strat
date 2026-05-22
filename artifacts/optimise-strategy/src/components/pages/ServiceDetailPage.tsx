@@ -156,13 +156,8 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 overflow-hidden noise-overlay">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 pattern-dots pointer-events-none opacity-[0.04]" />
-        {/* Decorative gold circles */}
-        <div className="absolute top-12 right-[10%] w-64 h-64 rounded-full border border-gold/15 pointer-events-none" />
-        <div className="absolute top-20 right-[15%] w-40 h-40 rounded-full border border-gold/10 pointer-events-none" />
-        <div className="absolute bottom-8 left-[8%] w-32 h-32 rounded-full border border-gold/10 pointer-events-none" />
+      <section className="relative py-28 sm:py-36 overflow-hidden bg-[#0F0F0F]">
+        <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
@@ -212,17 +207,17 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                 <IconComponent className="w-10 h-10 text-gold" />
               </div>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground tracking-tight heading-glow">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-extralight text-[#EDE8DF] tracking-tight leading-[1.06]">
               {service.title}
             </h1>
-            <p className="mt-4 text-lg sm:text-xl text-gold font-medium">{service.subtitle}</p>
-            <div className="mt-4 flex items-center justify-center gap-4">
-              <div className="mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-              <div className="flex items-center gap-1.5 text-muted-foreground/60 text-sm">
+            <p className="mt-4 text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-gold">{service.subtitle}</p>
+            <div className="mt-6 flex items-center justify-center gap-4">
+              <div className="h-px w-16" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.4))' }} />
+              <div className="flex items-center gap-1.5 text-[#6B6358] text-xs font-light">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{readingTime}</span>
               </div>
-              <div className="mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+              <div className="h-px w-16" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.4))' }} />
             </div>
           </motion.div>
         </div>
@@ -241,7 +236,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             >
               {/* Problèmes résolus */}
               <motion.section variants={fadeInUp} className="mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6 heading-glow">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
                   Problèmes résolus
                 </h2>
                 <ul className="space-y-4">
@@ -263,7 +258,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
               {/* Notre approche */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6 heading-glow">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
                   Notre approche
                 </h2>
                 <ul className="space-y-4">
@@ -286,7 +281,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
               {/* Processus détaillé */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 heading-glow">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8">
                   Processus détaillé
                 </h2>
                 <div className="space-y-0">
@@ -319,7 +314,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
               {/* Livrables */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6 heading-glow">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
                   Livrables
                 </h2>
                 <div className="glass-card rounded-xl card-hover-lift p-6 sm:p-8">
@@ -361,7 +356,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
 
               {/* FAQ */}
               <motion.section variants={fadeInUp} className="mt-14 mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 heading-glow">
+                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8">
                   Questions fréquentes
                 </h2>
                 <Accordion type="single" collapsible className="w-full">

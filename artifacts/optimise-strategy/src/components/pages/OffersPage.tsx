@@ -178,26 +178,21 @@ export default function OffersPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 overflow-hidden noise-overlay">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold-muted/40 via-gold-muted/15 to-transparent pointer-events-none" />
-        {/* Decorative gold circles */}
-        <div className="absolute top-10 right-[5%] w-52 h-52 rounded-full border border-gold/10 pointer-events-none" />
-        <div className="absolute bottom-8 left-[10%] w-36 h-36 rounded-full border border-gold/12 pointer-events-none" />
-        <div className="absolute top-20 left-[40%] w-20 h-20 rounded-full border border-gold/8 pointer-events-none" />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-          >
-            <h1 className="gradient-text-hover heading-glow font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-balance">
+      <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+        <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
+        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
+            <div className="mb-10 flex items-center justify-center gap-4">
+              <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
+              <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Nos offres</span>
+              <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-extralight tracking-tight leading-[1.06] text-[#EDE8DF]">
               Nos offres
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+            <p className="mt-7 text-sm font-light leading-[1.9] text-[#6B6358] max-w-xl mx-auto">
               Des formules adaptées à chaque étape de votre parcours
             </p>
-            <div className="mt-8 mx-auto w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
           </motion.div>
         </div>
       </section>
@@ -314,7 +309,7 @@ export default function OffersPage() {
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 text-center heading-glow">
+            <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-8 text-center">
               Questions fréquentes
             </h2>
             <Accordion type="single" collapsible className="w-full">
