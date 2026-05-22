@@ -421,7 +421,7 @@ export default function AdminDashboard() {
 
   // Render login if not authenticated
   if (!isAuthenticated) {
-    return <AdminLoginPage />;
+    return <AdminLoginPage onSuccess={() => setIsAuthenticated(true)} />;
   }
 
   const sidebarItems = [

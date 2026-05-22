@@ -47,7 +47,7 @@ const leadSchema = z.object({
   lastName: z.string().min(2, 'Le nom est requis'),
   email: z.string().email('Adresse email invalide'),
   phone: z.string().optional(),
-  country: z.string().min(1, 'Le pays est requis'),
+  country: z.string().optional(),
 
   // Step 2: Business Profile
   currentStatus: z.string().min(1, 'Veuillez sélectionner votre statut'),
@@ -235,7 +235,7 @@ export default function ContactPage() {
   const goNext = async () => {
     let valid = false;
     if (currentStep === 0) {
-      valid = await trigger(['firstName', 'lastName', 'email', 'country']);
+      valid = await trigger(['firstName', 'lastName', 'email']);
     } else if (currentStep === 1) {
       valid = await trigger(['currentStatus', 'businessActivity', 'revenueRange']);
     } else if (currentStep === 2) {
@@ -272,16 +272,16 @@ export default function ContactPage() {
         firstName: data.firstName,
         lastName: data.lastName,
         email: data.email,
-        phone: data.phone || null,
-        country: data.country,
-        currentStatus: data.currentStatus,
-        businessActivity: data.businessActivity,
-        revenueRange: data.revenueRange,
-        countriesOfOperation: data.countriesOfOperation || null,
+        phone: data.phone || undefined,
+        country: data.country || undefined,
+        currentStatus: data.currentStatus || undefined,
+        businessActivity: data.businessActivity || undefined,
+        revenueRange: data.revenueRange || undefined,
+        countriesOfOperation: data.countriesOfOperation || undefined,
         objectives: data.objectives,
-        timeline: data.timeline,
-        budgetRange: data.budgetRange || null,
-        message: data.message || null,
+        timeline: data.timeline || undefined,
+        budgetRange: data.budgetRange || undefined,
+        message: data.message || undefined,
         consent: data.consent,
         honeypot: data.honeypot || '',
       };

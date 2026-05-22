@@ -6,7 +6,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Lock, Mail, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 
-export default function AdminLoginPage() {
+interface AdminLoginPageProps {
+  onSuccess?: () => void;
+}
+
+export default function AdminLoginPage({ onSuccess }: AdminLoginPageProps = {}) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -15,9 +19,18 @@ export default function AdminLoginPage() {
 
   useEffect(() => {
     fetch('/api/auth/admin-check', { credentials: 'include' })
-      .then(res => { if (res.ok) window.history.pushState(null, '', '/admin'); dispatchEvent(new PopStateEvent('popstate')); })
+      .then(res => {
+        if (res.ok) {
+          if (onSuccess) {
+            onSuccess();
+          } else {
+            window.history.pushState(null, '', '/admin');
+            dispatchEvent(new PopStateEvent('popstate'));
+          }
+        }
+      })
       .catch(() => {});
-  }, []);
+  }, [onSuccess]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,8 +46,12 @@ export default function AdminLoginPage() {
       });
 
       if (res.ok) {
-        window.history.pushState(null, '', '/admin');
-        dispatchEvent(new PopStateEvent('popstate'));
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          window.history.pushState(null, '', '/admin');
+          dispatchEvent(new PopStateEvent('popstate'));
+        }
       } else {
         const data = await res.json().catch(() => ({}));
         setError(data.error || 'Identifiants incorrects. Veuillez réessayer.');
