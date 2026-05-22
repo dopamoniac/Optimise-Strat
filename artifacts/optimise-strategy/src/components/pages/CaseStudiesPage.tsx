@@ -273,7 +273,6 @@ export default function CaseStudiesPage() {
           </motion.div>
         </div>
       </section>
-
       {/* Featured Case Study */}
       <section className="py-8 sm:py-12 relative">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -289,9 +288,7 @@ export default function CaseStudiesPage() {
           <div className="pattern-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* Other Case Studies */}
       <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -314,9 +311,7 @@ export default function CaseStudiesPage() {
           </RevealOnScroll>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -325,7 +320,7 @@ export default function CaseStudiesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden card-hover-lift noise-overlay"
+            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden card-hover-lift noise-overlay bg-[#000000] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
