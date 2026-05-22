@@ -71,7 +71,6 @@ export default function BlogPage() {
         title="Actualités & insights"
         subtitle="Analyses, conseils et perspectives sur la structuration d'entreprise"
       />
-
       {/* Category filter tabs */}
       <section className="py-6 border-b border-border/30 sticky top-0 bg-background/95 backdrop-blur-sm z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -99,7 +98,6 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-
       {/* Blog posts with diagonal pattern background */}
       <section className="py-16 relative">
         <div className="absolute inset-0 pattern-diagonal pointer-events-none" />
@@ -187,7 +185,7 @@ export default function BlogPage() {
                       {/* Colored top accent */}
                       <div className="h-[2px] bg-gradient-to-r from-gold/60 via-gold to-gold/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                      <div className="p-6">
+                      <div className="p-6 bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]">
                         <div className="flex items-center justify-between mb-4">
                           <span className="tag-luxury">
                             {post.category}
