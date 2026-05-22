@@ -282,6 +282,8 @@ export default function ContactPage() {
         timeline: data.timeline,
         budgetRange: data.budgetRange || null,
         message: data.message || null,
+        consent: data.consent,
+        honeypot: data.honeypot || '',
       };
 
       const res = await fetch('/api/leads', {
@@ -293,10 +295,12 @@ export default function ContactPage() {
       if (res.ok) {
         setIsSuccess(true);
         toast.success('Votre message a été envoyé avec succès.');
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        toast.error(errData.error || 'Une erreur est survenue. Veuillez réessayer.');
       }
     } catch {
-      // Still show success for UX (form submitted to our system)
-      setIsSuccess(true);
+      toast.error('Erreur de connexion. Veuillez réessayer.');
     } finally {
       setIsSubmitting(false);
     }
