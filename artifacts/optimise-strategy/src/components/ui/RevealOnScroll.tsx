@@ -47,9 +47,10 @@ export function RevealOnScroll({
   direction = 'up',
 }: RevealOnScrollProps) {
   const { ref, isVisible } = useReveal(0.1);
+  const isHorizontal = direction === 'left' || direction === 'right';
 
   return (
-    <div ref={ref}>
+    <div ref={ref} style={isHorizontal ? { overflow: 'hidden' } : undefined}>
       <motion.div
         className={cn(className)}
         initial={getInitial(direction)}
