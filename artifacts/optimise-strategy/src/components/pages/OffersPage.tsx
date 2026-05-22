@@ -196,7 +196,6 @@ export default function OffersPage() {
           </motion.div>
         </div>
       </section>
-
       {/* Offer Cards */}
       <section className="py-16 sm:py-24 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -216,9 +215,7 @@ export default function OffersPage() {
           <div className="pattern-dots absolute inset-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* Comparison Table */}
       <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -244,15 +241,15 @@ export default function OffersPage() {
                 <table className="w-full min-w-[640px]">
                   <thead>
                     <tr className="border-b border-border table-header-gold">
-                      <th className="text-left text-xs uppercase tracking-wider text-gold font-semibold px-6 py-4 w-[40%]">
+                      <th className="text-left text-xs uppercase tracking-wider text-gold font-semibold px-6 py-4 w-[40%] bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]">
                         Prestation
                       </th>
                       {OFFERS.map((offer) => (
                         <th
                           key={offer.slug}
-                          className={`text-center px-4 py-4 text-sm font-serif ${
+                          className={`text-center px-4 py-4 text-sm font-serif bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] ${
                             offer.featured
-                              ? 'text-gold bg-gold-muted/20'
+                              ? 'text-gold'
                               : 'text-foreground'
                           }`}
                         >
@@ -270,15 +267,13 @@ export default function OffersPage() {
                         key={idx}
                         className="border-b border-border/50 last:border-0"
                       >
-                        <td className="px-6 py-3.5 text-sm text-muted-foreground">
+                        <td className="px-6 py-3.5 text-sm text-muted-foreground bg-[#100f0d] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a]">
                           {feature.label}
                         </td>
                         {feature.packs.map((included, pIdx) => (
                           <td
                             key={pIdx}
-                            className={`text-center px-4 py-3.5 ${
-                              OFFERS[pIdx].featured ? 'bg-gold-muted/5' : ''
-                            }`}
+                            className="text-center px-4 py-3.5 bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
                           >
                             {included ? (
                               <CheckCircle2 className="w-5 h-5 text-gold mx-auto" />
@@ -297,9 +292,7 @@ export default function OffersPage() {
           </RevealOnScroll>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* FAQ */}
       <section className="py-16 sm:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -331,9 +324,7 @@ export default function OffersPage() {
           </motion.div>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -342,7 +333,7 @@ export default function OffersPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center glass-card rounded-xl p-6 sm:p-10 md:p-14 overflow-hidden card-hover-lift"
+            className="relative text-center glass-card rounded-xl p-6 sm:p-10 md:p-14 overflow-hidden card-hover-lift border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] bg-[#100f0d] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
