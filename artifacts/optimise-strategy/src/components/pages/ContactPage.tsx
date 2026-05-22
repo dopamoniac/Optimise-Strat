@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence , type Variants} from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -110,7 +110,7 @@ const CONTACT_INFO = [
 ];
 
 // ---------- Animation Variants ----------
-const slideVariants = {
+const slideVariants: Variants = {
   enter: (direction: number) => ({
     x: direction > 0 ? 80 : -80,
     opacity: 0,
@@ -127,7 +127,7 @@ const slideVariants = {
   }),
 };
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
@@ -136,7 +136,7 @@ const fadeUp = {
   }),
 };
 
-const stagger = {
+const stagger: Variants = {
   visible: { transition: { staggerChildren: 0.08 } },
 };
 
@@ -702,7 +702,7 @@ export default function ContactPage() {
                               id="consent"
                               checked={!!watchedConsent}
                               onCheckedChange={(checked) => {
-                                setValue('consent', checked === true as unknown as true, {
+                                setValue('consent', (checked === true) as unknown as true, {
                                   shouldValidate: true,
                                 });
                               }}

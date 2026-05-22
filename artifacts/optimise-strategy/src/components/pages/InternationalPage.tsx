@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion , type Variants} from 'framer-motion';
 import { Shield, ArrowRight, Check, Globe, MapPin, Clock, Users } from 'lucide-react';
 import { JURISDICTIONS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
@@ -32,7 +32,7 @@ const REGIONS = [
   },
 ];
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -40,7 +40,7 @@ const staggerContainer = {
   },
 };
 
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,

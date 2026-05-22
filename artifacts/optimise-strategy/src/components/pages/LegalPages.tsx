@@ -1,14 +1,14 @@
 'use client';
 
 import { useMemo, useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion , type Variants} from 'framer-motion';
 import { ChevronRight, Calendar, FileText, ShieldCheck } from 'lucide-react';
 import { LEGAL_CONTENT } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
     opacity: 1,
@@ -31,7 +31,7 @@ const LEGAL_LABELS: Record<string, string> = {
   'politique-cookies': 'Politique de cookies',
 };
 
-const LAST_UPDATED = '15 janvier 2025';
+const LAST_UPDATED = '22 mai 2025';
 
 interface LegalPagesProps {
   slug: string;

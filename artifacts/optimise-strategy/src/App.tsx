@@ -10,7 +10,6 @@ import { BackToTop } from '@/components/layout/BackToTop';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { ReadingProgress } from '@/components/layout/ReadingProgress';
 import { FloatingContact } from '@/components/layout/FloatingContact';
-import { SocialProofToast } from '@/components/layout/SocialProofToast';
 import NewsletterPopup from '@/components/layout/NewsletterPopup';
 import SectionProgress from '@/components/layout/SectionProgress';
 import { ToastProvider } from '@/components/ui/ToastProvider';
@@ -33,9 +32,36 @@ const AdminDashboard = lazy(() => import('@/components/pages/AdminDashboard'));
 const LegalPages = lazy(() => import('@/components/pages/LegalPages'));
 const NotFoundPage = lazy(() => import('@/components/pages/NotFoundPage'));
 
+const PAGE_TITLES: Record<string, string> = {
+  '': 'OPTIMISE Strategy — Architectures Juridiques & Fiscales Sur Mesure',
+  '/': 'OPTIMISE Strategy — Architectures Juridiques & Fiscales Sur Mesure',
+  'services': 'Services — OPTIMISE Strategy',
+  'methode': 'Notre Méthode — OPTIMISE Strategy',
+  'international': 'Déploiement International — OPTIMISE Strategy',
+  'etudes-de-cas': 'Études de Cas — OPTIMISE Strategy',
+  'offres': 'Nos Offres — OPTIMISE Strategy',
+  'a-propos': 'À Propos — OPTIMISE Strategy',
+  'blog': 'Actualités — OPTIMISE Strategy',
+  'contact': 'Contact — OPTIMISE Strategy',
+  'mentions-legales': 'Mentions Légales — OPTIMISE Strategy',
+  'politique-confidentialite': 'Politique de Confidentialité — OPTIMISE Strategy',
+  'conditions-utilisation': "Conditions d'Utilisation — OPTIMISE Strategy",
+  'politique-cookies': 'Politique de Cookies — OPTIMISE Strategy',
+  'admin': 'Administration — OPTIMISE Strategy',
+  'admin-login': 'Connexion Administration — OPTIMISE Strategy',
+};
+
 function PageRouter() {
   const { currentPath } = useRouter();
   const isAdminPage = currentPath === 'admin' || currentPath === 'admin-login';
+
+  useEffect(() => {
+    const title = PAGE_TITLES[currentPath]
+      ?? (currentPath.startsWith('services/') ? 'Service — OPTIMISE Strategy'
+        : currentPath.startsWith('blog/') ? 'Article — OPTIMISE Strategy'
+        : 'OPTIMISE Strategy');
+    document.title = title;
+  }, [currentPath]);
 
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -130,7 +156,6 @@ function PageRouter() {
       {!isAdminPage && <BackToTop />}
       {!isAdminPage && <CookieBanner />}
       {!isAdminPage && <FloatingContact />}
-      {!isAdminPage && <SocialProofToast />}
       {!isAdminPage && <NewsletterPopup />}
     </>
   );

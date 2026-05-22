@@ -5,7 +5,7 @@ import { useRouter } from '@/lib/router';
 import { LogoMark } from '@/components/luxury/LogoMark';
 import { NAV_ITEMS, MEGA_MENU_SERVICES, BRAND } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { Linkedin, Twitter, ArrowUp, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowUp, Check, AlertCircle, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
@@ -81,23 +81,6 @@ export function Footer() {
               pour entrepreneurs ambitieux, en France comme à l&apos;international.
             </p>
 
-            {/* Social media links */}
-            <div className="flex items-center gap-3 mt-1 float-gentle">
-              <a
-                href="#"
-                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 social-link-gold-glow icon-hover-bounce"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </a>
-              <a
-                href="#"
-                className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center text-gold/50 social-link-gold-glow icon-hover-bounce"
-                aria-label="Twitter / X"
-              >
-                <Twitter className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </a>
-            </div>
           </div>
 
           {/* Gold separator - visible on sm+ between columns */}

@@ -7,6 +7,7 @@ import {
   useScroll,
   useTransform,
   AnimatePresence,
+  type Variants,
 } from 'framer-motion';
 import {
   Building2,
@@ -59,7 +60,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 // ───────────────────────────────────────────────────────────
 // Animation variants
 // ───────────────────────────────────────────────────────────
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (i: number = 0) => ({
     opacity: 1,
@@ -72,7 +73,7 @@ const fadeUp = {
   }),
 };
 
-const fadeIn = {
+const fadeIn: Variants = {
   hidden: { opacity: 0 },
   visible: (i: number = 0) => ({
     opacity: 1,
@@ -80,7 +81,7 @@ const fadeIn = {
   }),
 };
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };

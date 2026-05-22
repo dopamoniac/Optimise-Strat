@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion , type Variants} from 'framer-motion';
 import { CirclePlay, ArrowRight } from 'lucide-react';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 
@@ -35,14 +35,14 @@ const VIDEO_TESTIMONIALS = [
 // ───────────────────────────────────────────────────────────
 // Framer Motion stagger variants
 // ───────────────────────────────────────────────────────────
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.12 },
   },
 };
 
-const fadeUpCard = {
+const fadeUpCard: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,

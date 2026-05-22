@@ -1,19 +1,19 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { X, Mail, Sparkles } from 'lucide-react';
 
 const STORAGE_KEY_SUBSCRIBED = 'optimise-newsletter-subscribed';
 const STORAGE_KEY_DISMISSED = 'optimise-newsletter-dismissed';
 
-const overlayVariants = {
+const overlayVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
   exit: { opacity: 0 },
 };
 
-const popupVariants = {
+const popupVariants: Variants = {
   hidden: { opacity: 0, scale: 0.85, y: 20 },
   visible: {
     opacity: 1,
@@ -76,10 +76,9 @@ export default function NewsletterPopup() {
 
   // Focus input when popup opens
   useEffect(() => {
-    if (isOpen && !success) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 350);
-      return () => clearTimeout(timer);
-    }
+    if (!isOpen || success) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 350);
+    return () => clearTimeout(timer);
   }, [isOpen, success]);
 
   const handleClose = useCallback(() => {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useInView , type Variants} from 'framer-motion';
 import { Shield, Users, CheckCircle, TrendingUp, ChevronDown } from 'lucide-react';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { useRef } from 'react';
@@ -43,7 +43,7 @@ const REASONS = [
 // ───────────────────────────────────────────────────────────
 // Animation variants
 // ───────────────────────────────────────────────────────────
-const contentVariants = {
+const contentVariants: Variants = {
   collapsed: {
     height: 0,
     opacity: 0,
@@ -62,14 +62,14 @@ const contentVariants = {
   },
 };
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.1 },
   },
 };
 
-const fadeUpItem = {
+const fadeUpItem: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence , type Variants} from 'framer-motion';
 import { ChevronDown, ArrowRight, Search, Target, LayoutGrid, Rocket, TrendingUp, Shield } from 'lucide-react';
 import { METHODOLOGY_STEPS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
@@ -452,7 +452,7 @@ export default function MethodologyPage() {
 }
 
 /** Local animation variant for engagement section */
-const fadeUpVariants = {
+const fadeUpVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,

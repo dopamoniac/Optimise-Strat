@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, type Variants } from 'framer-motion';
 import {
   Building2,
   Calculator,
@@ -39,7 +39,7 @@ export const ICON_MAP: Record<string, React.ElementType> = {
 // ───────────────────────────────────────────────────────────
 // Animation variants
 // ───────────────────────────────────────────────────────────
-export const fadeUp = {
+export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (i: number = 0) => ({
     opacity: 1,
@@ -52,7 +52,7 @@ export const fadeUp = {
   }),
 };
 
-export const fadeIn = {
+export const fadeIn: Variants = {
   hidden: { opacity: 0 },
   visible: (i: number = 0) => ({
     opacity: 1,
@@ -60,7 +60,7 @@ export const fadeIn = {
   }),
 };
 
-export const staggerContainer = {
+export const staggerContainer: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };

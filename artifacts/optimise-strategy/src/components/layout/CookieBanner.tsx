@@ -17,16 +17,16 @@ export function CookieBanner() {
   useFocusTrap(bannerRef, visible);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const consent = localStorage.getItem(COOKIE_KEY);
       if (!consent) {
-        // Elegant delay so it doesn't flash on first load
-        const timer = setTimeout(() => setVisible(true), 2000);
-        return () => clearTimeout(timer);
+        timer = setTimeout(() => setVisible(true), 2000);
       }
     } catch {
       // localStorage not available (SSR)
     }
+    return () => { if (timer !== undefined) clearTimeout(timer); };
   }, []);
 
   const dismissBanner = useCallback(() => {

@@ -47,7 +47,7 @@ export function useFocusTrap(
     if (!isActive) return;
 
     // Save the currently focused element
-    previousFocusRef.current = document.activeElement;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
 
     const container = containerRef.current;
     if (!container) return;

@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { MessageSquare, X, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
 // ── Animation variants ──────────────────────────────────────────
-const fabVariants = {
+const fabVariants: Variants = {
   hidden: { opacity: 0, scale: 0.6, y: 20 },
   visible: {
     opacity: 1,
@@ -23,7 +23,7 @@ const fabVariants = {
   },
 };
 
-const popupVariants = {
+const popupVariants: Variants = {
   hidden: {
     opacity: 0,
     scale: 0.85,
@@ -45,7 +45,7 @@ const popupVariants = {
   },
 };
 
-const tooltipVariants = {
+const tooltipVariants: Variants = {
   hidden: { opacity: 0, x: 8, scale: 0.9 },
   visible: {
     opacity: 1,
@@ -88,7 +88,7 @@ export function FloatingContact() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   const [isAdminPage, setIsAdminPage] = useState(false);
-  const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | number | null>(null);
 
   // Detect reduced motion preference
   useEffect(() => {

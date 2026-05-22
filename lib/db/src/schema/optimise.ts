@@ -1,5 +1,4 @@
 import { pgTable, text, boolean, timestamp, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 export const leadsTable = pgTable("leads", {
@@ -77,24 +76,69 @@ export const contactMessagesTable = pgTable("contact_messages", {
   message: text("message").notNull(),
 });
 
-export const insertLeadSchema = createInsertSchema(leadsTable).omit({ id: true, createdAt: true, updatedAt: true, status: true, source: true, ipHash: true });
+export const insertLeadSchema = z.object({
+  firstName: z.string().max(100),
+  lastName: z.string().max(100),
+  email: z.string().max(255).email(),
+  phone: z.string().max(30).optional().nullable(),
+  country: z.string().max(100).optional().nullable(),
+  currentStatus: z.string().max(100).optional().nullable(),
+  businessActivity: z.string().optional().nullable(),
+  revenueRange: z.string().max(100).optional().nullable(),
+  countriesOfOperation: z.string().optional().nullable(),
+  objectives: z.string().default("[]"),
+  timeline: z.string().max(100).optional().nullable(),
+  budgetRange: z.string().max(100).optional().nullable(),
+  message: z.string().optional().nullable(),
+  consent: z.boolean().default(false),
+});
 export type InsertLead = z.infer<typeof insertLeadSchema>;
 export type Lead = typeof leadsTable.$inferSelect;
 
-export const insertLeadNoteSchema = createInsertSchema(leadNotesTable).omit({ id: true, createdAt: true });
+export const insertLeadNoteSchema = z.object({
+  content: z.string(),
+  leadId: z.string(),
+});
 export type InsertLeadNote = z.infer<typeof insertLeadNoteSchema>;
 export type LeadNote = typeof leadNotesTable.$inferSelect;
 
-export const insertBlogPostSchema = createInsertSchema(blogPostsTable).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertBlogPostSchema = z.object({
+  slug: z.string().max(200),
+  title: z.string().max(300),
+  excerpt: z.string().optional().nullable(),
+  content: z.string().default(""),
+  category: z.string().max(100).default("Fiscalité"),
+  coverImage: z.string().max(500).optional().nullable(),
+  published: z.boolean().default(false),
+});
 export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
 export type BlogPost = typeof blogPostsTable.$inferSelect;
 
-export const insertCaseStudySchema = createInsertSchema(caseStudiesTable).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCaseStudySchema = z.object({
+  slug: z.string().max(200),
+  title: z.string().max(300),
+  summary: z.string().optional().nullable(),
+  initialSituation: z.string().default(""),
+  objective: z.string().default(""),
+  strategy: z.string().default(""),
+  structureImplemented: z.string().default(""),
+  result: z.string().default(""),
+  complianceNote: z.string().default(""),
+  published: z.boolean().default(false),
+});
 export type InsertCaseStudy = z.infer<typeof insertCaseStudySchema>;
 export type CaseStudy = typeof caseStudiesTable.$inferSelect;
 
-export const insertNewsletterSubscriberSchema = createInsertSchema(newsletterSubscribersTable).omit({ id: true, createdAt: true });
+export const insertNewsletterSubscriberSchema = z.object({
+  email: z.string().max(255).email(),
+});
 export type InsertNewsletterSubscriber = z.infer<typeof insertNewsletterSubscriberSchema>;
 
-export const insertContactMessageSchema = createInsertSchema(contactMessagesTable).omit({ id: true, createdAt: true });
+export const insertContactMessageSchema = z.object({
+  name: z.string().max(255),
+  email: z.string().max(255).email(),
+  phone: z.string().max(30).optional().nullable(),
+  subject: z.string().max(255).optional().nullable(),
+  message: z.string(),
+});
 export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
