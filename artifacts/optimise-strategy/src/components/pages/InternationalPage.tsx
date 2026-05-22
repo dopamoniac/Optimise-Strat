@@ -293,7 +293,6 @@ export default function InternationalPage() {
           </motion.div>
         </div>
       </section>
-
       {/* Important Disclaimer */}
       <section className="pb-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -321,7 +320,6 @@ export default function InternationalPage() {
           </RevealOnScroll>
         </div>
       </section>
-
       {/* Statistics Banner */}
       <section className="py-8 sm:py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -348,18 +346,14 @@ export default function InternationalPage() {
           </motion.div>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* Why International? */}
       <section className="py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <WhyInternationalCard />
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* Region Tabs */}
       <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -401,9 +395,7 @@ export default function InternationalPage() {
           </Tabs>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* Compliance Disclaimer */}
       <section className="py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -431,9 +423,7 @@ export default function InternationalPage() {
           </motion.div>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -442,7 +432,7 @@ export default function InternationalPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden"
+            className="relative text-center glass-card rounded-xl p-10 sm:p-14 overflow-hidden bg-[#000000bf] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
