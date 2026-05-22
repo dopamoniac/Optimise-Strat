@@ -175,7 +175,7 @@ function InteractiveTimeline() {
                           className={`w-20 h-20 rounded-full border-2 flex items-center justify-center transition-all duration-500 relative ${
                             isActive
                               ? 'bg-gold border-gold shadow-lg shadow-gold/20'
-                              : 'bg-white border-gold/30 group-hover:border-gold/60'
+                              : 'bg-card border-gold/30 group-hover:border-gold/60'
                           }`}
                         >
                           <span
@@ -257,7 +257,7 @@ function InteractiveTimeline() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="card-luxury bg-white rounded-sm p-6 sm:p-8 lg:p-10"
+            className="card-luxury bg-card rounded-sm p-6 sm:p-8 lg:p-10"
           >
             <div className="flex flex-col sm:flex-row sm:items-start gap-6">
               {/* Left: icon + number badge */}
@@ -336,7 +336,7 @@ export default function MethodologyPage() {
       <LuxurySectionDivider />
 
       {/* ===== ENGAGEMENT SECTION ===== */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"

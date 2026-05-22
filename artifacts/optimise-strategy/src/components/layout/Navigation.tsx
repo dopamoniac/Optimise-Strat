@@ -116,7 +116,7 @@ export function Navigation() {
       <header
         className={cn(
           'fixed top-0 left-0 right-0 z-50',
-          isScrolled ? 'nav-scrolled' : 'dark:bg-charcoal bg-white transition-colors duration-500'
+          isScrolled ? 'nav-scrolled' : 'dark:bg-charcoal bg-background transition-colors duration-500'
         )}
       >
         {/* Single pixel gold top rule */}
@@ -153,7 +153,7 @@ export function Navigation() {
                       'transition-colors duration-300 flex items-center gap-1',
                       isActive(item.hash)
                         ? 'text-gold'
-                        : 'text-graphite hover:text-gold'
+                        : 'text-foreground/70 hover:text-gold'
                     )}
                   >
                     {item.label}
@@ -184,7 +184,7 @@ export function Navigation() {
               {/* Search button (desktop only) */}
               <button
                 onClick={toggleSearch}
-                className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-sm text-graphite hover:text-gold transition-colors duration-200"
+                className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-sm text-foreground/70 hover:text-gold transition-colors duration-200"
                 aria-label="Rechercher"
               >
                 <Search className="w-4 h-4" />
@@ -196,7 +196,7 @@ export function Navigation() {
               {mounted && (
                 <button
                   onClick={toggleTheme}
-                  className="group relative hidden md:flex items-center justify-center w-9 h-9 rounded-sm text-graphite dark:text-graphite hover:text-gold border border-transparent hover:border-gold/20 hover:bg-gold/5 transition-all duration-300"
+                  className="group relative hidden md:flex items-center justify-center w-9 h-9 rounded-sm text-foreground/70 hover:text-gold border border-transparent hover:border-gold/20 hover:bg-gold/5 transition-all duration-300"
                   aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
                   title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
                 >
@@ -223,7 +223,7 @@ export function Navigation() {
               {mounted && (
                 <button
                   onClick={toggleTheme}
-                  className="md:hidden flex items-center justify-center w-9 h-9 rounded-sm text-graphite hover:text-gold transition-colors duration-300"
+                  className="md:hidden flex items-center justify-center w-9 h-9 rounded-sm text-foreground/70 hover:text-gold transition-colors duration-300"
                   aria-label={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
                 >
                   {theme === 'dark' ? (
@@ -249,7 +249,7 @@ export function Navigation() {
 
               <button
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
-                className="lg:hidden p-2 text-graphite hover:text-gold transition-colors duration-200"
+                className="lg:hidden p-2 text-foreground/70 hover:text-gold transition-colors duration-200"
                 aria-label={isMobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               >
                 {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -262,7 +262,7 @@ export function Navigation() {
         <AnimatePresence>
           {isMegaMenuOpen && (
             <motion.div
-              className="hidden lg:block absolute top-full left-0 right-0 bg-white border-b border-border shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+              className="hidden lg:block absolute top-full left-0 right-0 bg-card border-b border-border shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
@@ -287,7 +287,7 @@ export function Navigation() {
                         <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
                           <Icon className="w-4 h-4 text-gold" strokeWidth={1.5} />
                         </div>
-                        <span className="font-sans text-sm text-graphite leading-snug">
+                        <span className="font-sans text-sm text-foreground/75 leading-snug">
                           {service.label}
                         </span>
                       </button>
@@ -316,7 +316,7 @@ export function Navigation() {
 
             {/* Panel */}
             <motion.div
-              className="fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-gradient-to-b from-white to-[#FAFAF7] shadow-2xl lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-[85vw] max-w-sm bg-card shadow-2xl lg:hidden"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -335,7 +335,7 @@ export function Navigation() {
                   </div>
                   <button
                     onClick={() => setIsMobileOpen(false)}
-                    className="p-1 text-graphite hover:text-gold transition-colors"
+                    className="p-1 text-foreground/70 hover:text-gold transition-colors"
                     aria-label="Fermer"
                   >
                     <X className="w-5 h-5" />
@@ -355,7 +355,7 @@ export function Navigation() {
                             'relative',
                             isActive(item.hash)
                               ? 'text-gold font-medium bg-gold/5'
-                              : 'text-graphite hover:text-gold hover:bg-gold/5'
+                              : 'text-foreground/75 hover:text-gold hover:bg-gold/5'
                           )}
                         >
                           {item.label}
@@ -386,7 +386,7 @@ export function Navigation() {
                           <li key={service.hash}>
                             <button
                               onClick={() => handleNavigate(service.hash)}
-                              className="flex items-center gap-2.5 w-full px-3 py-2 text-left text-sm text-graphite hover:text-gold transition-colors rounded-sm hover:bg-gold/5"
+                              className="flex items-center gap-2.5 w-full px-3 py-2 text-left text-sm text-foreground/75 hover:text-gold transition-colors rounded-sm hover:bg-gold/5"
                             >
                               <Icon className="w-4 h-4 text-gold" strokeWidth={1.5} />
                               {service.label}

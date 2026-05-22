@@ -327,7 +327,7 @@ export default function ContactPage() {
             type={type}
             placeholder={placeholder}
             {...register(name)}
-            className="bg-white border-border/40 rounded-sm text-sm h-11 font-light placeholder:text-muted-foreground/40 transition-all duration-300 hover:border-border input-luxury"
+            className="bg-card border-border/40 rounded-sm text-sm h-11 font-light placeholder:text-muted-foreground/40 transition-all duration-300 hover:border-border input-luxury"
           />
         )}
         {component === 'textarea' && (
@@ -335,14 +335,14 @@ export default function ContactPage() {
             placeholder={placeholder}
             rows={4}
             {...register(name)}
-            className="bg-white border-border/40 rounded-sm text-sm font-light placeholder:text-muted-foreground/40 resize-none transition-all duration-300 hover:border-border input-luxury"
+            className="bg-card border-border/40 rounded-sm text-sm font-light placeholder:text-muted-foreground/40 resize-none transition-all duration-300 hover:border-border input-luxury"
           />
         )}
         {component === 'select' && options && (
           <select
             {...register(name)}
             defaultValue=""
-            className="w-full bg-white border border-border/40 rounded-sm text-sm h-11 px-3 font-light text-foreground appearance-none cursor-pointer transition-all duration-300 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/10 hover:border-border input-luxury"
+            className="w-full bg-card border border-border/40 rounded-sm text-sm h-11 px-3 font-light text-foreground appearance-none cursor-pointer transition-all duration-300 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/10 hover:border-border input-luxury"
           >
             <option value="" disabled>
               Sélectionner...
@@ -423,7 +423,7 @@ export default function ContactPage() {
                               ? 'bg-gold text-white shadow-lg shadow-gold/25 scale-110'
                               : isCompleted
                                 ? 'bg-gold/10 text-gold border-2 border-gold/30'
-                                : 'bg-white text-muted-foreground border-2 border-border/40'
+                                : 'bg-card text-muted-foreground border-2 border-border/40'
                           }`}
                         >
                           {isCompleted ? (
@@ -477,7 +477,7 @@ export default function ContactPage() {
               {/* Form */}
           <RevealOnScroll delay={0.1}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="glass-card bg-white/80 border border-border/50 rounded-xl p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
+            <div className="glass-card bg-card/80 border border-border/50 rounded-xl p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
                   <AnimatePresence mode="wait" custom={direction}>
                     {/* Step 1: Identity */}
                     {currentStep === 0 && (
@@ -585,7 +585,7 @@ export default function ContactPage() {
                                   className={`flex items-center gap-3 px-4 py-3 rounded-sm border text-left text-sm font-light transition-all duration-200 ${
                                     isSelected
                                       ? 'border-gold/40 bg-gold-muted/30 text-foreground'
-                                      : 'border-border/40 bg-white text-muted-foreground hover:border-border hover:bg-secondary/30'
+                                      : 'border-border/40 bg-card text-muted-foreground hover:border-border hover:bg-secondary/30'
                                   }`}
                                 >
                                   <div
@@ -855,7 +855,7 @@ export default function ContactPage() {
                   </div>
 
                   {/* International reach */}
-                  <div className="p-5 bg-white">
+                  <div className="p-5 bg-card">
                     <div className="flex items-center gap-2 mb-3">
                       <Globe className="w-4 h-4 text-gold" />
                       <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">

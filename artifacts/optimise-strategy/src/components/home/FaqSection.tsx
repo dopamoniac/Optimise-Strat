@@ -40,7 +40,7 @@ export default function FaqSection() {
                 key={i}
                 variants={fadeUp}
                 custom={i}
-                className="card-gold-glow overflow-hidden rounded-xl border border-border/60 bg-white"
+                className="card-gold-glow overflow-hidden rounded-xl border border-border/60 bg-card"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}

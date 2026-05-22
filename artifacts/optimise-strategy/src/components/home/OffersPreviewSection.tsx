@@ -13,7 +13,7 @@ export default function OffersPreviewSection() {
   const { navigate } = useRouter();
 
   return (
-    <section id="offres" className="relative bg-white py-24 md:py-32 overflow-hidden">
+    <section id="offres" className="relative bg-background py-24 md:py-32 overflow-hidden">
       {/* Subtle background pattern */}
       
 

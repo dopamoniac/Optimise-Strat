@@ -32,7 +32,7 @@ export default function CaseStudiesPreviewSection() {
               key={cs.slug}
               variants={fadeUp}
               custom={i}
-              className="premium-card-tilt card-gold-glow card-luxury group relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-white md:flex-row md:flex-col lg:flex-col"
+              className="premium-card-tilt card-gold-glow card-luxury group relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-card md:flex-row md:flex-col lg:flex-col"
             >
               {/* Gold accent line */}
               <div className="h-1 w-full bg-gradient-to-r from-gold/60 via-gold to-gold/60" />

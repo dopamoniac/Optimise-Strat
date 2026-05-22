@@ -342,7 +342,7 @@ export function FloatingContact() {
             >
               <div
                 className={cn(
-                  'card-luxury rounded-sm bg-white p-5',
+                  'card-luxury rounded-sm bg-card p-5',
                   'border border-gold/15',
                 )}
                 role="dialog"
@@ -352,7 +352,7 @@ export function FloatingContact() {
                 {/* ── Header ── */}
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="font-serif text-lg text-charcoal leading-tight">
+                    <h3 className="font-serif text-lg text-foreground leading-tight">
                       Contact rapide
                     </h3>
                     <p className="text-xs text-muted-foreground font-light mt-0.5">
@@ -364,7 +364,7 @@ export function FloatingContact() {
                     className={cn(
                       'w-8 h-8 rounded-full',
                       'flex items-center justify-center',
-                      'text-muted-foreground hover:text-charcoal',
+                      'text-muted-foreground hover:text-foreground',
                       'hover:bg-muted/50',
                       'transition-colors duration-200',
                     )}
@@ -383,7 +383,7 @@ export function FloatingContact() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fc-name"
-                      className="text-xs text-charcoal/70 font-light"
+                      className="text-xs text-foreground/70 font-light"
                     >
                       Nom complet <span className="text-gold">*</span>
                     </label>
@@ -405,7 +405,7 @@ export function FloatingContact() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fc-email"
-                      className="text-xs text-charcoal/70 font-light"
+                      className="text-xs text-foreground/70 font-light"
                     >
                       Email <span className="text-gold">*</span>
                     </label>
@@ -427,7 +427,7 @@ export function FloatingContact() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fc-phone"
-                      className="text-xs text-charcoal/70 font-light"
+                      className="text-xs text-foreground/70 font-light"
                     >
                       Téléphone
                     </label>
@@ -448,7 +448,7 @@ export function FloatingContact() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fc-message"
-                      className="text-xs text-charcoal/70 font-light"
+                      className="text-xs text-foreground/70 font-light"
                     >
                       Message
                     </label>

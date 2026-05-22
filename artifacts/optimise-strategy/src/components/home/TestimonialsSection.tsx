@@ -223,7 +223,7 @@ export default function TestimonialsSection() {
             {/* Left Arrow — desktop only, visible on hover */}
             <button
               onClick={() => paginate(-1)}
-              className="absolute -left-2 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gold/30 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-gold/60 hover:bg-white hover:shadow-md xl:flex"
+              className="absolute -left-2 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gold/30 bg-card/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-gold/60 hover:bg-card hover:shadow-md xl:flex"
               aria-label="Témoignage précédent"
             >
               <ChevronLeft className="h-5 w-5 text-gold" />
@@ -232,7 +232,7 @@ export default function TestimonialsSection() {
             {/* Right Arrow — desktop only, visible on hover */}
             <button
               onClick={() => paginate(1)}
-              className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gold/30 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-gold/60 hover:bg-white hover:shadow-md xl:flex"
+              className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gold/30 bg-card/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-gold/60 hover:bg-card hover:shadow-md xl:flex"
               aria-label="Témoignage suivant"
             >
               <ChevronRight className="h-5 w-5 text-gold" />
@@ -298,7 +298,7 @@ export default function TestimonialsSection() {
           <div className="mt-6 flex items-center justify-center gap-4 xl:hidden">
             <button
               onClick={() => paginate(-1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 bg-white/80 transition-all duration-300 hover:border-gold/50 hover:bg-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 bg-card/80 transition-all duration-300 hover:border-gold/50 hover:bg-card"
               aria-label="Témoignage précédent"
             >
               <ChevronLeft className="h-4 w-4 text-gold" />
@@ -308,7 +308,7 @@ export default function TestimonialsSection() {
             </span>
             <button
               onClick={() => paginate(1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 bg-white/80 transition-all duration-300 hover:border-gold/50 hover:bg-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 bg-card/80 transition-all duration-300 hover:border-gold/50 hover:bg-card"
               aria-label="Témoignage suivant"
             >
               <ChevronRight className="h-4 w-4 text-gold" />
@@ -340,7 +340,7 @@ function TestimonialCard({
   testimonial: (typeof TESTIMONIALS)[number];
 }) {
   return (
-    <div className="card-gold-glow group relative mx-4 flex flex-col overflow-hidden rounded-xl border border-gold/15 bg-white p-6 transition-all duration-300 md:p-10">
+    <div className="card-gold-glow group relative mx-4 flex flex-col overflow-hidden rounded-xl border border-gold/15 bg-card p-6 transition-all duration-300 md:p-10">
       {/* Subtle gold glow on hover */}
       <div
         className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

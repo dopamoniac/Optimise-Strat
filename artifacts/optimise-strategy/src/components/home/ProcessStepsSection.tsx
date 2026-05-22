@@ -80,7 +80,7 @@ function DesktopTimeline() {
           >
             {/* Numbered circle with icon */}
             <div className="relative mb-6">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-gold/20 bg-white shadow-sm transition-all duration-500 group-hover:border-gold/50 group-hover:shadow-[0_0_24px_rgba(181,137,46,0.12)] dark:bg-graphite dark:border-gold/15">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-gold/20 bg-card shadow-sm transition-all duration-500 group-hover:border-gold/50 group-hover:shadow-[0_0_24px_rgba(181,137,46,0.12)] dark:border-gold/15">
                 <Icon
                   className="h-7 w-7 text-gold transition-transform duration-300 group-hover:scale-110"
                   strokeWidth={1.5}
@@ -93,7 +93,7 @@ function DesktopTimeline() {
             </div>
 
             {/* Card */}
-            <div className="card-luxury card-hover-lift w-full rounded-lg bg-white p-5 transition-all dark:bg-graphite">
+            <div className="card-luxury card-hover-lift w-full rounded-lg bg-card p-5 transition-all">
               <h3 className="mb-2 font-serif text-lg font-semibold text-foreground">
                 {title}
               </h3>
@@ -133,7 +133,7 @@ function MobileTimeline() {
             key={step}
             variants={fadeUp}
             custom={step}
-            className="accent-bar-animated card-luxury card-hover-lift ml-3 rounded-lg bg-white p-5 pl-7 transition-all dark:bg-graphite"
+            className="accent-bar-animated card-luxury card-hover-lift ml-3 rounded-lg bg-card p-5 pl-7 transition-all"
           >
             <div className="flex items-start gap-4">
               {/* Step number + icon */}

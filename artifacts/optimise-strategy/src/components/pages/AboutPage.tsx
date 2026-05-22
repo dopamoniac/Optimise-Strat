@@ -166,7 +166,7 @@ function TimelineScroller() {
           >
             {/* Vertical timeline line + dot */}
             <div className="relative flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full border-2 border-gold/50 bg-white flex items-center justify-center shadow-sm mb-3">
+              <div className="w-14 h-14 rounded-full border-2 border-gold/50 bg-card flex items-center justify-center shadow-sm mb-3">
                 <span className="font-serif text-sm text-gold font-semibold">
                   {item.year}
                 </span>
@@ -285,7 +285,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== NOS CHIFFRES ===== */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -430,7 +430,7 @@ export default function AboutPage() {
                   key={area.title}
                   variants={fadeUp}
                   custom={i}
-                  className="card-gold-glow group bg-white border border-border/50 rounded-sm p-6 sm:p-8 hover:border-gold/30 transition-all duration-300 relative overflow-hidden"
+                  className="card-gold-glow group bg-card border border-border/50 rounded-sm p-6 sm:p-8 hover:border-gold/30 transition-all duration-300 relative overflow-hidden"
                 >
                   {/* Numbered prefix watermark */}
                   <span className="absolute top-4 right-5 font-serif text-5xl font-bold text-gold/[0.06] leading-none select-none">
@@ -461,7 +461,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== NOTRE APPROCHE ===== */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -555,7 +555,7 @@ export default function AboutPage() {
                   key={member.name}
                   variants={fadeUp}
                   custom={i}
-                  className="card-luxury card-hover-lift bg-white border border-border/50 rounded-sm p-6 sm:p-8 text-center relative overflow-hidden group"
+                  className="card-luxury card-hover-lift bg-card border border-border/50 rounded-sm p-6 sm:p-8 text-center relative overflow-hidden group"
                 >
                   {/* Subtle gold corner accent */}
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-gold/[0.04] to-transparent" />
@@ -625,7 +625,7 @@ export default function AboutPage() {
                       className="relative text-center"
                     >
                       {/* Gold circle with year */}
-                      <div className="relative z-10 w-16 h-16 rounded-full border-2 border-gold/50 bg-white flex items-center justify-center mx-auto mb-4 shadow-sm">
+                      <div className="relative z-10 w-16 h-16 rounded-full border-2 border-gold/50 bg-card flex items-center justify-center mx-auto mb-4 shadow-sm">
                         <span className="font-serif text-sm text-gold font-semibold">
                           {item.year}
                         </span>
@@ -663,7 +663,7 @@ export default function AboutPage() {
             viewport={{ once: true, margin: '-50px' }}
             variants={fadeUp}
             custom={0}
-            className="text-center bg-white border border-border/50 rounded-sm p-10 sm:p-14 relative overflow-hidden"
+            className="text-center bg-card border border-border/50 rounded-sm p-10 sm:p-14 relative overflow-hidden"
           >
             {/* Decorative corner circles */}
             <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />
@@ -694,7 +694,7 @@ export default function AboutPage() {
       </section>
 
       {/* ===== COMPLIANCE DISCLAIMER ===== */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"

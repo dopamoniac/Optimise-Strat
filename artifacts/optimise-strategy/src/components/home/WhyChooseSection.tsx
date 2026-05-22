@@ -105,8 +105,8 @@ function ReasonItem({
       variants={fadeUpItem}
       className={`relative cursor-pointer rounded-xl border transition-colors duration-300 card-corner-accent ${isInView ? 'in-view' : ''} ${
         isActive
-          ? 'border-gold/25 bg-white shadow-sm'
-          : 'border-gold/[0.08] bg-white/60 hover:border-gold/15 hover:bg-white/80'
+          ? 'border-gold/25 bg-card shadow-sm'
+          : 'border-gold/[0.08] bg-card/60 hover:border-gold/15 hover:bg-card/80'
       }`}
       onClick={onToggle}
       role="button"

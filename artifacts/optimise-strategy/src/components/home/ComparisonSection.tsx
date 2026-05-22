@@ -63,7 +63,7 @@ export default function ComparisonSection() {
           <motion.div
             variants={fadeUp}
             custom={0}
-            className="card-luxury overflow-hidden rounded-xl border border-border/40 bg-white"
+            className="card-luxury overflow-hidden rounded-xl border border-border/40 bg-card"
           >
             {/* Table header */}
             <div className="table-header-gold grid grid-cols-[1fr_2fr_2fr] sm:grid-cols-[1.5fr_2fr_2fr]">
@@ -86,7 +86,7 @@ export default function ComparisonSection() {
                 variants={fadeUp}
                 custom={i + 1}
                 className={`grid grid-cols-[1fr_2fr_2fr] sm:grid-cols-[1.5fr_2fr_2fr] border-b border-border/20 transition-colors duration-300 hover:bg-gold/[0.02] ${
-                  i % 2 === 0 ? 'bg-muted/20' : 'bg-white'
+                  i % 2 === 0 ? 'bg-muted/20' : 'bg-card'
                 }`}
               >
                 <div className="p-4 sm:p-5 text-sm font-medium text-foreground/90 flex items-center">

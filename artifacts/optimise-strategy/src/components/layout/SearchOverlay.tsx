@@ -201,14 +201,14 @@ function SearchOverlayInner() {
                 setActiveIndex(0);
               }}
               placeholder="Rechercher un service, article, page..."
-              className="w-full h-14 pl-14 pr-14 bg-white rounded-sm border-2 border-gold/30 text-charcoal font-sans text-base
-                placeholder:text-zinc-400 focus:outline-none focus:border-gold transition-colors duration-300
-                shadow-[0_25px_60px_rgba(0,0,0,0.3)]"
+              className="w-full h-14 pl-14 pr-14 bg-card rounded-sm border-2 border-gold/30 text-foreground font-sans text-base
+                placeholder:text-muted-foreground/60 focus:outline-none focus:border-gold transition-colors duration-300
+                shadow-[0_25px_60px_rgba(0,0,0,0.35)]"
             />
             {query && (
               <button
                 onClick={() => { setQuery(''); setActiveIndex(0); inputRef.current?.focus(); }}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-charcoal transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Effacer"
               >
                 <X className="w-4 h-4" />
@@ -224,7 +224,7 @@ function SearchOverlayInner() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.15 }}
-                className="mt-2 bg-white rounded-sm border border-gold/10 shadow-[0_25px_60px_rgba(0,0,0,0.2)] overflow-hidden"
+                className="mt-2 bg-card rounded-sm border border-gold/10 shadow-[0_25px_60px_rgba(0,0,0,0.25)] overflow-hidden"
               >
                 {results.length === 0 ? (
                   <div className="px-5 py-10 text-center">
@@ -259,7 +259,7 @@ function SearchOverlayInner() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
                               <span className={`font-sans text-sm font-medium truncate transition-colors duration-150
-                                ${isActive ? 'text-gold' : 'text-charcoal'}
+                                ${isActive ? 'text-gold' : 'text-foreground'}
                               `}>
                                 {item.title}
                               </span>
@@ -301,7 +301,7 @@ function SearchOverlayInner() {
 
           {/* Category quick links when empty */}
           {!query.trim() && (
-            <div className="mt-2 bg-white rounded-sm border border-gold/10 shadow-[0_25px_60px_rgba(0,0,0,0.2)] overflow-hidden">
+            <div className="mt-2 bg-card rounded-sm border border-gold/10 shadow-[0_25px_60px_rgba(0,0,0,0.25)] overflow-hidden">
               <div className="px-5 py-3">
                 <p className="text-[10px] font-sans font-semibold uppercase tracking-[0.15em] text-zinc-400 mb-3">
                   Navigation rapide

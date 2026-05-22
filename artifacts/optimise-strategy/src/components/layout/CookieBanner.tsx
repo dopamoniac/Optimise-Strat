@@ -66,7 +66,7 @@ export function CookieBanner() {
           exit={{ opacity: 0, y: 40 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="bg-white/90 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+          <div className="bg-card/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
             {/* Gold gradient top border (1px) */}
             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-gold to-transparent" />
 

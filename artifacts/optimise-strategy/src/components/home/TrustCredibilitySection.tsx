@@ -61,7 +61,7 @@ function TrustModuleCard({
     <motion.div
       variants={fadeUp}
       custom={index}
-      className="premium-card-tilt card-gold-glow card-luxury group relative overflow-hidden rounded-xl border border-border/60 bg-white p-6 md:p-8"
+      className="premium-card-tilt card-gold-glow card-luxury group relative overflow-hidden rounded-xl border border-border/60 bg-card p-6 md:p-8"
     >
       {/* Gold accent line on top - animated width */}
       <div className="trust-accent-line absolute left-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-light to-gold" />
