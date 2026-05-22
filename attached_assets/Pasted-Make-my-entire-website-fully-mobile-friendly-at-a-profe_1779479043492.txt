@@ -1,0 +1,101 @@
+Make my entire website fully mobile-friendly at a professional production level.
+
+The website is for OPTIMISE Strategy, a premium consulting firm in business structuring, tax optimization, international company setup, banking, compliance, and strategic support. Keep the luxury, premium, dark, corporate, high-end feeling of the brand.
+
+Your mission:
+Audit and refactor the full website so it works perfectly on mobile, tablet, and desktop.
+
+Mobile priority:
+Design mobile-first, then adapt upward to tablet and desktop.
+
+Fix every detail:
+1. Layout
+- No horizontal scroll anywhere.
+- Every section must fit perfectly on mobile screens.
+- Convert desktop grids into clean stacked mobile layouts.
+- Keep spacing elegant, not squeezed.
+- Make hero section clean, readable, and premium on mobile.
+- Ensure every card, cube, block, section, and container is aligned and responsive.
+
+2. Images and videos
+- All images must resize correctly on every screen.
+- Use object-fit, aspect-ratio, max-width: 100%, height: auto.
+- No cropped important content unless intentional.
+- Videos must be responsive, smooth, and never overflow.
+- Add lazy loading where needed.
+- Optimize image sizes for mobile performance.
+
+3. Text and typography
+- Text must be readable on small screens.
+- Use responsive font sizes with clamp() or proper Tailwind responsive classes.
+- Avoid huge titles breaking the layout.
+- Paragraphs must have good line height and spacing.
+- No text should overflow or be cut.
+
+4. Buttons and CTAs
+- Buttons must be easy to tap on mobile.
+- Minimum touch target around 44px height.
+- Buttons must not be too wide, too small, or misaligned.
+- CTAs must stay visible, clean, and premium.
+- Fix hover-only effects so they also work naturally on mobile.
+
+5. Navigation
+- Create a clean mobile navbar with burger menu if needed.
+- Menu must open smoothly and be easy to close.
+- Header must not cover content badly.
+- Logo must stay exactly the same as provided, no redesign, no distortion.
+
+6. Sections
+- Fix every section one by one:
+  Hero
+  Services
+  Method / Notre Méthode
+  Expertise
+  Offers
+  About
+  Contact
+  Footer
+
+Each section must feel intentionally designed for mobile, not just compressed from desktop.
+
+7. Performance
+- Improve mobile loading speed.
+- Avoid heavy animations on mobile.
+- Keep animations subtle, smooth, and premium.
+- Respect prefers-reduced-motion.
+- Remove unnecessary layout shifts.
+
+8. Responsiveness breakpoints
+Check and optimize for:
+- 320px small phones
+- 375px iPhone
+- 390px modern phones
+- 430px large phones
+- 768px tablets
+- 1024px small laptops
+- desktop screens
+
+9. Visual quality
+- Keep the design luxury, modern, dark, corporate, and elegant.
+- Use consistent spacing, border radius, shadows, gradients, and alignment.
+- Do not make the mobile version look cheap or basic.
+- Keep the premium consulting identity.
+
+10. Final QA
+Before finishing, test every page and section:
+- No overflow.
+- No broken spacing.
+- No unreadable text.
+- No images outside their containers.
+- No buttons too small.
+- No section looking empty or messy.
+- No desktop-only layout remaining on mobile.
+
+Important:
+Do not change the brand direction.
+Do not replace the logo.
+Do not remove important content.
+Do not redesign everything randomly.
+Improve and refactor the current website so it becomes perfectly responsive and mobile-friendly in every detail.
+
+Deliver a polished final version ready for production.

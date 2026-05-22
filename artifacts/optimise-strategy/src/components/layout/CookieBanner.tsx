@@ -70,38 +70,40 @@ export function CookieBanner() {
             {/* Gold gradient top border (1px) */}
             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-            <div className="flex items-center justify-center h-12 px-4 sm:px-6 max-w-7xl mx-auto gap-2 sm:gap-4">
-              <span className="text-xs sm:text-[13px] text-muted-foreground whitespace-nowrap flex-shrink-0">
-                🛡️ Ce site utilise des cookies.
-              </span>
-
-              <button
-                onClick={() => navigate('politique-confidentialite')}
-                className="text-xs sm:text-[13px] text-gold hover:text-gold-light transition-colors underline underline-offset-2 decoration-gold/30 hover:decoration-gold whitespace-nowrap"
-              >
-                Politique de confidentialité
-              </button>
-
-              <button
-                onClick={() => setShowPrefs(true)}
-                className="px-3 py-1 rounded-sm border border-gold/15 text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.08em] text-graphite hover:border-gold/40 hover:text-gold transition-all duration-300 bg-transparent whitespace-nowrap"
-              >
-                Préférences
-              </button>
-
-              <button
-                onClick={handleAccept}
-                className="ml-1 px-3 py-1 rounded-sm bg-gold text-white text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.1em] hover:bg-gold-light transition-colors duration-300 border border-gold/20 whitespace-nowrap"
-              >
-                Accepter
-              </button>
-
-              <button
-                onClick={handleReject}
-                className="px-3 py-1 rounded-sm border border-gold/15 text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.08em] text-graphite hover:border-gold/40 hover:text-gold transition-all duration-300 bg-transparent whitespace-nowrap"
-              >
-                Refuser
-              </button>
+            <div className="px-4 sm:px-6 max-w-7xl mx-auto py-2 sm:py-0 sm:h-12 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-2 sm:gap-4">
+              {/* Row 1 on mobile: message + privacy link */}
+              <div className="flex items-center gap-2 flex-wrap justify-center sm:contents">
+                <span className="text-xs sm:text-[13px] text-muted-foreground whitespace-nowrap flex-shrink-0">
+                  🛡️ Ce site utilise des cookies.
+                </span>
+                <button
+                  onClick={() => navigate('politique-confidentialite')}
+                  className="text-xs sm:text-[13px] text-gold hover:text-gold-light transition-colors underline underline-offset-2 decoration-gold/30 hover:decoration-gold whitespace-nowrap"
+                >
+                  Politique
+                </button>
+              </div>
+              {/* Row 2 on mobile: action buttons */}
+              <div className="flex items-center justify-center gap-1.5 sm:contents">
+                <button
+                  onClick={() => setShowPrefs(true)}
+                  className="px-3 py-1.5 sm:py-1 rounded-sm border border-gold/15 text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.08em] text-foreground/60 hover:border-gold/40 hover:text-gold transition-all duration-300 bg-transparent whitespace-nowrap"
+                >
+                  Préférences
+                </button>
+                <button
+                  onClick={handleAccept}
+                  className="px-3 py-1.5 sm:py-1 rounded-sm bg-gold text-white text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.1em] hover:bg-gold-light transition-colors duration-300 border border-gold/20 whitespace-nowrap"
+                >
+                  Accepter
+                </button>
+                <button
+                  onClick={handleReject}
+                  className="px-3 py-1.5 sm:py-1 rounded-sm border border-gold/15 text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.08em] text-foreground/60 hover:border-gold/40 hover:text-gold transition-all duration-300 bg-transparent whitespace-nowrap"
+                >
+                  Refuser
+                </button>
+              </div>
 
               {/* Close button */}
               <button

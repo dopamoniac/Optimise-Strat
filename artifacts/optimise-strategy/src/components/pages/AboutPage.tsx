@@ -250,7 +250,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-32">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16 sm:py-28">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -263,7 +263,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white mb-8 tracking-tight text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
+            className="font-serif text-4xl sm:text-5xl lg:text-7xl text-white mb-6 sm:mb-8 tracking-tight text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
           >
             À propos
           </motion.h1>
@@ -663,7 +663,7 @@ export default function AboutPage() {
             viewport={{ once: true, margin: '-50px' }}
             variants={fadeUp}
             custom={0}
-            className="text-center bg-card border border-border/50 rounded-sm p-10 sm:p-14 relative overflow-hidden"
+            className="text-center bg-card border border-border/50 rounded-sm p-6 sm:p-10 md:p-14 relative overflow-hidden"
           >
             {/* Decorative corner circles */}
             <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />

@@ -143,7 +143,7 @@ const stagger: Variants = {
 // ---------- PageHero ----------
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+    <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
       <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
@@ -445,7 +445,7 @@ export default function ContactPage() {
                         </span>
                       </div>
                       {idx < STEPS.length - 1 && (
-                        <div className="relative w-16 sm:w-24 mx-2 mt-[-18px]">
+                        <div className="relative w-8 sm:w-16 md:w-24 mx-1 sm:mx-2 mt-[-18px]">
                           {/* Background track */}
                           <div className="absolute inset-0 h-[2px] top-1/2 -translate-y-1/2 bg-border/30 rounded-full" />
                           {/* Gold progress */}

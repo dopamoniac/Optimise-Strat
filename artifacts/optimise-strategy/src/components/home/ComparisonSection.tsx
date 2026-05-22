@@ -65,47 +65,81 @@ export default function ComparisonSection() {
             custom={0}
             className="card-luxury overflow-hidden rounded-xl border border-border/40 bg-card"
           >
-            {/* Table header */}
-            <div className="table-header-gold grid grid-cols-[1fr_2fr_2fr] sm:grid-cols-[1.5fr_2fr_2fr]">
-              <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-                Critère
+            {/* ── Desktop table (sm+) ── */}
+            <div className="hidden sm:block">
+              {/* Table header */}
+              <div className="table-header-gold grid grid-cols-[1.5fr_2fr_2fr]">
+                <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                  Critère
+                </div>
+                <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-gold text-center flex items-center justify-center gap-2">
+                  <Trophy className="w-3.5 h-3.5" />
+                  OPTIMISE Strategy
+                </div>
+                <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground/60 text-center">
+                  Approche classique
+                </div>
               </div>
-              <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-gold text-center flex items-center justify-center gap-2">
-                <Trophy className="w-3.5 h-3.5" />
-                OPTIMISE Strategy
-              </div>
-              <div className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground/60 text-center">
-                Approche classique
-              </div>
+              {COMPARISON_DATA.map((row, i) => (
+                <motion.div
+                  key={row.criterion}
+                  variants={fadeUp}
+                  custom={i + 1}
+                  className={`grid grid-cols-[1.5fr_2fr_2fr] border-b border-border/20 transition-colors duration-300 hover:bg-gold/[0.02] ${
+                    i % 2 === 0 ? 'bg-muted/20' : 'bg-card'
+                  }`}
+                >
+                  <div className="p-4 sm:p-5 text-sm font-medium text-foreground/90 flex items-center">
+                    {row.criterion}
+                  </div>
+                  <div className="p-4 sm:p-5 text-sm text-foreground/80 text-center flex items-center justify-center gap-2.5">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/10">
+                      <Check className="h-3.5 w-3.5 text-gold" strokeWidth={2.5} />
+                    </div>
+                    <span className="text-left">{row.optimise}</span>
+                  </div>
+                  <div className="p-4 sm:p-5 text-sm text-muted-foreground/60 text-center flex items-center justify-center gap-2.5">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted">
+                      <X className="h-3.5 w-3.5 text-muted-foreground/40" strokeWidth={2.5} />
+                    </div>
+                    <span className="text-left">{row.classic}</span>
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
-            {/* Table rows with alternating styling */}
-            {COMPARISON_DATA.map((row, i) => (
-              <motion.div
-                key={row.criterion}
-                variants={fadeUp}
-                custom={i + 1}
-                className={`grid grid-cols-[1fr_2fr_2fr] sm:grid-cols-[1.5fr_2fr_2fr] border-b border-border/20 transition-colors duration-300 hover:bg-gold/[0.02] ${
-                  i % 2 === 0 ? 'bg-muted/20' : 'bg-card'
-                }`}
-              >
-                <div className="p-4 sm:p-5 text-sm font-medium text-foreground/90 flex items-center">
-                  {row.criterion}
-                </div>
-                <div className="p-4 sm:p-5 text-sm text-foreground/80 text-center flex items-center justify-center gap-2.5">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/10">
-                    <Check className="h-3.5 w-3.5 text-gold" strokeWidth={2.5} />
+            {/* ── Mobile cards (< sm) ── */}
+            <div className="sm:hidden">
+              {/* Header */}
+              <div className="table-header-gold flex items-center gap-2 px-4 py-3">
+                <Trophy className="w-3.5 h-3.5 text-gold" />
+                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">OPTIMISE vs Approche classique</span>
+              </div>
+              {COMPARISON_DATA.map((row, i) => (
+                <motion.div
+                  key={row.criterion}
+                  variants={fadeUp}
+                  custom={i + 1}
+                  className={`border-b border-border/20 p-4 ${i % 2 === 0 ? 'bg-muted/20' : 'bg-card'}`}
+                >
+                  <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                    {row.criterion}
+                  </p>
+                  <div className="flex items-start gap-2.5 mb-2">
+                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/10">
+                      <Check className="h-3 w-3 text-gold" strokeWidth={2.5} />
+                    </div>
+                    <span className="text-sm text-foreground/85 leading-snug">{row.optimise}</span>
                   </div>
-                  <span className="text-left">{row.optimise}</span>
-                </div>
-                <div className="p-4 sm:p-5 text-sm text-muted-foreground/60 text-center flex items-center justify-center gap-2.5">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted">
-                    <X className="h-3.5 w-3.5 text-muted-foreground/40" strokeWidth={2.5} />
+                  <div className="flex items-start gap-2.5">
+                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted">
+                      <X className="h-3 w-3 text-muted-foreground/40" strokeWidth={2.5} />
+                    </div>
+                    <span className="text-sm text-muted-foreground/60 leading-snug">{row.classic}</span>
                   </div>
-                  <span className="text-left">{row.classic}</span>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
 
             {/* Table footer summary */}
             <motion.div

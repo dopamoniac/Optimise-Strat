@@ -72,7 +72,7 @@ export default function HeroSection() {
               variants={fadeUp}
               custom={1}
               className="font-serif font-extralight leading-[1.05] tracking-[-0.01em] text-[#EDE8DF]"
-              style={{ fontSize: 'clamp(36px, 5.5vw, 76px)' }}
+              style={{ fontSize: 'clamp(28px, 5.5vw, 76px)' }}
             >
               Structures
             </motion.h1>
@@ -81,7 +81,7 @@ export default function HeroSection() {
               custom={1.3}
               className="font-serif font-extralight leading-[1.05] tracking-[-0.01em] italic"
               style={{
-                fontSize: 'clamp(36px, 5.5vw, 76px)',
+                fontSize: 'clamp(28px, 5.5vw, 76px)',
                 color: '#B8922A',
               }}
             >
@@ -91,7 +91,7 @@ export default function HeroSection() {
               variants={fadeUp}
               custom={1.6}
               className="font-serif font-extralight leading-[1.05] tracking-[-0.01em] text-[#EDE8DF]"
-              style={{ fontSize: 'clamp(36px, 5.5vw, 76px)' }}
+              style={{ fontSize: 'clamp(28px, 5.5vw, 76px)' }}
             >
               pour entrepreneurs exigeants.
             </motion.h1>

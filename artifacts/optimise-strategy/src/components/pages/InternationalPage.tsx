@@ -265,7 +265,7 @@ export default function InternationalPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+      <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
         {/* Background image with dark overlay */}
         <div className="absolute inset-0 z-0">
           <img

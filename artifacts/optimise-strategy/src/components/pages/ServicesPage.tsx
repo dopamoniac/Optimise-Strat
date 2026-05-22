@@ -31,7 +31,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
 
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
+    <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
       <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
@@ -126,7 +126,7 @@ export default function ServicesPage() {
                       navigate(`services/${service.slug}`);
                     }
                   }}
-                  className="group relative bg-card border border-border/60 rounded-sm p-8 sm:p-10 cursor-pointer card-luxury card-hover-lift card-gold-border transition-all duration-300 overflow-hidden"
+                  className="group relative bg-card border border-border/60 rounded-sm p-6 sm:p-8 md:p-10 cursor-pointer card-luxury card-hover-lift card-gold-border transition-all duration-300 overflow-hidden"
                 >
                   {/* Number watermark */}
                   <span className="absolute top-6 right-6 font-serif text-6xl font-bold text-gold/[0.05] leading-none select-none">
@@ -280,7 +280,7 @@ export default function ServicesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="text-center glass-card rounded-sm p-10 sm:p-14 relative overflow-hidden"
+            className="text-center glass-card rounded-sm p-6 sm:p-10 md:p-14 relative overflow-hidden"
           >
             {/* Decorative circles */}
             <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />

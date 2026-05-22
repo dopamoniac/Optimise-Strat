@@ -55,9 +55,7 @@ export default function MethodPreviewSection() {
                   }`}
                 >
                   <span
-                    className={`font-serif text-lg font-semibold md:text-xl ${
-                      i === 0 ? 'text-charcoal' : 'text-gold'
-                    }`}
+                    className="font-serif text-lg font-semibold md:text-xl text-[#ffffff]"
                   >
                     {step.number}
                   </span>

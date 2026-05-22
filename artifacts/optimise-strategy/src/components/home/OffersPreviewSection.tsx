@@ -15,8 +15,6 @@ export default function OffersPreviewSection() {
   return (
     <section id="offres" className="relative bg-background py-24 md:py-32 overflow-hidden">
       {/* Subtle background pattern */}
-      
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Nos offres"
@@ -57,13 +55,11 @@ export default function OffersPreviewSection() {
                     </div>
                   </div>
                 )}
-
                 {/* Regular accent line for non-featured */}
                 {!isFeatured && (
                   <div className="gradient-border relative h-1 w-full bg-gradient-to-r from-gold/30 via-gold/60 to-gold/30" />
                 )}
-
-                <div className="relative flex flex-1 flex-col p-6">
+                <div className="relative flex flex-1 flex-col p-6 bg-[#121010] border-t-[1px] border-r-[1px] border-b-[1px] border-l-[1px] border-t-[#dab563] border-r-[#dab563] border-b-[#dab563] border-l-[#dab563]">
                   {/* "Most Popular" badge for recommended non-featured */}
                   {isRecommended && (
                     <div className="absolute -top-3 right-6 z-10">
