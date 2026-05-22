@@ -333,7 +333,7 @@ export default function OffersPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="relative text-center glass-card rounded-xl p-6 sm:p-10 md:p-14 overflow-hidden card-hover-lift border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] bg-[#100f0d] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
+            className="relative text-center glass-card rounded-xl p-6 sm:p-10 md:p-14 overflow-hidden card-hover-lift border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] bg-[#100f0d]"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4">
