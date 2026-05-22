@@ -310,7 +310,6 @@ export default function MethodologyPage() {
         title="Notre méthode"
         subtitle="Une méthode claire pour des structures complexes"
       />
-
       {/* Process Steps — Visual timeline with pattern-diagonal */}
       <section className="py-16 sm:py-24 relative">
         <div className="absolute inset-0 pattern-diagonal pointer-events-none" />
@@ -327,14 +326,10 @@ export default function MethodologyPage() {
           </RevealOnScroll>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* ===== INTERACTIVE HORIZONTAL TIMELINE ===== */}
       <InteractiveTimeline />
-
       <LuxurySectionDivider />
-
       {/* ===== ENGAGEMENT SECTION ===== */}
       <section className="py-20 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -367,7 +362,7 @@ export default function MethodologyPage() {
                 { title: '24 mois minimum', desc: 'Un engagement de long terme pour assurer la pérennité de votre structure.' },
                 { title: 'Transparence totale', desc: 'Reporting régulier et communication claire à chaque étape.' },
               ].map((item) => (
-                <div key={item.title} className="glass-card rounded-sm p-5 transition-all duration-300">
+                <div key={item.title} className="glass-card rounded-sm p-5 transition-all duration-300 bg-[#000000bf] border-t-[3px] border-r-[3px] border-b-[3px] border-l-[3px] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a]">
                   <div className="flex gap-3">
                     <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <div className="w-2 h-2 rounded-full bg-gold" />
@@ -399,9 +394,7 @@ export default function MethodologyPage() {
           </motion.div>
         </div>
       </section>
-
       <LuxurySectionDivider />
-
       {/* CTA Section */}
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -410,7 +403,7 @@ export default function MethodologyPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="text-center glass-card card-hover-lift rounded-sm p-10 sm:p-14 relative overflow-hidden"
+            className="text-center glass-card card-hover-lift rounded-sm p-10 sm:p-14 relative overflow-hidden bg-[#000000bf] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
           >
             {/* Decorative circles */}
             <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full border border-gold/10" />
