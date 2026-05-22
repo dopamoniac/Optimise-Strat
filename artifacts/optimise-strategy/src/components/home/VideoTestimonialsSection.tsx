@@ -124,9 +124,8 @@ function VideoTestimonialCard({
           {testimonial.duration}
         </div>
       </div>
-
       {/* Content below thumbnail */}
-      <div className="flex flex-1 flex-col p-5 md:p-6">
+      <div className="flex flex-1 flex-col p-5 md:p-6 bg-[#1f1e1d] border-t-[#c7a354] border-r-[#c7a354] border-b-[#c7a354] border-l-[#c7a354] border-t-[1px] border-r-[1px] border-b-[1px] border-l-[1px] rounded-tl-[8px] rounded-tr-[8px] rounded-br-[8px] rounded-bl-[8px]">
         {/* Client name — serif */}
         <h3 className="font-serif text-lg font-semibold text-foreground">
           {testimonial.name}
