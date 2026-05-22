@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "OPTIMISE Strategy"
+version = "1.0.0"
+id = "artifacts/optimise-strategy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21980
+
+[services.development]
+run = "pnpm --filter @workspace/optimise-strategy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/optimise-strategy", "run", "build" ]
+publicDir = "artifacts/optimise-strategy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21980"
+BASE_PATH = "/"

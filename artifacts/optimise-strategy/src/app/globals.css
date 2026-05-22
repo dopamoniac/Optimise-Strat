@@ -1,0 +1,1870 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-muted: var(--gold-muted);
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --color-graphite: var(--graphite);
+  --color-deep-black: var(--deep-black);
+  --color-beige: var(--beige);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #F8F6F1;
+  --foreground: #0B0B0B;
+  --card: #FFFFFF;
+  --card-foreground: #0B0B0B;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B0B0B;
+  --primary: #0B0B0B;
+  --primary-foreground: #F8F6F1;
+  --secondary: #F0EDE6;
+  --secondary-foreground: #0B0B0B;
+  --muted: #F0EDE6;
+  --muted-foreground: #6B6B6B;
+  --accent: #E9E1D2;
+  --accent-foreground: #0B0B0B;
+  --destructive: #DC2626;
+  --border: #E0DCD4;
+  --input: #E0DCD4;
+  --ring: #B5892E;
+  --chart-1: #B5892E;
+  --chart-2: #D6B76A;
+  --chart-3: #2A2A2A;
+  --chart-4: #E9E1D2;
+  --chart-5: #171717;
+
+  /* Luxury brand colors */
+  --gold: #B5892E;
+  --gold-light: #D6B76A;
+  --gold-muted: #E9E1D2;
+  --ivory: #F8F6F1;
+  --charcoal: #171717;
+  --graphite: #2A2A2A;
+  --deep-black: #0B0B0B;
+  --beige: #E9E1D2;
+
+  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Inter', 'Manrope', system-ui, sans-serif;
+
+  --sidebar: #F8F6F1;
+  --sidebar-foreground: #0B0B0B;
+  --sidebar-primary: #B5892E;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0EDE6;
+  --sidebar-accent-foreground: #0B0B0B;
+  --sidebar-border: #E0DCD4;
+  --sidebar-ring: #B5892E;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F6F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #B5892E40;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B5892E80;
+}
+
+/* Gold gradient text utility */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #B5892E, #D6B76A, #B5892E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Luxury selection */
+::selection {
+  background: #B5892E30;
+  color: #0B0B0B;
+}
+
+/* Subtle gold line animation */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #B5892E, #D6B76A, #B5892E, #D6B76A, #B5892E);
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Gold ring animation */
+@keyframes gold-ring-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes gold-ring-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* Premium focus styles */
+*:focus-visible {
+  outline: 2px solid #B5892E;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.page-transition-exit {
+  opacity: 1;
+}
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Premium card hover glow */
+.card-gold-glow {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.card-gold-glow:hover {
+  box-shadow: 0 0 30px rgba(181, 137, 46, 0.15), 0 0 60px rgba(181, 137, 46, 0.05);
+  border-color: rgba(181, 137, 46, 0.3);
+}
+
+/* Editorial divider */
+.editorial-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.editorial-divider::before,
+.editorial-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #B5892E, transparent);
+}
+
+/* Luxury input focus */
+input:focus, textarea:focus, select:focus {
+  border-color: #B5892E !important;
+  box-shadow: 0 0 0 3px rgba(181, 137, 46, 0.1) !important;
+}
+
+/* Premium button sweep effect */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 100%
+  );
+  transform: rotate(30deg) translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.btn-sweep:hover::after {
+  transform: rotate(30deg) translateX(100%);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle pulsing glow for emphasis */
+@keyframes subtle-pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(181, 137, 46, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(181, 137, 46, 0); }
+}
+.subtle-pulse-gold {
+  animation: subtle-pulse-gold 3s ease-in-out infinite;
+}
+
+/* Animated underline on hover */
+.animated-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A);
+  transition: width 0.4s ease;
+}
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* Trust module accent line grow */
+.trust-accent-line {
+  transition: width 0.5s ease;
+  width: 60%;
+}
+.group:hover .trust-accent-line {
+  width: 100%;
+}
+
+/* Expandable section animation */
+.expand-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.expand-content.expanded {
+  grid-template-rows: 1fr;
+}
+.expand-content > div {
+  overflow: hidden;
+}
+
+/* Premium glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(181, 137, 46, 0.1);
+}
+
+.glass-card-dark {
+  background: rgba(23, 23, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(181, 137, 46, 0.15);
+}
+
+/* Premium text shadow */
+.text-shadow-gold {
+  text-shadow: 0 2px 10px rgba(181, 137, 46, 0.15);
+}
+
+/* Gold gradient border animation */
+@keyframes border-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.gold-border-animated {
+  border-image: linear-gradient(90deg, #B5892E, #D6B76A, #B5892E) 1;
+  background-size: 200% 100%;
+  animation: border-shimmer 3s linear infinite;
+}
+
+/* Premium image overlay */
+.image-overlay-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(11, 11, 11, 0.3), rgba(181, 137, 46, 0.1));
+  pointer-events: none;
+}
+
+/* Elegant scroll indicator */
+@keyframes scroll-hint {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(8px); }
+}
+
+.scroll-hint {
+  animation: scroll-hint 2s ease-in-out infinite;
+}
+
+/* Premium underline decoration */
+.underline-gold {
+  position: relative;
+}
+.underline-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #B5892E, transparent);
+}
+
+/* Premium focus ring for inputs (focus-visible specificity) */
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(181, 137, 46, 0.2), 0 0 0 4px rgba(181, 137, 46, 0.05);
+  animation: border-draw 0.4s ease forwards;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Advanced Styling Improvements (Task 6-c)
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Premium 3D card tilt */
+.premium-card-tilt {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.premium-card-tilt:hover {
+  transform: translateY(-4px) rotateX(1deg) rotateY(-1deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 30px rgba(181, 137, 46, 0.1);
+}
+
+/* 3. Navigation link hover effect — gold underline slides in from center */
+.nav-link-hover {
+  position: relative;
+}
+.nav-link-hover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-50%);
+}
+.nav-link-hover:hover::after {
+  width: 80%;
+}
+
+/* 4. Luxury section divider with diamond */
+.luxury-section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 2rem;
+}
+.luxury-section-divider::before,
+.luxury-section-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(181, 137, 46, 0.3), transparent);
+}
+.luxury-section-divider .diamond {
+  width: 6px;
+  height: 6px;
+  background: #B5892E;
+  transform: rotate(45deg);
+  opacity: 0.5;
+}
+
+/* 5. Animated gradient text on hover */
+.gradient-text-hover {
+  background: linear-gradient(135deg, #0B0B0B, #0B0B0B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.5s ease;
+}
+.gradient-text-hover:hover {
+  background: linear-gradient(135deg, #B5892E, #D6B76A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 6. Mobile-specific premium styles */
+@media (max-width: 640px) {
+  .mobile-enhanced-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* 7. Premium animated border on focus */
+@keyframes border-draw {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* 8. Button ripple effect */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+.btn-ripple:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* 9. Gold particle float animation */
+@keyframes gold-float-up {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.gold-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #B5892E;
+  animation: gold-float-up linear infinite;
+  pointer-events: none;
+}
+
+/* Reduced motion: disable particle animations */
+@media (prefers-reduced-motion: reduce) {
+  .gold-particle {
+    animation: none;
+    opacity: 0.1;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────
+   Dark Mode
+   ─────────────────────────────────────────────────────────── */
+.dark {
+  --background: #0B0B0B;
+  --foreground: #F8F6F1;
+  --card: #1A1A1A;
+  --card-foreground: #F8F6F1;
+  --popover: #1A1A1A;
+  --popover-foreground: #F8F6F1;
+  --primary: #F8F6F1;
+  --primary-foreground: #0B0B0B;
+  --secondary: #2A2A2A;
+  --secondary-foreground: #F8F6F1;
+  --muted: #2A2A2A;
+  --muted-foreground: #A0A0A0;
+  --accent: #2A2A2A;
+  --accent-foreground: #F8F6F1;
+  --destructive: #EF4444;
+  --border: #333333;
+  --input: #333333;
+  --ring: #D6B76A;
+  --chart-1: #D6B76A;
+  --chart-2: #E9C878;
+  --chart-3: #F8F6F1;
+  --chart-4: #2A2A2A;
+  --chart-5: #171717;
+
+  /* Luxury brand colors - dark mode */
+  --gold: #D6B76A;
+  --gold-light: #E9C878;
+  --gold-muted: #3D3424;
+  --ivory: #1A1A1A;
+  --charcoal: #F8F6F1;
+  --graphite: #E0DCD4;
+  --deep-black: #F8F6F1;
+  --beige: #2A2A2A;
+
+  --sidebar: #111111;
+  --sidebar-foreground: #F8F6F1;
+  --sidebar-primary: #D6B76A;
+  --sidebar-primary-foreground: #0B0B0B;
+  --sidebar-accent: #1A1A1A;
+  --sidebar-accent-foreground: #F8F6F1;
+  --sidebar-border: #333333;
+  --sidebar-ring: #D6B76A;
+}
+
+/* Dark mode scrollbar overrides */
+.dark ::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #D6B76A30;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #D6B76A60;
+}
+
+/* Dark mode selection */
+.dark ::selection {
+  background: #D6B76A30;
+  color: #F8F6F1;
+}
+
+/* Dark mode focus styles */
+.dark *:focus-visible {
+  outline: 2px solid #D6B76A;
+}
+
+/* Dark mode input focus */
+.dark input:focus, .dark textarea:focus, .dark select:focus {
+  border-color: #D6B76A !important;
+  box-shadow: 0 0 0 3px rgba(214, 183, 106, 0.15) !important;
+}
+
+/* Dark mode card glow */
+.dark .card-gold-glow:hover {
+  box-shadow: 0 0 30px rgba(214, 183, 106, 0.1), 0 0 60px rgba(214, 183, 106, 0.03);
+  border-color: rgba(214, 183, 106, 0.25);
+}
+
+/* ═══════════════════════════════════════════════════════
+   Advanced Styling Improvements — Round 7
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Premium card luxury — multi-layer shadow + gold border */
+.card-luxury {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(181, 137, 46, 0.08);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.card-luxury:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.08), 0 0 20px rgba(181, 137, 46, 0.06);
+  border-color: rgba(181, 137, 46, 0.2);
+}
+
+/* Dark mode card-luxury */
+.dark .card-luxury {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(214, 183, 106, 0.08);
+}
+.dark .card-luxury:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15), 0 16px 40px rgba(0, 0, 0, 0.12), 0 0 20px rgba(214, 183, 106, 0.04);
+  border-color: rgba(214, 183, 106, 0.15);
+}
+
+/* 3. Premium typography utilities */
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+.font-display {
+  font-family: var(--font-heading);
+  font-display: swap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 4. Animated gradient backgrounds */
+.bg-gradient-subtle {
+  background: linear-gradient(135deg, #F8F6F1 0%, #F5F2EB 50%, #F8F6F1 100%);
+}
+.bg-gradient-dark {
+  background: linear-gradient(160deg, #171717 0%, #1A1A1A 40%, #1E1E1E 100%);
+}
+.bg-gradient-gold-subtle {
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.03) 0%, rgba(181, 137, 46, 0.06) 50%, rgba(181, 137, 46, 0.03) 100%);
+}
+
+/* 5. Premium form input styling */
+.input-luxury {
+  border: 1px solid rgba(181, 137, 46, 0.15) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-radius: 4px;
+  padding: 12px 16px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input-luxury:hover {
+  border-color: rgba(181, 137, 46, 0.3) !important;
+}
+.input-luxury:focus,
+.input-luxury:focus-visible {
+  border-color: #B5892E !important;
+  box-shadow: 0 0 0 3px rgba(181, 137, 46, 0.1), 0 1px 4px rgba(181, 137, 46, 0.08) !important;
+  outline: none;
+  background: rgba(255, 255, 255, 1) !important;
+}
+.input-luxury::placeholder {
+  color: rgba(107, 107, 107, 0.5);
+}
+/* Dark mode input-luxury */
+.dark .input-luxury {
+  background: rgba(26, 26, 26, 0.8) !important;
+  border-color: rgba(214, 183, 106, 0.15) !important;
+}
+.dark .input-luxury:hover {
+  border-color: rgba(214, 183, 106, 0.3) !important;
+}
+.dark .input-luxury:focus,
+.dark .input-luxury:focus-visible {
+  border-color: #D6B76A !important;
+  box-shadow: 0 0 0 3px rgba(214, 183, 106, 0.1), 0 1px 4px rgba(214, 183, 106, 0.08) !important;
+  background: rgba(26, 26, 26, 1) !important;
+}
+
+/* 6. Gold underline link — slides in from left on hover */
+.link-gold {
+  position: relative;
+  display: inline;
+}
+.link-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #B5892E;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-gold:hover::after {
+  width: 100%;
+}
+.dark .link-gold::after {
+  background: #D6B76A;
+}
+
+/* 7. Subtle noise texture for dark sections */
+.noise-dark {
+  position: relative;
+}
+.noise-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise-dark'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise-dark)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 10. Icon hover bounce micro-interaction */
+.icon-hover-bounce:hover svg,
+.icon-hover-bounce:hover .lucide {
+  animation: icon-bounce 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-3px); }
+  60% { transform: translateY(-1px); }
+}
+
+/* Logo gold circle spin on hover */
+@keyframes logo-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.logo-hover-effect:hover .logo-gold-circle {
+  animation: logo-spin 2s linear infinite;
+  transform-origin: center center;
+}
+.logo-hover-effect {
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.logo-hover-effect:hover {
+  filter: drop-shadow(0 0 8px rgba(181, 137, 46, 0.3));
+  transform: scale(1.02);
+}
+
+/* ═══════════════════════════════════════════════════════
+   Session 3 — Advanced Styling & Micro-interactions
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Premium dark mode mega menu */
+.dark .mega-menu-dropdown {
+  background: #1A1A1A;
+  border-color: rgba(214, 183, 106, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 1px rgba(214, 183, 106, 0.1);
+}
+.dark .mega-menu-dropdown:hover {
+  background: rgba(214, 183, 106, 0.03);
+}
+
+/* 2. Smooth custom scrollbar (Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(181, 137, 46, 0.25) transparent;
+}
+
+/* 3. Enhanced gold hover card — lifted with soft glow */
+.card-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 24px rgba(181, 137, 46, 0.08);
+}
+.dark .card-hover-lift:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 24px rgba(214, 183, 106, 0.06);
+}
+
+/* 4. Gold glow button — subtle gold aura on hover */
+.btn-gold-glow {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-gold-glow:hover {
+  box-shadow: 0 0 20px rgba(181, 137, 46, 0.3), 0 4px 12px rgba(181, 137, 46, 0.15);
+  transform: translateY(-1px);
+}
+.btn-gold-glow:active {
+  transform: translateY(0);
+  box-shadow: 0 0 10px rgba(181, 137, 46, 0.2);
+}
+
+/* 5. Elegant text reveal animation */
+@keyframes text-reveal {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.text-reveal {
+  animation: text-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 6. Premium badge / tag styling */
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.1), rgba(214, 183, 106, 0.15));
+  color: #B5892E;
+  border: 1px solid rgba(181, 137, 46, 0.2);
+  transition: all 0.3s ease;
+}
+.badge-gold:hover {
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.15), rgba(214, 183, 106, 0.25));
+  border-color: rgba(181, 137, 46, 0.35);
+}
+.dark .badge-gold {
+  background: linear-gradient(135deg, rgba(214, 183, 106, 0.1), rgba(214, 183, 106, 0.15));
+  color: #D6B76A;
+  border-color: rgba(214, 183, 106, 0.2);
+}
+
+/* 7. Gold pulse dot for live indicators */
+@keyframes gold-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+.gold-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B5892E;
+  animation: gold-pulse-dot 2s ease-in-out infinite;
+}
+
+/* 8. Smooth gradient border using pseudo-element */
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(181, 137, 46, 0.3), transparent, rgba(181, 137, 46, 0.15));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 9. Premium table/list styling for dark mode */
+.dark .table-luxury tr {
+  border-bottom-color: rgba(214, 183, 106, 0.06);
+}
+.dark .table-luxury tr:hover {
+  background: rgba(214, 183, 106, 0.03);
+}
+
+/* 10. Elegant fade-in-up stagger for lists */
+.stagger-fade-in > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: stagger-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes stagger-item-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-fade-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-fade-in > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-fade-in > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-fade-in > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-fade-in > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-fade-in > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-fade-in > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-fade-in > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* 11. Gold gradient animated background for special sections */
+@keyframes gold-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.bg-gold-gradient-animated {
+  background: linear-gradient(270deg, rgba(181, 137, 46, 0.03), rgba(214, 183, 106, 0.08), rgba(181, 137, 46, 0.03), rgba(214, 183, 106, 0.05));
+  background-size: 300% 300%;
+  animation: gold-gradient-shift 8s ease infinite;
+}
+
+/* 12. Premium select dropdown styling */
+select.input-luxury {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B5892E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+.dark select.input-luxury {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D6B76A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* 13. Smooth counter animation for numbers */
+@keyframes counter-glow {
+  0%, 100% { text-shadow: 0 0 8px rgba(181, 137, 46, 0.1); }
+  50% { text-shadow: 0 0 16px rgba(181, 137, 46, 0.25); }
+}
+.counter-glow {
+  animation: counter-glow 3s ease-in-out infinite;
+}
+
+/* 14. Premium tooltip */
+.tooltip-gold {
+  position: relative;
+}
+.tooltip-gold::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.375rem 0.75rem;
+  background: #171717;
+  color: #F8F6F1;
+  font-size: 0.7rem;
+  font-weight: 400;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 100;
+  border: 1px solid rgba(181, 137, 46, 0.15);
+}
+.tooltip-gold:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 15. Enhanced dark mode mobile panel */
+.dark .mobile-panel {
+  background: linear-gradient(180deg, #1A1A1A 0%, #111111 100%);
+  border-color: rgba(214, 183, 106, 0.1);
+}
+
+/* 16. Premium skeleton loading animation */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-luxury {
+  background: linear-gradient(90deg, #F0EDE6 25%, #F8F6F1 50%, #F0EDE6 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+.dark .skeleton-luxury {
+  background: linear-gradient(90deg, #2A2A2A 25%, #333333 50%, #2A2A2A 75%);
+  background-size: 200% 100%;
+}
+
+/* 17. Subtle border glow animation */
+@keyframes border-glow-pulse {
+  0%, 100% { border-color: rgba(181, 137, 46, 0.1); }
+  50% { border-color: rgba(181, 137, 46, 0.3); }
+}
+.border-glow-pulse {
+  animation: border-glow-pulse 3s ease-in-out infinite;
+}
+
+/* 18. Elegant scale-down on click for interactive elements */
+.click-scale {
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.click-scale:active {
+  transform: scale(0.97);
+}
+
+/* 19. Premium focus-within for form groups */
+.form-group-focus-within:focus-within {
+  border-color: rgba(181, 137, 46, 0.25);
+  box-shadow: 0 0 0 3px rgba(181, 137, 46, 0.05);
+}
+.dark .form-group-focus-within:focus-within {
+  border-color: rgba(214, 183, 106, 0.25);
+  box-shadow: 0 0 0 3px rgba(214, 183, 106, 0.05);
+}
+
+/* 20. Reduced motion: disable all custom animations */
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer,
+  .gold-particle,
+  .subtle-pulse-gold,
+  .gold-pulse-dot,
+  .counter-glow,
+  .border-glow-pulse,
+  .bg-gold-gradient-animated,
+  .text-reveal,
+  .skeleton-luxury,
+  .scroll-logos-infinite,
+  .step-connector-dot {
+    animation: none !important;
+  }
+  .card-hover-lift:hover,
+  .card-gold-glow:hover,
+  .card-luxury:hover,
+  .premium-card-tilt:hover,
+  .btn-gold-glow:hover {
+    transform: none !important;
+  }
+  .stagger-fade-in > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Session 4 — Additional Polish & Micro-interactions
+   ═══════════════════════════════════════════════════════ */
+
+/* 21. Premium section entrance animation with gold flash */
+@keyframes section-flash {
+  0% { opacity: 0; filter: brightness(1.2); }
+  30% { opacity: 0.5; filter: brightness(1.05); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+.section-entrance {
+  animation: section-flash 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 22. Gold text shadow for hero and key headings */
+.text-shadow-gold-strong {
+  text-shadow:
+    0 1px 2px rgba(181, 137, 46, 0.15),
+    0 4px 8px rgba(181, 137, 46, 0.08),
+    0 8px 20px rgba(181, 137, 46, 0.04);
+}
+
+/* 23. Premium horizontal rule with centered diamond */
+.hr-gold-diamond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(181, 137, 46, 0.25), transparent);
+}
+.hr-gold-diamond::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: rgba(181, 137, 46, 0.4);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* 24. Animated border-radius reveal for cards */
+@keyframes border-radius-reveal {
+  0% { border-radius: 50%; }
+  100% { border-radius: var(--radius); }
+}
+.card-border-reveal {
+  animation: border-radius-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 25. Soft gold inner shadow for elevated elements */
+.shadow-inner-gold {
+  box-shadow: inset 0 1px 0 0 rgba(181, 137, 46, 0.08),
+              inset 0 -1px 0 0 rgba(181, 137, 46, 0.04);
+}
+
+/* 26. Enhanced card with glass effect on hover */
+.card-glass-hover {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-glass-hover:hover {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(181, 137, 46, 0.2);
+}
+.dark .card-glass-hover:hover {
+  background: rgba(26, 26, 26, 0.85);
+  border-color: rgba(214, 183, 106, 0.15);
+}
+
+/* 27. Smooth scroll-behavior globally */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* 28. Animated counter number highlight */
+.number-highlight {
+  position: relative;
+  display: inline-block;
+}
+.number-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #B5892E, transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.number-highlight:hover::after,
+.group:hover .number-highlight::after {
+  transform: scaleX(1);
+}
+
+/* 29. Premium step connector with pulsing dot */
+@keyframes step-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(181, 137, 46, 0.3); }
+  50% { box-shadow: 0 0 0 4px rgba(181, 137, 46, 0); }
+}
+.step-connector-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B5892E;
+  box-shadow: 0 0 0 0 rgba(181, 137, 46, 0.3);
+  animation: step-dot-pulse 2s ease-in-out infinite;
+}
+
+/* 30. Gold bottom fade for sections */
+.fade-bottom-gold::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, rgba(248, 246, 241, 0.8), transparent);
+  pointer-events: none;
+}
+.dark .fade-bottom-gold::after {
+  background: linear-gradient(to top, rgba(11, 11, 11, 0.8), transparent);
+}
+
+/* 31. Gold top fade for sections */
+.fade-top-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(248, 246, 241, 0.8), transparent);
+  pointer-events: none;
+}
+.dark .fade-top-gold::before {
+  background: linear-gradient(to bottom, rgba(11, 11, 11, 0.8), transparent);
+}
+
+/* 32. Elegant underline link with gold gradient */
+.link-underline-gold {
+  position: relative;
+  display: inline;
+  text-decoration: none;
+}
+.link-underline-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A, #B5892E);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline-gold:hover::after {
+  width: 100%;
+}
+
+/* 33. Section background patterns */
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(181, 137, 46, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pattern-grid {
+  background-image:
+    linear-gradient(rgba(181, 137, 46, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(181, 137, 46, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(181, 137, 46, 0.02) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* 34. Premium tag/chip for service labels */
+.tag-luxury {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(181, 137, 46, 0.08);
+  color: #B5892E;
+  border: 1px solid rgba(181, 137, 46, 0.12);
+  transition: all 0.2s ease;
+}
+.tag-luxury:hover {
+  background: rgba(181, 137, 46, 0.15);
+  border-color: rgba(181, 137, 46, 0.25);
+}
+
+/* 35. Animated shine sweep for section titles */
+@keyframes title-shine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+.title-shine {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.title-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: none;
+  animation: title-shine 4s ease-in-out 2s 1;
+}
+
+/* 36. Interactive card press effect */
+.card-press:active {
+  transform: scale(0.985) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Session 5 — Premium Polish & Refined Details
+   ═══════════════════════════════════════════════════════ */
+
+/* 37. Luxury reveal animation for sections */
+@keyframes luxury-reveal {
+  0% { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.luxury-reveal {
+  animation: luxury-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 38. Premium gold border card with animated gradient */
+.card-gold-border {
+  position: relative;
+  border: none;
+  background: white;
+}
+.card-gold-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(181,137,46,0.3), rgba(214,183,106,0.1), rgba(181,137,46,0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.card-gold-border:hover::before {
+  background: linear-gradient(135deg, rgba(181,137,46,0.5), rgba(214,183,106,0.2), rgba(181,137,46,0.4));
+}
+.dark .card-gold-border {
+  background: #1A1A1A;
+}
+.dark .card-gold-border::before {
+  background: linear-gradient(135deg, rgba(214,183,106,0.25), rgba(214,183,106,0.08), rgba(214,183,106,0.15));
+}
+.dark .card-gold-border:hover::before {
+  background: linear-gradient(135deg, rgba(214,183,106,0.4), rgba(214,183,106,0.15), rgba(214,183,106,0.3));
+}
+
+/* 39. Soft ambient glow behind headings */
+.heading-glow {
+  position: relative;
+  display: inline-block;
+}
+.heading-glow::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(181,137,46,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 40. Premium table header styling */
+.table-header-gold {
+  background: linear-gradient(135deg, rgba(181,137,46,0.06), rgba(214,183,106,0.03));
+  border-bottom: 2px solid rgba(181,137,46,0.15);
+}
+.dark .table-header-gold {
+  background: linear-gradient(135deg, rgba(214,183,106,0.08), rgba(214,183,106,0.03));
+  border-bottom-color: rgba(214,183,106,0.15);
+}
+
+/* 41. Animated accent bar for cards */
+.accent-bar-animated {
+  position: relative;
+  overflow: hidden;
+}
+.accent-bar-animated::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #B5892E, #D6B76A, #B5892E);
+  background-size: 100% 200%;
+  animation: accent-bar-flow 4s ease-in-out infinite;
+}
+@keyframes accent-bar-flow {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+}
+
+/* 42. Subtle text gradient for muted headings */
+.text-muted-gradient {
+  background: linear-gradient(135deg, rgba(107,107,107,1), rgba(107,107,107,0.6));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .text-muted-gradient {
+  background: linear-gradient(135deg, rgba(160,160,160,1), rgba(160,160,160,0.7));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 43. Premium image container with gold corner accents */
+.image-container-gold {
+  position: relative;
+}
+.image-container-gold::before,
+.image-container-gold::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(181,137,46,0.3);
+  z-index: 2;
+  pointer-events: none;
+}
+.image-container-gold::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.image-container-gold::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* 44. Elegant number list styling */
+.list-numbered-luxury {
+  counter-reset: luxury-counter;
+}
+.list-numbered-luxury > li {
+  counter-increment: luxury-counter;
+  position: relative;
+  padding-left: 2rem;
+}
+.list-numbered-luxury > li::before {
+  content: counter(luxury-counter, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(181,137,46,0.4);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Task 5c — Process Steps & Client Logos
+   ═══════════════════════════════════════════════════════ */
+
+/* 37. Animated accent bar for mobile step cards */
+@keyframes accent-bar-grow {
+  0% { height: 0%; }
+  100% { height: 100%; }
+}
+.accent-bar-animated {
+  position: relative;
+}
+.accent-bar-animated::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #B5892E, #D6B76A);
+  border-radius: 2px;
+  animation: accent-bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 38. Infinite scroll animation for client logos */
+@keyframes scroll-logos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.scroll-logos-infinite {
+  animation: scroll-logos 30s linear infinite;
+}
+.scroll-logos-infinite:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-logos-infinite {
+    animation: none;
+  }
+}
+
+/* 39. Gold connecting line grow animation for timeline */
+@keyframes line-grow-left-to-right {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.timeline-line-animated {
+  transform-origin: left center;
+  animation: line-grow-left-to-right 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-line-animated,
+  .accent-bar-animated::before {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Session 6 — New Micro-interactions & Polish
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Magnetic button effect — subtle scale + glow on proximity (CSS-only) */
+.btn-magnetic {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-magnetic:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(181, 137, 46, 0.2), 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+/* 2. Shimmer text animation for key headings */
+@keyframes text-shimmer-gold {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer-gold {
+  background: linear-gradient(90deg, #B5892E 0%, #D6B76A 25%, #F0DCA0 50%, #D6B76A 75%, #B5892E 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer-gold 4s linear infinite;
+}
+
+/* 3. Elegant card with inner gold line accent */
+.card-inner-accent {
+  position: relative;
+}
+.card-inner-accent::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, #B5892E, transparent);
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card-inner-accent:hover::after {
+  opacity: 1;
+}
+.dark .card-inner-accent::after {
+  background: linear-gradient(to bottom, transparent, #D6B76A, transparent);
+}
+
+/* 4. Premium hover underline with sliding gradient */
+.hover-slide-underline {
+  position: relative;
+  display: inline;
+}
+.hover-slide-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #B5892E, #D6B76A);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-slide-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* 5. Subtle grain/noise for premium feel on sections */
+.grain-subtle {
+  position: relative;
+}
+.grain-subtle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 6. Float animation for decorative elements */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-gentle {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+.float-gentle-delayed {
+  animation: gentle-float 4s ease-in-out 1s infinite;
+}
+.float-gentle-slow {
+  animation: gentle-float 6s ease-in-out 2s infinite;
+}
+
+/* 7. Premium focus-within group styling */
+.focus-ring-gold:focus-within {
+  border-color: rgba(181, 137, 46, 0.4);
+  box-shadow: 0 0 0 4px rgba(181, 137, 46, 0.06);
+}
+.dark .focus-ring-gold:focus-within {
+  border-color: rgba(214, 183, 106, 0.4);
+  box-shadow: 0 0 0 4px rgba(214, 183, 106, 0.06);
+}
+
+/* 8. Animated gradient border using conic-gradient */
+.border-conic-gold {
+  position: relative;
+  border: none;
+}
+.border-conic-gold::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, transparent, rgba(181,137,46,0.3), transparent, rgba(214,183,106,0.2), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: conic-rotate 8s linear infinite;
+}
+@keyframes conic-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* 9. Elegant hover shadow lift for list items */
+.list-hover-lift {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.list-hover-lift:hover {
+  background: rgba(181, 137, 46, 0.03);
+  padding-left: 1rem;
+  box-shadow: -3px 0 0 0 #B5892E;
+}
+.dark .list-hover-lift:hover {
+  background: rgba(214, 183, 106, 0.05);
+  box-shadow: -3px 0 0 0 #D6B76A;
+}
+
+/* 10. Reduced motion overrides for new animations */
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer-gold,
+  .float-gentle,
+  .float-gentle-delayed,
+  .float-gentle-slow,
+  .border-conic-gold::before {
+    animation: none !important;
+  }
+  .btn-magnetic:hover,
+  .btn-magnetic:active {
+    transform: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Session 5 Enhancement — Styling Improvements & New Features
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Glass-morphism navigation effect on scroll */
+.nav-scrolled {
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-bottom: 1px solid rgba(181, 137, 46, 0.12);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(181, 137, 46, 0.03);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .nav-scrolled {
+  background: rgba(11, 11, 11, 0.82) !important;
+  border-bottom-color: rgba(214, 183, 106, 0.1);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(214, 183, 106, 0.03);
+}
+
+/* 2. Animated gold corner SVG accent for cards */
+.card-corner-accent {
+  position: relative;
+  overflow: hidden;
+}
+.card-corner-accent .corner-tl,
+.card-corner-accent .corner-tr,
+.card-corner-accent .corner-bl,
+.card-corner-accent .corner-br {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-corner-accent .corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #B5892E;
+  border-left: 2px solid #B5892E;
+  border-radius: 2px 0 0 0;
+}
+.card-corner-accent .corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid #B5892E;
+  border-right: 2px solid #B5892E;
+  border-radius: 0 2px 0 0;
+}
+.card-corner-accent .corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid #B5892E;
+  border-left: 2px solid #B5892E;
+  border-radius: 0 0 0 2px;
+}
+.card-corner-accent .corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #B5892E;
+  border-right: 2px solid #B5892E;
+  border-radius: 0 0 2px 0;
+}
+.card-corner-accent.in-view .corner-tl {
+  opacity: 1;
+  animation: corner-draw-tl 0.5s 0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card-corner-accent.in-view .corner-tr {
+  opacity: 1;
+  animation: corner-draw-tr 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card-corner-accent.in-view .corner-bl {
+  opacity: 1;
+  animation: corner-draw-bl 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card-corner-accent.in-view .corner-br {
+  opacity: 1;
+  animation: corner-draw-br 0.5s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.dark .card-corner-accent .corner-tl,
+.dark .card-corner-accent .corner-tr,
+.dark .card-corner-accent .corner-bl,
+.dark .card-corner-accent .corner-br {
+  border-color: #D6B76A;
+}
+@keyframes corner-draw-tl {
+  0% { opacity: 0; clip-path: inset(0 100% 100% 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes corner-draw-tr {
+  0% { opacity: 0; clip-path: inset(0 0 100% 100%); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes corner-draw-bl {
+  0% { opacity: 0; clip-path: inset(100% 100% 0 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes corner-draw-br {
+  0% { opacity: 0; clip-path: inset(100% 0 0 100%); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* 3. Enhanced gold border glow on form input focus */
+.input-gold-focus {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input-gold-focus:focus-within {
+  box-shadow: 0 0 0 2px rgba(181, 137, 46, 0.2), 0 0 0 4px rgba(181, 137, 46, 0.05);
+}
+.input-gold-focus input,
+.input-gold-focus textarea {
+  border-color: rgba(181, 137, 46, 0.2) !important;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.input-gold-focus input:focus,
+.input-gold-focus textarea:focus {
+  border-color: #B5892E !important;
+  box-shadow:
+    0 0 0 3px rgba(181, 137, 46, 0.1),
+    0 0 16px rgba(181, 137, 46, 0.12),
+    0 0 32px rgba(181, 137, 46, 0.06) !important;
+  outline: none;
+}
+.dark .input-gold-focus:focus-within {
+  box-shadow: 0 0 0 2px rgba(214, 183, 106, 0.2), 0 0 0 4px rgba(214, 183, 106, 0.05);
+}
+.dark .input-gold-focus input,
+.dark .input-gold-focus textarea {
+  border-color: rgba(214, 183, 106, 0.2) !important;
+}
+.dark .input-gold-focus input:focus,
+.dark .input-gold-focus textarea:focus {
+  border-color: #D6B76A !important;
+  box-shadow:
+    0 0 0 3px rgba(214, 183, 106, 0.1),
+    0 0 16px rgba(214, 183, 106, 0.12),
+    0 0 32px rgba(214, 183, 106, 0.06) !important;
+}
+
+/* 4. Subtle bounce animation for stat numbers */
+@keyframes stat-bounce-in {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08); }
+  50% { transform: scale(0.97); }
+  70% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.stat-bounce {
+  animation: stat-bounce-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 5. Social link gold glow on hover */
+.social-link-gold-glow {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-link-gold-glow:hover {
+  box-shadow: 0 0 16px rgba(214, 183, 106, 0.3), 0 0 32px rgba(214, 183, 106, 0.1);
+  border-color: rgba(214, 183, 106, 0.5) !important;
+  color: #E9C878 !important;
+  transform: translateY(-2px);
+}
+
+/* 6. Play button pulse ring animation */
+@keyframes play-ring-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+.play-button-pulse {
+  animation: play-ring-pulse 2.5s ease-in-out infinite;
+}
+.play-button-pulse-fast {
+  animation: play-ring-pulse 1.5s ease-in-out infinite;
+}
+
+/* 7. Section progress indicator styles */
+.section-progress-dot {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-progress-dot.active {
+  background: #B5892E;
+  box-shadow: 0 0 8px rgba(181, 137, 46, 0.4);
+  transform: scale(1.3);
+}
+.dark .section-progress-dot.active {
+  background: #D6B76A;
+  box-shadow: 0 0 8px rgba(214, 183, 106, 0.4);
+}
+
+/* 8. Reduced motion overrides for Session 5 Enhancement */
+@media (prefers-reduced-motion: reduce) {
+  .card-corner-accent .corner-tl,
+  .card-corner-accent .corner-tr,
+  .card-corner-accent .corner-bl,
+  .card-corner-accent .corner-br {
+    animation: none !important;
+    opacity: 0.5 !important;
+  }
+  .stat-bounce {
+    animation: none !important;
+  }
+  .play-button-pulse,
+  .play-button-pulse-fast {
+    animation: none !important;
+  }
+}
