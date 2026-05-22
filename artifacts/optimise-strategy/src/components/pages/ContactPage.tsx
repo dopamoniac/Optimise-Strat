@@ -373,7 +373,6 @@ export default function ContactPage() {
         title="Réserver un audit stratégique"
         subtitle="Prenez rendez-vous avec un consultant pour analyser votre situation"
       />
-
       <section className="py-16 relative">
         <div className="absolute inset-0 pattern-dots pointer-events-none opacity-40" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -391,7 +390,7 @@ export default function ContactPage() {
                 key={item}
                 variants={fadeUp}
                 custom={i}
-                className="glass-card flex items-center gap-3 rounded-lg px-4 py-3"
+                className="glass-card flex items-center gap-3 rounded-lg px-4 py-3 bg-[#0f0f0f] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a]"
               >
                 <div className="w-7 h-7 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
                   <Check className="w-3.5 h-3.5 text-gold" />
@@ -477,7 +476,7 @@ export default function ContactPage() {
               {/* Form */}
           <RevealOnScroll delay={0.1}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="glass-card bg-card/80 border border-border/50 rounded-xl p-6 sm:p-8 min-h-[380px] relative overflow-hidden">
+            <div className="glass-card border border-border/50 rounded-xl p-6 sm:p-8 min-h-[380px] relative overflow-hidden bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a]">
                   <AnimatePresence mode="wait" custom={direction}>
                     {/* Step 1: Identity */}
                     {currentStep === 0 && (
@@ -787,7 +786,7 @@ export default function ContactPage() {
                         key={info.title}
                         variants={fadeUp}
                         custom={i}
-                        className="glass-card card-hover-lift card-luxury group rounded-xl p-5"
+                        className="glass-card card-hover-lift card-luxury group rounded-xl p-5 bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a]"
                       >
                         <div className="flex items-start gap-4">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/[0.08] transition-all duration-300 group-hover:bg-gold/15">
