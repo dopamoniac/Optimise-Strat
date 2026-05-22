@@ -77,8 +77,8 @@ export function Footer() {
               </div>
             </button>
             <p className="font-sans text-sm text-ivory/50 leading-relaxed">
-              Depuis 2004, nous accompagnons entrepreneurs et dirigeants dans l&apos;optimisation
-              légale de leurs structures, en France comme à l&apos;international.
+              Cabinet spécialisé en architectures juridiques, fiscales et patrimoniales
+              pour entrepreneurs ambitieux, en France comme à l&apos;international.
             </p>
 
             {/* Social media links */}
@@ -146,8 +146,8 @@ export function Footer() {
             </h4>
             <ul className="flex flex-col gap-2.5 font-sans text-sm text-ivory/50">
               <li className="hover:text-gold-light transition-colors duration-200">{BRAND.email}</li>
-              <li>{BRAND.phone}</li>
               <li>{BRAND.address}</li>
+              <li>France &amp; International</li>
             </ul>
 
             {/* Newsletter */}

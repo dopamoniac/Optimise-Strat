@@ -1,0 +1,628 @@
+You are now acting as a senior full-stack engineer, elite UI/UX designer, conversion copywriter, SEO architect, and security auditor.
+
+I want you to fully upgrade, refactor, secure, and redesign my website project: OPTIMISE Strategy.
+
+This is not a simple visual retouch. I want a complete professional improvement of the website so it feels like a premium, modern, luxury consulting firm for entrepreneurs, executives, investors, and high-value clients.
+
+PROJECT CONTEXT
+
+Brand name: OPTIMISE Strategy
+
+Positioning:
+OPTIMISE Strategy is a premium consulting and strategy firm specialized in creating, installing, structuring, and optimizing business structures in France and internationally.
+
+The company helps entrepreneurs, freelancers, e-commerce owners, investors, executives, and SMEs build legal, fiscal, banking, and business structures adapted to their real situation.
+
+The website must clearly communicate:
+- Legal and intelligent tax optimization
+- Business structuring in France and internationally
+- Company creation and holding structures
+- Banking support
+- Compliance and accounting coordination
+- Long-term strategic support
+- Premium confidential advisory
+- No generic offshore selling
+- No fake promises
+- No illegal tax evasion language
+- Everything must feel legal, credible, strategic, confidential, and high-end
+
+Target audience:
+- Entrepreneurs
+- Freelancers
+- Infopreneurs
+- E-commerce owners
+- Investors
+- SME directors
+- High-income digital business owners
+- People looking for serious legal structuring and optimization
+
+Desired feeling:
+Premium, luxury, modern, strategic, dark, corporate, confidential, precise, powerful, elegant, trustworthy.
+
+The site must feel closer to:
+- High-end strategy consulting firm
+- Private wealth / legal advisory firm
+- Premium international business structuring firm
+
+Not:
+- Cheap agency
+- Crypto scam
+- Generic SaaS template
+- Fake offshore seller
+- AI-generated random landing page
+
+VERY IMPORTANT GLOBAL OBJECTIVE
+
+Completely improve the website until it becomes a serious, premium, conversion-focused, secure, SEO-ready, production-quality website.
+
+Before coding:
+1. Inspect the entire repository.
+2. Understand the current architecture, pages, components, styling, API routes, forms, admin area, database usage, SEO, and content.
+3. Identify weaknesses silently while implementing improvements.
+4. Do not only change colors. Improve structure, content, UX, security, performance, and code quality.
+
+MAIN TASKS
+
+1. SECURITY FIXES, CRITICAL PRIORITY
+
+First, audit and fix all security problems.
+
+Remove any fake or insecure admin authentication.
+
+If the project contains hardcoded admin credentials in frontend code, remove them completely.
+
+Do not store admin authentication only in localStorage.
+
+Protect all admin routes and admin API endpoints server-side.
+
+If full authentication setup is not already available, implement a clean protected admin system using one of these options:
+- NextAuth/Auth.js if already installed or easy to integrate
+- Secure server-side session auth
+- Environment variables for admin credentials only as temporary fallback
+- Middleware protection for admin routes
+
+All routes such as:
+- /admin
+- /api/admin/*
+- /api/leads GET
+- any private dashboard API
+
+must be protected.
+
+Public lead submission can remain public, but listing, reading, editing, deleting, or exporting leads must require admin authentication.
+
+Add validation and sanitization to contact/lead forms.
+
+Add rate limiting or basic anti-spam protection if possible.
+
+Never expose sensitive data in frontend bundles.
+
+Remove any “for simplicity no auth” type logic.
+
+2. FIX CREDIBILITY PROBLEMS
+
+Remove or replace all fake placeholders, fake partner logos, fake institutional names, fake client names, or unverifiable claims.
+
+Do not show brands like Deloitte, EY, KPMG, Ordre des Avocats, CCI, CNCC, etc. unless they are real confirmed partners. Replace these with a safer section such as:
+- “Réseau de partenaires spécialisés”
+- “Experts juridiques, fiscaux et bancaires selon les juridictions”
+- “Accompagnement coordonné avec des professionnels habilités”
+
+Replace fake testimonials with anonymous but credible case-study style blocks.
+
+Good format:
+- “Dirigeant e-commerce, CA 1,2M€”
+- “Consultant indépendant, France”
+- “Investisseur immobilier, structuration holding”
+- “Entreprise digitale, expansion internationale”
+
+Do not invent impossible results.
+
+Use cautious wording:
+- “Objectif”
+- “Potentiel”
+- “Optimisation estimée”
+- “Selon profil et validation juridique/fiscale”
+- “Après analyse personnalisée”
+
+Remove all unfinished placeholders:
+- Fake phone numbers like +33 1 00 00 00 00
+- [À compléter]
+- Lorem ipsum
+- Empty legal fields
+- Fake stats
+- Zero counters
+- Broken links
+
+If real data is missing, use clean neutral copy instead of fake data.
+
+3. DESIGN DIRECTION
+
+Redesign the website to feel premium, luxury, and modern.
+
+Visual style:
+- Dark navy / almost black background
+- Elegant gold or champagne accents
+- White / soft gray typography
+- Glassmorphism only when subtle
+- Premium cards
+- Soft gradients
+- High-end 3D feeling
+- Executive atmosphere
+- Sophisticated spacing
+- Smooth animations but not childish
+- Minimal, clean, confident
+
+Avoid:
+- Too many glowing effects
+- Too many particles
+- Cheap gold
+- Overloaded sections
+- Random icons everywhere
+- Template look
+- Fake AI shine everywhere
+
+The website should feel expensive, but serious.
+
+Use elegant motion:
+- Subtle reveal animations
+- Smooth hover states
+- Gentle card lift
+- Premium CTA transitions
+- No excessive animation that hurts performance
+
+4. HERO SECTION, VERY IMPORTANT
+
+Completely improve the hero section.
+
+The hero must immediately communicate:
+“Structures intelligentes pour entrepreneurs ambitieux”
+or a better premium headline with the same meaning.
+
+Possible hero copy:
+Headline:
+“Structurez votre activité. Optimisez votre fiscalité. Accélérez votre croissance.”
+
+Subheadline:
+“OPTIMISE Strategy conçoit des architectures juridiques, fiscales et stratégiques sur mesure pour entrepreneurs, investisseurs et dirigeants, en France et à l’international.”
+
+Primary CTA:
+“Réserver un audit stratégique”
+
+Secondary CTA:
+“Découvrir notre méthode”
+
+Trust microcopy under CTA:
+“Audit confidentiel · Approche légale · France & International · Accompagnement long terme”
+
+Hero visual:
+Create or integrate a premium visual area on the right:
+- Abstract 3D strategic structure
+- Dark luxury background
+- Digital world map
+- France, Luxembourg, Dubai, USA, Asia connections
+- Glass/gold blocks representing legal, fiscal, banking, compliance, growth
+- No random stock photo
+- No text inside image
+- No fake logos
+
+If using CSS/HTML instead of image, create a premium 3D-like visual component with:
+- Floating glass cards
+- Jurisdiction nodes
+- Gold connection lines
+- Strategic architecture blocks
+- World-map inspired background
+- Metrics cards
+
+Fix any existing “3 cube” visual problem. The cubes/cards must align perfectly with the website, be responsive, and not feel disconnected.
+
+5. HOMEPAGE STRUCTURE
+
+Rebuild the homepage structure into a premium conversion flow.
+
+Recommended homepage:
+
+A. Navigation
+- Logo exactly as provided in project assets
+- Do not modify, distort, recolor, or recreate the logo unless the existing file is broken
+- Clean menu:
+  Accueil
+  Services
+  Méthode
+  International
+  Cas clients
+  Offres
+  FAQ
+  Contact
+- CTA button: “Audit stratégique”
+
+B. Hero
+Premium headline, subheadline, CTA, trust line, visual component.
+
+C. Problem section
+Explain the pain:
+“Une structure mal pensée peut coûter très cher.”
+Mention:
+- Fiscal pressure
+- Wrong legal form
+- Poor banking preparation
+- International expansion done incorrectly
+- Lack of holding strategy
+- No long-term support
+
+D. Services section
+Show 6 to 8 premium service cards:
+- Création de sociétés France & International
+- Structuration fiscale
+- Holding & organisation patrimoniale
+- Ouverture de comptes bancaires
+- Comptabilité & conformité
+- Audit stratégique personnalisé
+- Développement business & stratégie
+- Sites internet & automatisation
+
+Each card must have:
+- Clear title
+- Short premium copy
+- Benefit-focused text
+- Elegant icon or visual
+- Optional “En savoir plus” link
+
+E. Method section
+Use 5 steps:
+1. Audit
+2. Diagnostic stratégique
+3. Architecture recommandée
+4. Mise en place
+5. Accompagnement & optimisation continue
+
+Make it visual and premium.
+
+F. International section
+Show strategic jurisdictions:
+- France
+- Luxembourg
+- Pays de l’Est
+- Dubaï / UAE
+- Royaume-Uni
+- États-Unis
+- Hong Kong / Singapour
+- Estonie / Chypre
+
+Important:
+Do not present jurisdictions as magic tax loopholes.
+Present them as strategic options depending on profile, residence, activity, revenue, compliance, and legal validation.
+
+Correct Luxembourg wording:
+Use “SOPARFI” if discussing Luxembourg holding structures. Do not write wrong terms.
+
+G. Case studies section
+Create credible anonymous case studies:
+Example 1:
+“Consultant digital, France”
+Challenge: high fiscal pressure, bad remuneration structure
+Solution: structure company + optimized remuneration + long-term follow-up
+Result: clearer structure and improved reinvestment capacity
+
+Example 2:
+“E-commerce owner”
+Challenge: international sales and payment flows
+Solution: audit, company structuring, banking setup, compliance coordination
+Result: cleaner international setup and better operational control
+
+Example 3:
+“Investor / holding”
+Challenge: manage profits and future investments
+Solution: holding strategy, legal coordination, tax review
+Result: better visibility, asset organization, scalable structure
+
+Use cautious wording. Do not guarantee tax savings.
+
+H. Offers section
+Create 4 premium offers:
+1. Pack Création
+2. Pack Structuration
+3. Pack Premium
+4. Pack 360°
+
+Each offer should include:
+- Who it is for
+- What is included
+- Main benefit
+- CTA
+- “Sur devis” or “Après audit” instead of random pricing if pricing is not confirmed
+
+I. FAQ section
+Must include serious questions:
+- Est-ce légal ?
+- Est-ce adapté à tous les profils ?
+- Travaillez-vous uniquement à l’international ?
+- Peut-on optimiser sans s’expatrier ?
+- Qu’est-ce qu’un audit stratégique ?
+- Qui gère la comptabilité et la conformité ?
+- Quelle est la durée de l’accompagnement ?
+- Êtes-vous avocat ou expert-comptable ?
+
+Important legal wording:
+OPTIMISE Strategy provides strategic coordination and advisory support. Legal, tax, and accounting validations must be performed by qualified professionals where required.
+
+J. Final CTA
+Strong premium call:
+“Votre structure actuelle mérite un diagnostic sérieux.”
+Button:
+“Réserver un audit confidentiel”
+
+K. Footer
+Clean footer with:
+- Logo
+- Short positioning
+- Navigation
+- Services
+- Legal links
+- Contact
+- Disclaimer
+
+6. CONTACT / LEAD FORM
+
+Improve the contact form so it feels premium and useful.
+
+Fields:
+- First name
+- Last name
+- Email
+- Phone / WhatsApp optional
+- Current country of residence
+- Business type
+- Current legal structure
+- Approximate annual revenue range
+- Main objective:
+  - Create a company
+  - Optimize French structure
+  - Create holding
+  - International expansion
+  - Open bank account
+  - Compliance/accounting
+  - Full strategy
+- Message
+- Consent checkbox
+
+After submit:
+- Show premium success message
+- Do not expose technical errors
+- Store lead securely
+- Validate required fields
+- Prevent spam
+
+7. CONTENT TONE
+
+Rewrite content where needed.
+
+Tone:
+- Premium
+- Clear
+- Direct
+- Strategic
+- Serious
+- No exaggerated promises
+- No illegal language
+- No “pay zero tax”
+- No “offshore secret”
+- No fake urgency
+- No childish marketing
+
+Use words like:
+- structuration
+- optimisation légale
+- architecture fiscale
+- conformité
+- pilotage
+- stratégie patrimoniale
+- accompagnement long terme
+- diagnostic
+- arbitrage
+- sécurité
+- croissance
+
+Avoid:
+- paradis fiscal
+- loophole
+- secret offshore
+- tax hack
+- guarantee
+- instant results
+
+8. SEO ARCHITECTURE
+
+If the current project uses hash-based routing or client-only SPA navigation, replace it with proper Next.js routes.
+
+Create real pages if possible:
+- /
+- /services
+- /services/creation-societe
+- /services/structuration-fiscale
+- /services/holding
+- /international
+- /methode
+- /cas-clients
+- /offres
+- /faq
+- /contact
+- /mentions-legales
+- /politique-confidentialite
+
+Each important page needs:
+- Proper title
+- Meta description
+- OpenGraph title/description
+- Canonical-ready structure
+- Semantic H1/H2/H3
+- Clean internal linking
+
+Add or improve:
+- sitemap.xml
+- robots.txt
+- structured data where appropriate
+- organization schema
+- breadcrumb schema if pages exist
+
+SEO target keywords:
+- optimisation fiscale légale
+- création société internationale
+- structuration entreprise
+- holding Luxembourg
+- structuration fiscale entrepreneur
+- accompagnement création société
+- optimisation rémunération dirigeant
+- audit fiscal stratégique
+- conseil structuration internationale
+
+Do not keyword stuff.
+
+9. PERFORMANCE
+
+Optimize performance:
+- Remove unused dependencies if safe
+- Use Next Image where images exist
+- Lazy-load heavy visuals
+- Avoid huge animation libraries if not necessary
+- Keep bundle reasonable
+- Avoid excessive client components
+- Use server components when possible
+- Make above-the-fold fast
+- Keep Lighthouse performance high
+- Avoid layout shift
+
+10. RESPONSIVE DESIGN
+
+The website must be excellent on:
+- Mobile
+- Tablet
+- Desktop
+- Large screens
+
+Mobile requirements:
+- Navigation must be clean
+- CTA visible
+- Cards stacked beautifully
+- No overflowing text
+- Hero visual does not break
+- Forms are easy to complete
+- Font sizes readable
+- Good spacing
+
+11. ACCESSIBILITY
+
+Improve accessibility:
+- Proper semantic HTML
+- Real buttons and links
+- Alt text for images
+- Good contrast
+- Keyboard navigation
+- Focus states
+- Accessible form labels
+- aria labels where necessary
+- No text hidden only visually without reason
+
+12. LEGAL AND TRUST
+
+Create or improve legal pages:
+- Mentions légales
+- Politique de confidentialité
+- Cookies if needed
+
+If company legal data is missing, do not invent exact registration numbers. Use clean placeholders clearly marked as “À compléter avant mise en production” only inside legal pages, not visible as fake final content on homepage.
+
+Add serious disclaimer:
+“Les informations présentées ne constituent pas un conseil juridique, fiscal ou comptable personnalisé. Toute stratégie doit faire l’objet d’une analyse individuelle et, lorsque nécessaire, d’une validation par des professionnels habilités.”
+
+13. ADMIN DASHBOARD
+
+If keeping admin:
+- Secure login
+- Protected dashboard
+- Leads table
+- Lead detail view
+- Status management:
+  - Nouveau
+  - Contacté
+  - Qualifié
+  - En cours
+  - Clôturé
+- Search/filter leads
+- Delete/export only if protected
+- Never expose admin data publicly
+
+If admin is too insecure to finish safely, disable it from production routes and leave a clear TODO, but do not leave vulnerable endpoints.
+
+14. VISUAL COMPONENTS TO CREATE OR IMPROVE
+
+Create reusable premium components:
+- Container
+- SectionHeader
+- PremiumButton
+- ServiceCard
+- MethodStep
+- JurisdictionCard
+- CaseStudyCard
+- OfferCard
+- FAQAccordion
+- LeadForm
+- HeroVisual
+- TrustBar
+- LegalDisclaimer
+
+Keep code clean, reusable, typed, and easy to maintain.
+
+15. COPYWRITING IMPROVEMENT
+
+Rewrite weak sections.
+
+Use powerful but credible lines:
+
+Examples:
+“Une structure d’entreprise ne doit pas seulement exister. Elle doit protéger, optimiser et soutenir la croissance.”
+
+“Nous ne vendons pas une juridiction. Nous construisons une architecture adaptée à votre profil.”
+
+“Chaque stratégie dépend de votre résidence fiscale, de votre activité, de vos flux, de votre chiffre d’affaires et de vos objectifs.”
+
+“L’objectif n’est pas de contourner les règles. L’objectif est de structurer intelligemment, dans un cadre légal.”
+
+16. QUALITY BAR
+
+The final website should feel like a serious 20k€ premium consulting website, not a generic landing page.
+
+Acceptance criteria:
+- No hardcoded admin credentials
+- No public lead listing
+- No fake institutional logos
+- No placeholders on homepage
+- No zero stats visible
+- No broken responsive layout
+- No hash routing if possible
+- Real pages with SEO metadata
+- Strong premium hero
+- Strong CTA flow
+- Clean service cards
+- Credible case studies
+- Safe legal wording
+- Clean code
+- Successful build
+- No TypeScript errors
+- No console errors
+- Mobile polished
+- Desktop polished
+
+17. FINAL OUTPUT
+
+After implementing, provide:
+1. A summary of what you changed.
+2. Any remaining TODOs.
+3. How to run the project.
+4. How to configure environment variables.
+5. Any security notes.
+6. Any content that still needs real business data from me.
+
+Do not stop after superficial changes. Improve the actual product.
+
+Start by auditing the repo, then implement the fixes and redesign.

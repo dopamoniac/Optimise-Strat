@@ -89,10 +89,10 @@ const staggerContainer = {
 // Key Figures data
 // ───────────────────────────────────────────────────────────
 const KEY_FIGURES = [
-  { value: 20, suffix: '+', label: "Années d'expertise" },
-  { value: 500, suffix: '+', label: 'Structures créées' },
-  { value: 12, suffix: '', label: 'Juridictions couvertes' },
+  { value: 12, suffix: '', label: 'Juridictions stratégiques' },
   { value: 24, suffix: ' mois', label: 'Accompagnement minimum' },
+  { value: 8, suffix: '', label: 'Domaines d\'expertise' },
+  { value: 100, suffix: ' %', label: 'Approche légale et conforme' },
 ];
 
 // ───────────────────────────────────────────────────────────

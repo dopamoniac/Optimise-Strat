@@ -6,9 +6,9 @@ export const BRAND = {
   name: "OPTIMISE Strategy",
   tagline: "Architectures Juridiques & Fiscales Sur Mesure",
   email: "contact@optimise-strategy.com",
-  phone: "+33 1 00 00 00 00",
+  phone: "",
   address: "Paris, France",
-  founded: "2004",
+  founded: "",
 } as const;
 
 // Navigation
@@ -281,9 +281,9 @@ export const JURISDICTIONS = [
     name: "Luxembourg",
     flag: "🇱🇺",
     region: "Europe",
-    strategicUse: "Holding premium et structuration patrimoniale. Régime Sophio attractif pour la gestion de participations.",
+    strategicUse: "Holding premium et structuration patrimoniale via SOPARFI. Cadre attractif pour la gestion de participations et l'organisation de groupe.",
     idealProfile: "Investisseurs, groupes internationaux, gestion de patrimoine, activités de financement et de holding.",
-    advantages: ["Régime Sophio très avantageux", "Stabilité politique et juridique", "Environnement bancaire de premier plan", "Traités fiscaux étendus"],
+    advantages: ["Régime SOPARFI pour les holdings", "Stabilité politique et juridique", "Environnement bancaire de premier plan", "Réseau étendu de conventions fiscales"],
     compliance: "Substance locale requise, obligations de déclaration spécifiques, respect des normes de lutte anti-blanchiment.",
   },
   {
@@ -689,7 +689,7 @@ export const TRUST_BADGES = [
   { label: "France & International", icon: "Globe" },
   { label: "Interlocuteur unique", icon: "UserCheck" },
   { label: "Accompagnement 24 mois", icon: "Clock" },
-  { label: "Depuis 2004", icon: "Award" },
+  { label: "Expertise reconnue", icon: "Award" },
 ];
 
 // CTA Section

@@ -3,6 +3,7 @@ import { db } from "@workspace/db";
 import { leadsTable, leadNotesTable } from "@workspace/db";
 import { eq, desc, count } from "drizzle-orm";
 import { z } from "zod";
+import { adminAuthMiddleware } from "../middleware/adminAuth";
 
 const router = Router();
 
@@ -27,6 +28,7 @@ const leadSchema = z.object({
   honeypot: z.string().max(0).optional().default(""),
 });
 
+// ─── PUBLIC: Submit lead ────────────────────────────────────────────────────
 router.post("/leads", async (req, res) => {
   try {
     const body = req.body;
@@ -79,7 +81,8 @@ router.post("/leads", async (req, res) => {
   }
 });
 
-router.get("/admin/leads", async (req, res) => {
+// ─── ADMIN: List / detail leads (protected) ────────────────────────────────
+router.get("/admin/leads", adminAuthMiddleware, async (req, res) => {
   try {
     const action = req.query.action as string;
     const leadId = req.query.leadId as string;
@@ -129,7 +132,8 @@ router.get("/admin/leads", async (req, res) => {
   }
 });
 
-router.put("/admin/leads", async (req, res) => {
+// ─── ADMIN: Update lead status (protected) ─────────────────────────────────
+router.put("/admin/leads", adminAuthMiddleware, async (req, res) => {
   try {
     const body = req.body;
     if (!body.id) return res.status(400).json({ error: "ID requis" });
@@ -152,7 +156,8 @@ router.put("/admin/leads", async (req, res) => {
   }
 });
 
-router.post("/admin/leads", async (req, res) => {
+// ─── ADMIN: Add note to lead (protected) ───────────────────────────────────
+router.post("/admin/leads", adminAuthMiddleware, async (req, res) => {
   try {
     const action = req.query.action as string;
 

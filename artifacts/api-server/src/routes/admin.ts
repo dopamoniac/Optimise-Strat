@@ -3,11 +3,12 @@ import { db } from "@workspace/db";
 import { leadsTable, blogPostsTable, caseStudiesTable } from "@workspace/db";
 import { eq, desc, count, gte, inArray } from "drizzle-orm";
 import { z } from "zod";
+import { adminAuthMiddleware } from "../middleware/adminAuth";
 
 const router = Router();
 
-// Stats
-router.get("/admin/stats", async (req, res) => {
+// ─── ADMIN: Stats (protected) ──────────────────────────────────────────────
+router.get("/admin/stats", adminAuthMiddleware, async (req, res) => {
   try {
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -51,7 +52,7 @@ router.get("/admin/stats", async (req, res) => {
   }
 });
 
-// Blog
+// ─── Blog schemas ───────────────────────────────────────────────────────────
 const blogSchema = z.object({
   id: z.string().optional(),
   slug: z.string().min(1).max(200),
@@ -63,16 +64,16 @@ const blogSchema = z.object({
   published: z.boolean().default(false),
 });
 
-router.get("/admin/blog", async (_req, res) => {
+router.get("/admin/blog", adminAuthMiddleware, async (_req, res) => {
   try {
     const posts = await db.select().from(blogPostsTable).orderBy(desc(blogPostsTable.createdAt));
     return res.json({ posts });
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: "Erreur serveur" });
   }
 });
 
-router.post("/admin/blog", async (req, res) => {
+router.post("/admin/blog", adminAuthMiddleware, async (req, res) => {
   try {
     const validated = blogSchema.parse(req.body);
     const [post] = await db.insert(blogPostsTable).values({
@@ -92,7 +93,7 @@ router.post("/admin/blog", async (req, res) => {
   }
 });
 
-router.put("/admin/blog", async (req, res) => {
+router.put("/admin/blog", adminAuthMiddleware, async (req, res) => {
   try {
     const { id, ...data } = req.body;
     if (!id) return res.status(400).json({ error: "ID requis" });
@@ -105,7 +106,7 @@ router.put("/admin/blog", async (req, res) => {
   }
 });
 
-router.delete("/admin/blog", async (req, res) => {
+router.delete("/admin/blog", adminAuthMiddleware, async (req, res) => {
   try {
     const id = req.query.id as string;
     if (!id) return res.status(400).json({ error: "ID requis" });
@@ -117,7 +118,7 @@ router.delete("/admin/blog", async (req, res) => {
   }
 });
 
-// Case Studies
+// ─── Case Studies ───────────────────────────────────────────────────────────
 const caseStudySchema = z.object({
   id: z.string().optional(),
   slug: z.string().min(1).max(200),
@@ -132,16 +133,16 @@ const caseStudySchema = z.object({
   published: z.boolean().default(false),
 });
 
-router.get("/admin/case-studies", async (_req, res) => {
+router.get("/admin/case-studies", adminAuthMiddleware, async (_req, res) => {
   try {
     const studies = await db.select().from(caseStudiesTable).orderBy(desc(caseStudiesTable.createdAt));
     return res.json({ studies });
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: "Erreur serveur" });
   }
 });
 
-router.post("/admin/case-studies", async (req, res) => {
+router.post("/admin/case-studies", adminAuthMiddleware, async (req, res) => {
   try {
     const { id: _id, ...data } = caseStudySchema.parse(req.body);
     const [study] = await db.insert(caseStudiesTable).values(data).returning();
@@ -153,7 +154,7 @@ router.post("/admin/case-studies", async (req, res) => {
   }
 });
 
-router.put("/admin/case-studies", async (req, res) => {
+router.put("/admin/case-studies", adminAuthMiddleware, async (req, res) => {
   try {
     const { id, ...data } = req.body;
     if (!id) return res.status(400).json({ error: "ID requis" });
@@ -166,7 +167,7 @@ router.put("/admin/case-studies", async (req, res) => {
   }
 });
 
-router.delete("/admin/case-studies", async (req, res) => {
+router.delete("/admin/case-studies", adminAuthMiddleware, async (req, res) => {
   try {
     const id = req.query.id as string;
     if (!id) return res.status(400).json({ error: "ID requis" });

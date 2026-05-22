@@ -154,29 +154,25 @@ export default function AdminDashboard() {
   // Note form state
   const [noteContent, setNoteContent] = useState('');
 
-  // Read auth from localStorage (client-only)
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return localStorage.getItem('optimise_admin_auth') === 'true';
-  });
+  // Server-side auth check via httpOnly cookie
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
-  // Sync auth state on mount (handles hash navigation from AdminLoginPage)
   useEffect(() => {
-    const syncAuth = () => {
-      setIsAuthenticated(localStorage.getItem('optimise_admin_auth') === 'true');
-    };
-    syncAuth();
-    window.addEventListener('storage', syncAuth);
-    const interval = setInterval(syncAuth, 500);
-    return () => {
-      window.removeEventListener('storage', syncAuth);
-      clearInterval(interval);
-    };
+    fetch('/api/auth/admin-check', { credentials: 'include' })
+      .then(res => {
+        setIsAuthenticated(res.ok);
+        setAuthChecked(true);
+      })
+      .catch(() => {
+        setIsAuthenticated(false);
+        setAuthChecked(true);
+      });
   }, []);
 
   const fetchStats = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/stats');
+      const res = await fetch('/api/admin/stats', { credentials: 'include' });
       const data = await res.json();
       setStats(data);
     } catch (err) {
@@ -188,7 +184,7 @@ export default function AdminDashboard() {
     try {
       const params = new URLSearchParams();
       if (status !== 'all') params.set('status', status);
-      const res = await fetch(`/api/admin/leads?${params}`);
+      const res = await fetch(`/api/admin/leads?${params}`, { credentials: 'include' });
       const data = await res.json();
       setLeads(data.leads || []);
     } catch (err) {
@@ -198,7 +194,7 @@ export default function AdminDashboard() {
 
   const fetchBlogPosts = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/blog');
+      const res = await fetch('/api/admin/blog', { credentials: 'include', credentials: 'include' });
       const data = await res.json();
       setBlogPosts(data.posts || []);
     } catch (err) {
@@ -208,7 +204,7 @@ export default function AdminDashboard() {
 
   const fetchCaseStudies = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/case-studies');
+      const res = await fetch('/api/admin/case-studies', { credentials: 'include', credentials: 'include' });
       const data = await res.json();
       setCaseStudies(data.studies || []);
     } catch (err) {
@@ -218,7 +214,7 @@ export default function AdminDashboard() {
 
   const fetchLeadDetail = useCallback(async (id: string) => {
     try {
-      const res = await fetch(`/api/admin/leads?action=detail&leadId=${id}`);
+      const res = await fetch(`/api/admin/leads?action=detail&leadId=${id}`, { credentials: 'include' });
       const data = await res.json();
       setSelectedLead(data.lead);
       setLeadDetailOpen(true);
@@ -248,15 +244,17 @@ export default function AdminDashboard() {
     if (section === 'dashboard') fetchStats();
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('optimise_admin_auth');
-    localStorage.removeItem('optimise_admin_time');
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/admin-logout', { method: 'POST', credentials: 'include' });
+    } catch { /* ignore */ }
     setIsAuthenticated(false);
+    window.location.hash = 'admin-login';
   };
 
   const handleLeadStatusChange = async (id: string, newStatus: string) => {
     try {
-      await fetch('/api/admin/leads', {
+      await fetch('/api/admin/leads', { credentials: 'include',
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, status: newStatus }),
@@ -274,7 +272,7 @@ export default function AdminDashboard() {
   const handleAddNote = async () => {
     if (!selectedLead || !noteContent.trim()) return;
     try {
-      await fetch('/api/admin/leads?action=add-note', {
+      await fetch('/api/admin/leads?action=add-note', { credentials: 'include',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ leadId: selectedLead.id, content: noteContent.trim() }),
@@ -326,13 +324,13 @@ export default function AdminDashboard() {
   const saveBlogPost = async () => {
     try {
       if (editingBlog) {
-        await fetch('/api/admin/blog', {
+        await fetch('/api/admin/blog', { credentials: 'include',
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: editingBlog.id, ...blogForm }),
         });
       } else {
-        await fetch('/api/admin/blog', {
+        await fetch('/api/admin/blog', { credentials: 'include',
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(blogForm),
@@ -378,13 +376,13 @@ export default function AdminDashboard() {
   const saveCaseStudy = async () => {
     try {
       if (editingCs) {
-        await fetch('/api/admin/case-studies', {
+        await fetch('/api/admin/case-studies', { credentials: 'include',
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: editingCs.id, ...csForm }),
         });
       } else {
-        await fetch('/api/admin/case-studies', {
+        await fetch('/api/admin/case-studies', { credentials: 'include',
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(csForm),
@@ -406,6 +404,21 @@ export default function AdminDashboard() {
       console.error('Error deleting case study:', err);
     }
   };
+
+  // Waiting for auth check
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-[#1a1a1a] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <svg className="animate-spin h-8 w-8 text-[#C9A96E]" viewBox="0 0 24 24" aria-label="Chargement">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+          </svg>
+          <p className="text-zinc-500 text-sm">Vérification de la session...</p>
+        </div>
+      </div>
+    );
+  }
 
   // Render login if not authenticated
   if (!isAuthenticated) {

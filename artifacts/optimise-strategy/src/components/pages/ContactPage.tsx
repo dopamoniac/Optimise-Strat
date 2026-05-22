@@ -16,9 +16,7 @@ import {
   Send,
   Shield,
   Check,
-  MapPin,
   Clock,
-  Phone,
   Mail,
   Building2,
   Globe,
@@ -90,13 +88,13 @@ const TRUST_INDICATORS = [
 const CONTACT_INFO = [
   {
     icon: Building2,
-    title: 'Siège social',
-    details: ['8 rue de la Paix, 75002 Paris', 'France'],
+    title: 'Localisation',
+    details: ['Paris, France', 'Interventions France & International'],
   },
   {
     icon: Clock,
-    title: "Horaires d'ouverture",
-    details: ['Lundi — Vendredi : 9h00 — 18h00', 'Samedi : Sur rendez-vous'],
+    title: "Disponibilité",
+    details: ['Lundi — Vendredi : 9h00 — 18h00', 'Réponse sous 24 à 48h ouvrées'],
   },
   {
     icon: Mail,
@@ -104,9 +102,9 @@ const CONTACT_INFO = [
     details: ['contact@optimise-strategy.com'],
   },
   {
-    icon: Phone,
-    title: 'Téléphone',
-    details: ['+33 1 42 60 00 00'],
+    icon: Globe,
+    title: 'Approche',
+    details: ['Audit confidentiel', 'Accompagnement France & International'],
   },
 ];
 

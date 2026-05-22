@@ -6,9 +6,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Lock, Mail, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 
-const ADMIN_EMAIL = 'admin@optimise.com';
-const ADMIN_PASSWORD = 'optimise2024';
-
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,10 +14,9 @@ export default function AdminLoginPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const auth = localStorage.getItem('optimise_admin_auth');
-    if (auth === 'true') {
-      window.location.hash = 'admin';
-    }
+    fetch('/api/auth/admin-check', { credentials: 'include' })
+      .then(res => { if (res.ok) window.location.hash = 'admin'; })
+      .catch(() => {});
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -28,35 +24,39 @@ export default function AdminLoginPage() {
     setError('');
     setIsLoading(true);
 
-    // Simulate network delay for premium feel
-    await new Promise(resolve => setTimeout(resolve, 800));
+    try {
+      const res = await fetch('/api/auth/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-      localStorage.setItem('optimise_admin_auth', 'true');
-      localStorage.setItem('optimise_admin_time', new Date().toISOString());
-      window.location.hash = 'admin';
-    } else {
-      setError('Identifiants incorrects. Veuillez réessayer.');
+      if (res.ok) {
+        window.location.hash = 'admin';
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || 'Identifiants incorrects. Veuillez réessayer.');
+        setIsLoading(false);
+      }
+    } catch {
+      setError('Erreur de connexion. Veuillez réessayer.');
       setIsLoading(false);
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#1a1a1a] relative overflow-hidden">
-      {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage: 'radial-gradient(circle at 25px 25px, #C9A96E 2px, transparent 0)',
           backgroundSize: '50px 50px'
         }}
       />
-
-      {/* Gold accent lines */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#C9A96E]/30 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#C9A96E]/30 to-transparent" />
 
       <div className="relative z-10 w-full max-w-md mx-4">
-        {/* Logo / Brand */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-[#C9A96E]/30 bg-[#C9A96E]/5 mb-5">
             <ShieldCheck className="w-8 h-8 text-[#C9A96E]" />
@@ -69,7 +69,6 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        {/* Login Card */}
         <div className="bg-[#222222] rounded-xl border border-zinc-800 p-8 shadow-2xl">
           <div className="mb-6">
             <h2 className="text-lg font-medium text-white">Connexion</h2>
@@ -90,9 +89,10 @@ export default function AdminLoginPage() {
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="admin@optimise.com"
+                  placeholder="Email administrateur"
                   className="pl-10 bg-[#1a1a1a] border-zinc-700 text-white placeholder:text-zinc-600 focus:border-[#C9A96E]/50 focus:ring-[#C9A96E]/20 h-11"
                   required
+                  autoComplete="email"
                 />
               </div>
             </div>
@@ -111,11 +111,13 @@ export default function AdminLoginPage() {
                   placeholder="••••••••••"
                   className="pl-10 pr-10 bg-[#1a1a1a] border-zinc-700 text-white placeholder:text-zinc-600 focus:border-[#C9A96E]/50 focus:ring-[#C9A96E]/20 h-11"
                   required
+                  autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
+                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -123,7 +125,7 @@ export default function AdminLoginPage() {
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3 text-sm text-red-400">
+              <div role="alert" className="bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3 text-sm text-red-400">
                 {error}
               </div>
             )}
@@ -135,7 +137,7 @@ export default function AdminLoginPage() {
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">
-                  <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
@@ -148,7 +150,6 @@ export default function AdminLoginPage() {
           </form>
         </div>
 
-        {/* Footer */}
         <p className="text-center text-xs text-zinc-600 mt-6">
           Accès réservé aux administrateurs autorisés
         </p>
