@@ -266,8 +266,18 @@ export default function InternationalPage() {
     <main className="min-h-screen">
       {/* Hero */}
       <section className="relative py-28 sm:py-36 text-center overflow-hidden bg-[#0F0F0F]">
-        <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
-        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Background image with dark overlay */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/international-hero.png"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-30"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F0F0F]/60 via-[#0F0F0F]/40 to-[#0F0F0F]/80" />
+        </div>
+        <div className="pointer-events-none absolute inset-0 z-[1]" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.06) 0%, transparent 70%)' }} />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
             <div className="mb-10 flex items-center justify-center gap-4">
               <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
