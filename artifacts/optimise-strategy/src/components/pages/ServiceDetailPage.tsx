@@ -235,7 +235,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             >
               {/* Problèmes résolus */}
               <motion.section variants={fadeInUp} className="mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl mb-6 text-left ml-[0px] mr-[0px] pt-[9px] pb-[9px] text-[#b8922a] font-bold">
+                <h2 className="font-serif text-2xl sm:text-3xl mb-6 text-left ml-[0px] mr-[0px] text-[#b8922a] font-bold pt-[23px] pb-[23px]">
                   Problèmes résolus
                 </h2>
                 <ul className="space-y-4">
