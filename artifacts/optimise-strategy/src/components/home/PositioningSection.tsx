@@ -89,7 +89,7 @@ export default function PositioningSection() {
               variants={fadeUp}
               custom={0}
               className="mb-5 text-center text-[33px]">
-              <span className="text-center font-bold text-[#b8922a] mt-[0px] mb-[0px] pt-[0px] pb-[0px]">
+              <span style={{ fontFamily: "'Great Vibes', cursive", fontWeight: 400, fontSize: '2.4rem', color: '#b8922a', letterSpacing: '0.01em' }}>
                 Notre vision
               </span>
             </motion.div>
