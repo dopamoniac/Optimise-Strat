@@ -13,8 +13,19 @@ export default function ServicesSection() {
   const { navigate } = useRouter();
 
   return (
-    <section id="services" className="bg-background py-12 md:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="services" className="relative overflow-hidden bg-background py-12 md:py-16">
+      {/* Desktop-only background — not loaded on mobile */}
+      <img
+        src="/images/services-bg-desktop.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+      />
+      {/* Soft dark veil so cards stay readable over the image */}
+      <div className="pointer-events-none absolute inset-0 hidden sm:block" style={{ background: 'rgba(10,9,9,0.45)' }} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Nos expertises"
           title="Des solutions stratégiques complètes"
