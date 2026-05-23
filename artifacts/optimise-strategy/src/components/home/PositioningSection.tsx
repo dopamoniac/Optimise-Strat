@@ -73,12 +73,12 @@ export default function PositioningSection() {
   const { navigate } = useRouter();
 
   return (
-    <section ref={sectionRef} className="relative py-28 md:py-40 overflow-hidden pt-[12px] pb-[12px]">
+    <section ref={sectionRef} className="relative py-14 md:py-20 overflow-hidden">
       {/* Subtle vertical gold accent lines */}
       <div className="absolute top-0 left-[15%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.05] to-transparent hidden lg:block pointer-events-none" />
       <div className="absolute top-0 right-[20%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.04] to-transparent hidden lg:block pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl mb-20">
+        <div className="mx-auto max-w-3xl mb-10">
           <motion.div
             ref={sectionRef}
             initial="hidden"
@@ -88,7 +88,7 @@ export default function PositioningSection() {
             <motion.div
               variants={fadeUp}
               custom={0}
-              className="mt-[33px] mb-[33px] text-center text-[33px]">
+              className="mb-5 text-center text-[33px]">
               <span className="text-center font-bold text-[#b8922a] mt-[0px] mb-[0px] pt-[0px] pb-[0px]">
                 Notre vision
               </span>
@@ -158,7 +158,7 @@ export default function PositioningSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 text-center"
+          className="mt-10 text-center"
         >
           <div className="luxury-section-divider">
             <div className="diamond" />
