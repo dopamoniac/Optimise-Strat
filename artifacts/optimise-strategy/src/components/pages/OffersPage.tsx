@@ -277,17 +277,13 @@ export default function OffersPage() {
                 <table className="w-full min-w-[640px]">
                   <thead>
                     <tr className="border-b border-border table-header-gold">
-                      <th className="text-left text-xs uppercase tracking-wider text-gold font-semibold px-6 py-4 w-[40%] bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]">
+                      <th className="text-left text-xs uppercase tracking-wider text-gold font-semibold px-6 py-4 w-[40%] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] bg-[#f2f2f2]">
                         Prestation
                       </th>
                       {OFFERS.map((offer) => (
                         <th
                           key={offer.slug}
-                          className={`text-center px-4 py-4 text-sm font-serif bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] ${
-                            offer.featured
-                              ? 'text-gold'
-                              : 'text-foreground'
-                          }`}
+                          className="text-center px-4 py-4 text-sm font-serif border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] text-foreground bg-[#f2f2f2]"
                         >
                           <span className="text-xs block mb-0.5 text-muted-foreground font-sans font-normal">
                             {offer.subtitle}
@@ -303,13 +299,13 @@ export default function OffersPage() {
                         key={idx}
                         className="border-b border-border/50 last:border-0"
                       >
-                        <td className="px-6 py-3.5 text-sm text-muted-foreground bg-[#100f0d] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a]">
+                        <td className="px-6 py-3.5 text-sm text-muted-foreground border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] bg-[#f2f2f2]">
                           {feature.label}
                         </td>
                         {feature.packs.map((included, pIdx) => (
                           <td
                             key={pIdx}
-                            className="text-center px-4 py-3.5 bg-[#100f0d] border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px]"
+                            className="text-center px-4 py-3.5 border-t-[#d4ad5a] border-r-[#d4ad5a] border-b-[#d4ad5a] border-l-[#d4ad5a] border-t-[2px] border-r-[2px] border-b-[2px] border-l-[2px] bg-[#f2f2f2]"
                           >
                             {included ? (
                               <CheckCircle2 className="w-5 h-5 text-gold mx-auto" />
