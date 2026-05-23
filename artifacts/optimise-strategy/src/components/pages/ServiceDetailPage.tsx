@@ -203,7 +203,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
                   </linearGradient>
                 </defs>
               </svg>
-              <div className="relative w-20 h-20 rounded-2xl bg-gold-muted/60 flex items-center justify-center">
+              <div className="relative w-20 h-20 rounded-2xl flex items-center justify-center bg-[#00000000]">
                 <IconComponent className="w-10 h-10 text-gold" />
               </div>
             </div>
@@ -222,7 +222,6 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           </motion.div>
         </div>
       </section>
-
       {/* Main Content + Sidebar */}
       <section className="pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -236,7 +235,7 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             >
               {/* Problèmes résolus */}
               <motion.section variants={fadeInUp} className="mb-14">
-                <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-6">
+                <h2 className="font-serif text-2xl sm:text-3xl mb-6 text-left ml-[0px] mr-[0px] pt-[9px] pb-[9px] text-[#b8922a]">
                   Problèmes résolus
                 </h2>
                 <ul className="space-y-4">
@@ -456,7 +455,6 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           </div>
         </div>
       </section>
-
       {/* Final CTA */}
       <motion.section
         initial={{ opacity: 0, y: 30 }}
