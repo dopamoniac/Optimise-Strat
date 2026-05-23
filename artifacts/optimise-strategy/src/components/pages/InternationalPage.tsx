@@ -67,19 +67,18 @@ function StatCard({ number, label, icon: Icon }: (typeof STATS)[number]) {
   return (
     <motion.div
       variants={fadeInUp}
-      className="relative text-center p-6 sm:p-8 rounded-xl border border-gold/15 bg-charcoal/80 backdrop-blur-sm group card-hover-lift"
+      className="relative text-center p-6 sm:p-8 rounded-xl border border-gold/15 backdrop-blur-sm group card-hover-lift bg-[#f7f7f7cc] border-t-[#dea91226] border-r-[#dea91226] border-b-[#dea91226] border-l-[#dea91226] border-t-[3px] border-r-[3px] border-b-[3px] border-l-[3px]"
     >
       {/* Gold corner accent */}
       <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-gold/40 rounded-tl-xl" />
       <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-gold/40 rounded-br-xl" />
-
       <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold/10 mb-4 group-hover:bg-gold/20 transition-colors duration-300">
         <Icon className="w-5 h-5 text-gold" />
       </div>
       <div className="text-gold-gradient font-serif text-4xl sm:text-5xl font-light mb-2 counter-glow">
         {number}
       </div>
-      <div className="text-white/60 text-sm uppercase tracking-widest font-medium">
+      <div className="uppercase tracking-widest font-medium text-[10px] text-center bg-[#f8f6f100] text-[#00000099]">
         {label}
       </div>
     </motion.div>
