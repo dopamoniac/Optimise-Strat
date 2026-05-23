@@ -32,6 +32,15 @@ const ICON_MAP: Record<string, LucideIcon> = {
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
+      {/* Mobile background image */}
+      <img
+        src="/images/services-bg-mobile.webp"
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+      />
       {/* Desktop background image */}
       <img
         src="/images/services-bg-desktop.webp"

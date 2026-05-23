@@ -14,7 +14,16 @@ export default function ServicesSection() {
 
   return (
     <section id="services" className="relative overflow-hidden bg-background py-12 md:py-16">
-      {/* Desktop-only background — not loaded on mobile */}
+      {/* Mobile background */}
+      <img
+        src="/images/services-bg-mobile.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+      />
+      {/* Desktop background */}
       <img
         src="/images/services-bg-desktop.webp"
         alt=""
