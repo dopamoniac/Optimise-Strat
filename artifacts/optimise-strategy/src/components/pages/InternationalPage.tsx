@@ -300,7 +300,7 @@ export default function InternationalPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="border-2 border-gold/25 rounded-xl p-6 sm:p-8 bg-gold-muted/20"
+              className="border-2 border-gold/25 rounded-xl p-6 sm:p-8 bg-gold-muted/20 ml-[0px] mr-[0px] mt-[33px] mb-[33px]"
             >
               <div className="flex items-start gap-3">
                 <Shield className="w-5 h-5 text-gold mt-0.5 flex-shrink-0" />
