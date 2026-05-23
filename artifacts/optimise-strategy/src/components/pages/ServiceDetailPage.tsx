@@ -157,6 +157,16 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
     <main className="min-h-screen">
       {/* Hero */}
       <section className="relative py-28 sm:py-36 overflow-hidden bg-[#0F0F0F]">
+        {service.slug === 'creation-societes' && (
+          <img
+            src="/images/creation-societes-bg.webp"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+          />
+        )}
         <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
