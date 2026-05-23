@@ -23,8 +23,6 @@ export default function ServicesSection() {
         decoding="async"
         className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
       />
-      {/* Soft dark veil so cards stay readable over the image */}
-      <div className="pointer-events-none absolute inset-0 hidden sm:block" style={{ background: 'rgba(10,9,9,0.45)' }} />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Nos expertises"
