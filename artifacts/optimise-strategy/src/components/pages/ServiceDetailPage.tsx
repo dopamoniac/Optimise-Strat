@@ -169,6 +169,20 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
         )}
         {service.slug === 'deploiement-international' && (
           <>
+            {/* Mobile */}
+            <img
+              src="/images/deploiement-international-mobile.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 block sm:hidden"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.62) 0%, rgba(10,9,9,0.48) 45%, rgba(10,9,9,0.70) 100%)' }}
+            />
+            {/* Desktop */}
             <img
               src="/images/deploiement-international-desktop.webp"
               alt=""
@@ -177,7 +191,6 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
               decoding="async"
               className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
             />
-            {/* Dark smoke overlay — image is bright, text needs contrast */}
             <div
               className="pointer-events-none absolute inset-0 hidden sm:block"
               style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.62) 0%, rgba(10,9,9,0.48) 45%, rgba(10,9,9,0.70) 100%)' }}
