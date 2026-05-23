@@ -153,7 +153,7 @@ export default function HeroSection() {
             >
               <button
                 onClick={() => navigate('contact')}
-                className="btn-sweep btn-ripple inline-flex items-center px-8 sm:px-10 py-[15px] text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] transition-all duration-300"
+                className="btn-sweep btn-ripple inline-flex items-center px-8 sm:px-10 py-[15px] text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] transition-all duration-300 bg-[#c7b671] text-[#111010] border-t-[0px] border-r-[0px] border-b-[0px] border-l-[0px] rounded-tl-[333px] rounded-tr-[333px] rounded-br-[333px] rounded-bl-[333px]"
                 style={{
                   background: '#B8922A',
                   color: '#111010',
@@ -164,7 +164,7 @@ export default function HeroSection() {
               </button>
               <button
                 onClick={() => navigate('methode')}
-                className="inline-flex items-center px-7 sm:px-9 py-[14px] text-[10px] sm:text-[11px] font-light uppercase tracking-[0.14em] text-[#EDE8DF] transition-all duration-300 hover:border-[#B8922A]/60"
+                className="inline-flex items-center px-7 sm:px-9 py-[14px] text-[10px] sm:text-[11px] font-light uppercase tracking-[0.14em] text-[#EDE8DF] transition-all duration-300 hover:border-[#B8922A]/60 rounded-tl-[33px] rounded-tr-[33px] rounded-br-[33px] rounded-bl-[33px] border-t-[3px] border-r-[3px] border-b-[3px] border-l-[3px]"
                 style={{
                   background: 'none',
                   border: '1px solid rgba(255,255,255,0.1)',
