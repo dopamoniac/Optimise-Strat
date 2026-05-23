@@ -115,6 +115,18 @@ export default function HeroSection() {
               pour entrepreneurs exigeants.
             </motion.h1>
 
+            {/* Vertical gold divider */}
+            <motion.div
+              variants={fadeIn}
+              custom={2}
+              className="mx-auto mt-7 mb-6 sm:mt-8 sm:mb-7"
+              style={{
+                width: 1,
+                height: 40,
+                background: 'linear-gradient(to bottom, #B8922A, transparent)',
+              }}
+            />
+
             {/* Subtext */}
             <motion.p
               variants={fadeUp}
