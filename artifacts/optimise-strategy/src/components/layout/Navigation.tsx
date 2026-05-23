@@ -227,13 +227,7 @@ export function Navigation() {
 
               <button
                 onClick={() => handleNavigate('contact')}
-                className={cn(
-                  'hidden sm:inline-flex py-2.5 px-6 rounded-sm',
-                  'bg-gold text-white font-sans text-xs font-semibold',
-                  'uppercase tracking-[0.12em]',
-                  'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
-                  'border border-gold/30'
-                )}
+                className="hidden sm:inline-flex py-2.5 px-6 rounded-sm bg-gold text-white font-sans text-xs font-semibold uppercase tracking-[0.12em] btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300 border border-gold/30 border-t-[#b8922a4d] border-r-[#b8922a4d] border-b-[#b8922a4d] border-l-[#b8922a4d] rounded-tl-[333px] rounded-tr-[333px] rounded-br-[333px] rounded-bl-[333px] mt-[0px] mb-[0px] pt-[7px] pb-[7px]"
               >
                 Réserver un audit
               </button>
