@@ -29,19 +29,55 @@ function getReadingTime(content: string): string {
 
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
-      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
-      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      className="relative overflow-hidden bg-[#0F0F0F]"
+      style={{ minHeight: 'clamp(300px, 40vw, 540px)' }}
+    >
+      {/* Hero image — full bleed, object-cover */}
+      <picture>
+        <source srcSet="/images/actualites-hero.webp" type="image/webp" />
+        <img
+          src="/images/actualites-hero.png"
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={640}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: 'center center', display: 'block' }}
+          draggable={false}
+        />
+      </picture>
+
+      {/* Dark overlay for legibility */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(15,15,15,0.60) 0%, rgba(15,15,15,0.35) 42%, rgba(15,15,15,0.60) 78%, rgba(15,15,15,0.90) 100%)',
+        }}
+      />
+      {/* Gold radial glow */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse 55% 45% at 50% 55%, rgba(184,146,42,0.05) 0%, transparent 70%)' }}
+      />
+
+      {/* Text */}
+      <div
+        className="relative z-10 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 py-14 sm:py-24"
+        style={{ minHeight: 'inherit' }}
+      >
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
-          <div className="mb-10 flex items-center justify-center gap-4">
-            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
-            <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Blog &amp; Insights</span>
-            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+          <div className="mb-8 sm:mb-10 flex items-center justify-center gap-4">
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.55))' }} />
+            <span className="text-[10px] sm:text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Blog &amp; Insights</span>
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.55))' }} />
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-extralight tracking-tight leading-[1.06] text-[#EDE8DF]">
             {title}
           </h1>
-          <p className="mt-7 text-sm font-light leading-[1.9] text-[#6B6358] max-w-xl mx-auto">
+          <div className="mx-auto mt-6" style={{ width: 1, height: 36, background: 'linear-gradient(to bottom, rgba(184,146,42,0.7), transparent)' }} />
+          <p className="mt-5 text-sm font-light leading-[1.9] max-w-xl mx-auto" style={{ color: 'rgba(237,232,223,0.55)' }}>
             {subtitle}
           </p>
         </motion.div>
