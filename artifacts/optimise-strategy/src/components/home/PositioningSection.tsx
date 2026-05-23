@@ -73,11 +73,10 @@ export default function PositioningSection() {
   const { navigate } = useRouter();
 
   return (
-    <section ref={sectionRef} className="relative py-28 md:py-40 overflow-hidden">
+    <section ref={sectionRef} className="relative py-28 md:py-40 overflow-hidden pt-[63px] pb-[63px]">
       {/* Subtle vertical gold accent lines */}
       <div className="absolute top-0 left-[15%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.05] to-transparent hidden lg:block pointer-events-none" />
       <div className="absolute top-0 right-[20%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.04] to-transparent hidden lg:block pointer-events-none" />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl mb-20">
           <motion.div
@@ -87,7 +86,7 @@ export default function PositioningSection() {
             variants={staggerContainer}
           >
             <motion.div variants={fadeUp} custom={0}>
-              <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              <span className="text-center font-bold">
                 Notre vision
               </span>
             </motion.div>
