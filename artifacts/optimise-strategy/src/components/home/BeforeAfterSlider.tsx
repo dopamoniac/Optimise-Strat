@@ -188,7 +188,7 @@ export default function BeforeAfterSlider() {
 
                 {/* APRÈS label */}
                 <div className="relative z-10 mb-6 flex items-center gap-3">
-                  <span className="rounded-md bg-gold/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-gold-light">                                                                                                          </span>
+                  <span className="rounded-md bg-gold/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-gold-light">AVANT</span>
                   <span className="text-xs text-white/30 text-center">Après optimisation</span>
                 </div>
 
