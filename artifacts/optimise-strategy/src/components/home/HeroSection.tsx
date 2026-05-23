@@ -15,77 +15,50 @@ export default function HeroSection() {
       ref={sectionRef}
       className="relative flex flex-col overflow-hidden bg-[#111010] min-h-[calc(100dvh-4rem-1px)] sm:min-h-[calc(100dvh-5rem-1px)]"
     >
-
-      {/* ── MOBILE + TABLET background: static image, no video (below lg) ── */}
-      <div className="absolute inset-0 z-0 lg:hidden">
-        <img
-          src="/images/hero-bg.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          style={{ opacity: 0.28 }}
-          draggable={false}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(17,16,16,0.50) 0%, rgba(17,16,16,0.22) 45%, rgba(17,16,16,0.50) 78%, rgba(17,16,16,0.88) 100%)',
-          }}
-        />
-      </div>
-
-      {/* ── DESKTOP background: new cinematic video (lg+) ── */}
-      <div className="absolute inset-0 z-0 hidden lg:block">
+      {/* ── MOBILE background: uploaded cinematic video (hidden on sm+) ── */}
+      <div className="absolute inset-0 z-0 sm:hidden">
         <video
+          className="absolute inset-0 h-full w-full object-cover object-center"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          poster="/images/hero-bg.png"
-          style={{ opacity: 0.72 }}
+          style={{ opacity: 0.38 }}
         >
-          <source src="/videos/hero-desktop.mp4" type="video/mp4" />
+          <source src="/images/hero-mobile.mp4" type="video/mp4" />
         </video>
-
-        {/* Very soft vignette overlay — edges only, centre stays bright */}
+        {/* Gradient overlay — preserves text legibility + luxury feel */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 85% 80% at 50% 50%, transparent 35%, rgba(17,16,16,0.38) 75%, rgba(17,16,16,0.62) 100%)',
-          }}
-        />
-
-        {/* Minimal top-to-bottom haze — barely-there, preserves brightness */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(17,16,16,0.28) 0%, rgba(17,16,16,0.06) 30%, rgba(17,16,16,0.06) 65%, rgba(17,16,16,0.42) 100%)',
-          }}
-        />
-
-        {/* Smoke / haze texture — ultra-subtle warm-gold diffusion */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 70% 55% at 50% 42%, rgba(220,200,160,0.04) 0%, transparent 65%), radial-gradient(ellipse 40% 30% at 30% 70%, rgba(184,146,42,0.03) 0%, transparent 60%)',
+              'linear-gradient(to bottom, rgba(17,16,16,0.55) 0%, rgba(17,16,16,0.28) 40%, rgba(17,16,16,0.55) 75%, rgba(17,16,16,0.92) 100%)',
           }}
         />
       </div>
-
-      {/* Gold centre glow — both breakpoints */}
+      {/* ── DESKTOP background: original atmospheric video (hidden on mobile) ── */}
+      <div className="absolute inset-0 z-0 hidden sm:block">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-20"
+          poster="/images/hero-bg.png"
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#111010]/70 via-[#111010]/50 to-[#111010]/90" />
+      </div>
+      {/* Subtle centred radial glow */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
-          background: 'radial-gradient(ellipse 60% 40% at 50% 50%, rgba(184,146,42,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 40% at 50% 50%, rgba(184,146,42,0.05) 0%, transparent 70%)',
         }}
       />
-
       {/* Main content — grows to fill available space, centers content */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-4xl text-center">
@@ -196,7 +169,6 @@ export default function HeroSection() {
           </motion.div>
         </div>
       </div>
-
       {/* Scroll indicator — mobile only */}
       <motion.div
         initial={{ opacity: 0 }}
