@@ -251,7 +251,7 @@ export function SectionHeader({
           style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }}
         />
       </div>
-      <h2 className="font-serif text-3xl leading-tight tracking-tight md:text-4xl lg:text-5xl font-extrabold text-[#d4ad5a] text-center">
+      <h2 className="font-serif text-3xl leading-tight tracking-tight md:text-4xl lg:text-5xl font-extrabold text-center text-[#242121]">
         {title}
       </h2>
     </motion.div>

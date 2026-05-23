@@ -77,7 +77,6 @@ export default function InternationalPreviewSection() {
           />
         </svg>
       </div>
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="International"
@@ -102,10 +101,9 @@ export default function InternationalPreviewSection() {
               >
                 {/* Hover glow overlay */}
                 <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: 'inset 0 0 40px rgba(181, 137, 46, 0.05)' }} />
-
                 <div className="relative">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-4xl leading-none">
+                    <span className="text-4xl leading-none text-[#b8922a]">
                       {jurisdiction.flag}
                     </span>
                     <div>
