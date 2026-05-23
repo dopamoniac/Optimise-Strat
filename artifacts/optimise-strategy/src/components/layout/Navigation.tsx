@@ -130,7 +130,7 @@ export function Navigation() {
               className="flex items-center gap-3 group logo-hover-effect"
               aria-label="Accueil"
             >
-              <LogoMark size="large" />
+              <LogoMark />
             </button>
 
             {/* Desktop Navigation */}

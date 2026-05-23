@@ -16,31 +16,8 @@ export default function HeroSection() {
       className="relative flex flex-col overflow-hidden bg-[#111010] min-h-[calc(100dvh-4rem-1px)] sm:min-h-[calc(100dvh-5rem-1px)]"
     >
 
-      {/* ── MOBILE background: uploaded cinematic video (hidden on sm+) ── */}
-      <div className="absolute inset-0 z-0 sm:hidden">
-        <video
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          style={{ opacity: 0.38 }}
-        >
-          <source src="/images/hero-mobile.mp4" type="video/mp4" />
-        </video>
-        {/* Gradient overlay — preserves text legibility + luxury feel */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(17,16,16,0.55) 0%, rgba(17,16,16,0.28) 40%, rgba(17,16,16,0.55) 75%, rgba(17,16,16,0.92) 100%)',
-          }}
-        />
-      </div>
-
-      {/* ── DESKTOP background: original atmospheric video (hidden on mobile) ── */}
-      <div className="absolute inset-0 z-0 hidden sm:block">
+      {/* Background video */}
+      <div className="absolute inset-0 z-0">
         <video
           autoPlay
           muted
@@ -64,7 +41,7 @@ export default function HeroSection() {
       />
 
       {/* Main content — grows to fill available space, centers content */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-end sm:justify-center px-4 pb-16 pt-6 sm:py-12 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
 

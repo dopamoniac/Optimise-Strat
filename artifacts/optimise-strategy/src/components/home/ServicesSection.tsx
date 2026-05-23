@@ -34,7 +34,7 @@ export default function ServicesSection() {
                 key={service.slug}
                 variants={fadeUp}
                 custom={i}
-                className="premium-card-tilt card-gold-glow card-luxury group rounded-xl border border-border/60 p-6 hover:border-gold/20 md:p-8 text-[#100f0f] bg-[#f8f6f1] border-t-[#b5892e] border-r-[#b5892e] border-b-[#b5892e] border-l-[#b5892e] border-t-[3px] border-r-[3px] border-b-[3px] border-l-[3px] rounded-tl-[55px] rounded-tr-[55px] rounded-br-[55px] rounded-bl-[55px]"
+                className="premium-card-tilt card-gold-glow card-luxury group rounded-xl border border-border/60 p-6 hover:border-gold/20 md:p-8 text-[#100f0f] bg-[#181515]"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/5 transition-colors group-hover:border-gold/40 group-hover:bg-gold/10 icon-hover-bounce">
