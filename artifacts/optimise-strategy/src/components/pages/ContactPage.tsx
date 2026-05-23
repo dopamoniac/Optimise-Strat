@@ -144,6 +144,20 @@ const stagger: Variants = {
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
+      {/* Mobile */}
+      <img
+        src="/images/reserver-audit-mobile.webp"
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 block sm:hidden"
+        style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.55) 0%, rgba(10,9,9,0.40) 45%, rgba(10,9,9,0.65) 100%)' }}
+      />
+      {/* Desktop */}
       <img
         src="/images/reserver-audit-desktop.webp"
         alt=""
