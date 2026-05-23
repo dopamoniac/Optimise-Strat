@@ -12,7 +12,6 @@ import ComparisonSection from './ComparisonSection';
 import CaseStudiesPreviewSection from './CaseStudiesPreviewSection';
 import OffersPreviewSection from './OffersPreviewSection';
 import FaqSection from './FaqSection';
-import TestimonialsSection from './TestimonialsSection';
 import FinalCTASection from './FinalCTASection';
 import VideoTestimonialsSection from './VideoTestimonialsSection';
 import WhyChooseSection from './WhyChooseSection';
@@ -48,7 +47,6 @@ export default function HomePage() {
       <OffersPreviewSection />
       <LuxurySectionDivider />
       <FaqSection />
-      <TestimonialsSection />
       <VideoTestimonialsSection />
       <WhyChooseSection />
       <FinalCTASection />
