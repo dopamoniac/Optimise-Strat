@@ -393,14 +393,7 @@ export function Navigation() {
                 <div className="p-5 border-t border-gold/15">
                   <button
                     onClick={() => handleNavigate('contact')}
-                    className={cn(
-                      'w-full py-3.5 px-6 rounded-sm',
-                      'bg-gold text-white font-sans text-sm font-semibold',
-                      'uppercase tracking-[0.12em]',
-                      'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
-                      'border border-gold/30',
-                      'shadow-[0_2px_8px_rgba(181,137,46,0.25)]'
-                    )}
+                    className="w-full py-3.5 px-6 rounded-sm bg-gold text-white font-sans text-sm font-semibold uppercase tracking-[0.12em] btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300 border border-gold/30 shadow-[0_2px_8px_rgba(181,137,46,0.25)] rounded-tl-[222px] rounded-tr-[222px] rounded-br-[222px] rounded-bl-[222px] ml-[0px] mr-[0px] pt-[7px] pb-[7px]"
                   >
                     Prendre rendez-vous
                   </button>
