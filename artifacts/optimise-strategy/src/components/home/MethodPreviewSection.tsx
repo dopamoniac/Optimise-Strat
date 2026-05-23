@@ -55,7 +55,7 @@ export default function MethodPreviewSection() {
                   }`}
                 >
                   <span
-                    className="font-serif text-lg font-semibold md:text-xl text-[#ffffff]"
+                    className="font-serif text-lg font-semibold md:text-xl text-[#171510]"
                   >
                     {step.number}
                   </span>

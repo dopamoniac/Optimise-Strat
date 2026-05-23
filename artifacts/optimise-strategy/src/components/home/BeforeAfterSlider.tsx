@@ -186,7 +186,7 @@ export default function BeforeAfterSlider() {
               </div>
 
               {/* AFTER side — full width, left portion clipped by overlay */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-charcoal via-charcoal to-deep-black p-8 md:p-10">
+              <div className="absolute inset-0 rounded-2xl from-charcoal via-charcoal to-deep-black p-8 md:p-10 bg-[#f8f6f1]">
                 <div className="absolute inset-0 bg-gradient-to-l from-gold/5 to-transparent pointer-events-none" />
 
                 {/* APRÈS label */}
