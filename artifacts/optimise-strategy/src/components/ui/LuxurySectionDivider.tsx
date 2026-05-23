@@ -7,7 +7,6 @@
 export function LuxurySectionDivider() {
   return (
     <div className="luxury-section-divider" aria-hidden="true">
-      <div className="diamond" />
     </div>
   );
 }
