@@ -73,7 +73,7 @@ export default function PositioningSection() {
   const { navigate } = useRouter();
 
   return (
-    <section ref={sectionRef} className="relative py-28 md:py-40 overflow-hidden pt-[3px] pb-[3px]">
+    <section ref={sectionRef} className="relative py-28 md:py-40 overflow-hidden pt-[12px] pb-[12px]">
       {/* Subtle vertical gold accent lines */}
       <div className="absolute top-0 left-[15%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.05] to-transparent hidden lg:block pointer-events-none" />
       <div className="absolute top-0 right-[20%] w-px h-full bg-gradient-to-b from-transparent via-gold/[0.04] to-transparent hidden lg:block pointer-events-none" />
