@@ -167,6 +167,22 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
           />
         )}
+        {service.slug === 'comptabilite-conformite' && (
+          <>
+            <img
+              src="/images/comptabilite-conformite-desktop.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 hidden sm:block"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.55) 0%, rgba(10,9,9,0.40) 45%, rgba(10,9,9,0.65) 100%)' }}
+            />
+          </>
+        )}
         {service.slug === 'comptes-bancaires' && (
           <>
             {/* Mobile */}
