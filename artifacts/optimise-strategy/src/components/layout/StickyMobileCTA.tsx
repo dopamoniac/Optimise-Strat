@@ -59,14 +59,7 @@ export function StickyMobileCTA() {
             <div className="absolute -top-4 left-0 right-0 h-4 bg-gradient-to-t from-charcoal/80 to-transparent pointer-events-none" />
             <button
               onClick={handleCTA}
-              className={cn(
-                'w-full py-3.5 px-6 rounded-sm',
-                'bg-gold text-white font-sans text-sm font-semibold',
-                'uppercase tracking-[0.1em]',
-                'btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300',
-                'border border-gold/30',
-                'shadow-[0_-4px_20px_rgba(0,0,0,0.15)]'
-              )}
+              className="w-full py-3.5 px-6 rounded-sm bg-gold font-sans text-sm font-semibold uppercase tracking-[0.1em] btn-sweep btn-ripple hover:bg-gold-light transition-colors duration-300 border border-gold/30 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] border-t-[0.8px] border-r-[0.8px] border-b-[0.8px] border-l-[0.8px] rounded-tl-[3333px] rounded-tr-[3333px] rounded-br-[3333px] rounded-bl-[3333px] opacity-[1] text-[#ffffff] pl-[4px] pr-[4px] pt-[4px] pb-[4px] mt-[4px] mb-[4px] ml-[4px] mr-[4px]"
             >
               Réserver un audit gratuit
             </button>
