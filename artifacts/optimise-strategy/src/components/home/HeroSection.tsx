@@ -37,20 +37,28 @@ export default function HeroSection() {
           }}
         />
       </div>
-      {/* ── DESKTOP background: original atmospheric video (hidden on mobile) ── */}
+      {/* ── DESKTOP background: new luxury video (hidden on mobile) ── */}
       <div className="absolute inset-0 z-0 hidden sm:block">
         <video
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-20"
-          poster="/images/hero-bg.png"
+          preload="metadata"
+          poster="/images/hero-desktop-poster.webp"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          style={{ opacity: 0.72 }}
         >
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source src="/videos/hero-desktop.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#111010]/70 via-[#111010]/50 to-[#111010]/90" />
+        {/* Very soft veil — preserves bright luxury feel while keeping text legible */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(17,16,16,0.22) 0%, rgba(17,16,16,0.14) 38%, rgba(17,16,16,0.28) 75%, rgba(17,16,16,0.52) 100%)',
+          }}
+        />
       </div>
       {/* Subtle centred radial glow */}
       <div
