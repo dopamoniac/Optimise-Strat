@@ -64,7 +64,7 @@ export default function HeroSection() {
       />
 
       {/* Main content — grows to fill available space, centers content */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-end sm:justify-center px-4 pb-16 pt-6 sm:py-12 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
 
