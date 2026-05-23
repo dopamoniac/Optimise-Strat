@@ -169,6 +169,20 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
         )}
         {service.slug === 'comptes-bancaires' && (
           <>
+            {/* Mobile */}
+            <img
+              src="/images/ouverture-bancaire-mobile.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 block sm:hidden"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.58) 0%, rgba(10,9,9,0.42) 45%, rgba(10,9,9,0.68) 100%)' }}
+            />
+            {/* Desktop */}
             <img
               src="/images/ouverture-bancaire-desktop.webp"
               alt=""
