@@ -153,7 +153,7 @@ export default function EngagementStatsSection() {
             <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Notre engagement
             </span>
-            <h2 className="heading-glow inline-block font-serif text-3xl font-light leading-tight text-foreground md:text-4xl lg:text-5xl">
+            <h2 className="heading-glow inline-block font-serif text-3xl font-light leading-tight md:text-4xl lg:text-5xl text-[#b8922a] text-center">
               Ils nous font confiance
             </h2>
             <div className="mx-auto mt-6 h-px w-16 bg-gold/30" />
@@ -186,7 +186,6 @@ export default function EngagementStatsSection() {
           </div>
         </RevealOnScroll>
       </div>
-
       {/* Decorative corner accents */}
       <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border border-gold/[0.04]" />
       <div className="pointer-events-none absolute -bottom-20 -left-20 h-48 w-48 rounded-full border border-gold/[0.04]" />

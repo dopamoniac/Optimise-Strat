@@ -6,8 +6,8 @@ interface LogoMarkProps {
 
 export function LogoMark({ size = 'default', className = '', alwaysDark = false }: LogoMarkProps) {
   const filterClass = alwaysDark ? 'logo-img-dark' : 'logo-img';
-  const heightPx = size === 'large' ? 64 : 44;
-  const minWidthPx = Math.round(heightPx * 2.4);
+  const heightPx = size === 'large' ? 72 : 52;
+  const minWidthPx = Math.round(heightPx * 1.5);
   return (
     <img
       src="/images/logo-optimise.png"

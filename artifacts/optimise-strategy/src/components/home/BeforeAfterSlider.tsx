@@ -186,15 +186,13 @@ export default function BeforeAfterSlider() {
               </div>
 
               {/* AFTER side — full width, left portion clipped by overlay */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-charcoal via-charcoal to-deep-black p-8 md:p-10">
+              <div className="absolute inset-0 rounded-2xl from-charcoal via-charcoal to-deep-black p-8 md:p-10 bg-[#211818]">
                 <div className="absolute inset-0 bg-gradient-to-l from-gold/5 to-transparent pointer-events-none" />
 
                 {/* APRÈS label */}
                 <div className="relative z-10 mb-6 flex items-center gap-3">
-                  <span className="rounded-md bg-gold/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-gold-light">
-                    Après
-                  </span>
-                  <span className="text-xs text-white/30">Après optimisation</span>
+                  <span className="rounded-md bg-gold/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-gold-light">                                                                                                          </span>
+                  <span className="text-xs text-white/30 text-center">Après optimisation</span>
                 </div>
 
                 {/* After items — clipped from left */}
