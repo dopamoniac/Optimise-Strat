@@ -11,15 +11,43 @@ import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <section className="relative overflow-hidden bg-[#0F0F0F]" style={{ minHeight: 'clamp(320px, 45vw, 580px)' }}>
-      {/* Hero image — full bleed, object-cover */}
-      <img
-        src="/images/methode-hero.png"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center"
-        style={{ display: 'block' }}
-        draggable={false}
-      />
+      {/* Hero image — responsive: mobile image below sm, desktop image sm+ */}
+      <picture>
+        {/* Mobile: portrait/square crop — loaded only on narrow screens */}
+        <source
+          media="(max-width: 639px)"
+          srcSet="/images/methode-section-mobile.webp"
+          type="image/webp"
+          width={1080}
+          height={1080}
+        />
+        {/* Mobile PNG fallback */}
+        <source
+          media="(max-width: 639px)"
+          srcSet="/images/methode-section-mobile.png"
+          width={1080}
+          height={1080}
+        />
+        {/* Desktop: wide cinematic crop */}
+        <source
+          srcSet="/images/methode-section-desktop.webp"
+          type="image/webp"
+          width={1920}
+          height={780}
+        />
+        <img
+          src="/images/methode-section-desktop.png"
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={780}
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ display: 'block' }}
+          draggable={false}
+        />
+      </picture>
 
       {/* Layered dark overlay — preserves brand legibility + cinematic depth */}
       <div
