@@ -168,9 +168,6 @@ export default function BeforeAfterSlider() {
 
                 {/* AVANT label */}
                 <div className="relative z-10 mb-6 flex items-center gap-3">
-                  <span className="rounded-md bg-red-500/20 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-red-400">
-                    Avant
-                  </span>
                   <span className="text-xs text-white/30">Situation actuelle</span>
                 </div>
 
