@@ -10,19 +10,44 @@ import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
 function PageHero({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="relative py-20 sm:py-28 text-center overflow-hidden bg-[#0F0F0F]">
-      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
-      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-[#0F0F0F]" style={{ minHeight: 'clamp(320px, 45vw, 580px)' }}>
+      {/* Hero image — full bleed, object-cover */}
+      <img
+        src="/images/methode-hero.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+        style={{ display: 'block' }}
+        draggable={false}
+      />
+
+      {/* Layered dark overlay — preserves brand legibility + cinematic depth */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(15,15,15,0.62) 0%, rgba(15,15,15,0.40) 40%, rgba(15,15,15,0.62) 75%, rgba(15,15,15,0.88) 100%)',
+        }}
+      />
+      {/* Subtle gold centre glow */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse 55% 45% at 50% 55%, rgba(184,146,42,0.06) 0%, transparent 70%)' }}
+      />
+
+      {/* Text content */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 h-full" style={{ minHeight: 'inherit' }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}>
-          <div className="mb-10 flex items-center justify-center gap-4">
-            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
-            <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Notre méthode</span>
-            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+          <div className="mb-8 sm:mb-10 flex items-center justify-center gap-4">
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.55))' }} />
+            <span className="text-[10px] sm:text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">Notre méthode</span>
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.55))' }} />
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-extralight tracking-tight leading-[1.06] text-[#EDE8DF]">
             {title}
           </h1>
-          <p className="mt-7 text-sm font-light leading-[1.9] text-[#6B6358] max-w-xl mx-auto">
+          <div className="mx-auto mt-6 mb-0" style={{ width: 1, height: 36, background: 'linear-gradient(to bottom, rgba(184,146,42,0.7), transparent)' }} />
+          <p className="mt-5 text-sm font-light leading-[1.9] max-w-xl mx-auto" style={{ color: 'rgba(237,232,223,0.55)' }}>
             {subtitle}
           </p>
         </motion.div>
