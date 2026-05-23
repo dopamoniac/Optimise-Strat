@@ -1,0 +1,70 @@
+Update the homepage “Accueil” hero section.
+
+I will provide a new video file for the hero background. I want you to remove the existing background image and any old video currently used in the Accueil hero section, then replace it with the new video.
+
+Use this video path:
+public/videos/accueil-hero.mp4
+
+Use this poster fallback image path:
+public/images/accueil-hero-poster.jpg
+
+Important:
+Do not change the navbar.
+Do not change the hero text.
+Do not change the buttons.
+Do not change the typography, colors, layout, spacing, or animations of the existing hero content.
+Only replace the current hero background image/video with the new video background.
+
+Video background requirements:
+- Use a clean HTML5 video element.
+- The video must autoplay.
+- The video must loop.
+- The video must be muted.
+- The video must use playsInline for mobile.
+- Use preload="metadata" for faster loading.
+- Use the poster image as fallback.
+- The video must cover the full hero area perfectly.
+- The video must stay behind the hero content.
+- The hero content must remain above the video.
+
+Video CSS requirements:
+- position: absolute
+- top: 0
+- left: 0
+- width: 100%
+- height: 100%
+- object-fit: cover
+- z-index behind the content
+
+Overlay requirements:
+Do not make the hero too dark. I want the video to stay bright, premium, white/gold, and luxurious.
+
+Use a very soft dark overlay only for text readability:
+background: rgba(0, 0, 0, 0.18)
+
+If a gradient works better, use this soft gradient:
+background: linear-gradient(
+  180deg,
+  rgba(0, 0, 0, 0.10),
+  rgba(0, 0, 0, 0.20)
+)
+
+Do not use a strong dark overlay like 0.45 or 0.60.
+The final result must feel clean, airy, luxury, bright, white/gold, and premium.
+
+Performance requirements:
+- Remove old unused image imports related to the previous hero background.
+- Remove old unused video references related to the previous hero background.
+- Do not load unnecessary assets.
+- Do not add heavy JavaScript for the video.
+- Keep the video implementation lightweight and fast-loading.
+- Keep the hero responsive on desktop, tablet, and mobile.
+- Make sure the video does not break layout on mobile.
+
+Expected hero structure:
+1. Hero container with position relative and overflow hidden.
+2. Video background absolutely positioned.
+3. Soft overlay above the video.
+4. Existing hero content above the overlay.
+
+The final Accueil hero should use the new video background, load fast, look high quality, and keep the same website design style.
