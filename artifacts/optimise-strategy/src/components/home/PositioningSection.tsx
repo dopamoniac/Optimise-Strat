@@ -86,7 +86,7 @@ export default function PositioningSection() {
             variants={staggerContainer}
           >
             <motion.div variants={fadeUp} custom={0}>
-              <span className="text-center font-bold">
+              <span className="text-center font-bold text-[#b8922a]">
                 Notre vision
               </span>
             </motion.div>
