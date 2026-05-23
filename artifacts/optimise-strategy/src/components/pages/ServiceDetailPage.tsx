@@ -158,14 +158,30 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
       {/* Hero */}
       <section className="relative py-28 sm:py-36 overflow-hidden bg-[#0F0F0F]">
         {service.slug === 'creation-societes' && (
-          <img
-            src="/images/creation-societes-bg.webp"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
-          />
+          <>
+            {/* Mobile */}
+            <img
+              src="/images/creation-societes-mobile.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 block sm:hidden"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.55) 0%, rgba(10,9,9,0.40) 45%, rgba(10,9,9,0.65) 100%)' }}
+            />
+            {/* Desktop */}
+            <img
+              src="/images/creation-societes-bg.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+            />
+          </>
         )}
         {service.slug === 'developpement-business' && (
           <>
