@@ -19,7 +19,6 @@ import WhyChooseSection from './WhyChooseSection';
 import SavingsEstimatorSection from './SavingsEstimatorSection';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import ProcessStepsSection from './ProcessStepsSection';
-import ClientLogosSection from './ClientLogosSection';
 import EngagementStatsSection from './EngagementStatsSection';
 import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
 
@@ -39,7 +38,6 @@ export default function HomePage() {
       <InternationalPreviewSection />
       <LuxurySectionDivider />
       <TrustCredibilitySection />
-      <ClientLogosSection />
       <EngagementStatsSection />
       <ComparisonSection />
       <LuxurySectionDivider />
