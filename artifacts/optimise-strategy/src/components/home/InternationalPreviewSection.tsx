@@ -27,55 +27,30 @@ export default function InternationalPreviewSection() {
       id="international"
       className="relative overflow-hidden bg-charcoal py-24 md:py-32"
     >
-      {/* Decorative map-like CSS elements */}
+      {/* Responsive background image — desktop / mobile */}
       <div className="pointer-events-none absolute inset-0">
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(181,137,46,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(181,137,46,0.5) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-        {/* Decorative circles */}
-        <div className="absolute left-[15%] top-[20%] h-32 w-32 rounded-full border border-gold/5" />
-        <div className="absolute left-[55%] top-[30%] h-48 w-48 rounded-full border border-gold/5" />
-        <div className="absolute left-[35%] top-[60%] h-24 w-24 rounded-full border border-gold/5" />
-        <div className="absolute left-[75%] top-[50%] h-36 w-36 rounded-full border border-gold/5" />
-        {/* Connection lines */}
-        <svg
-          className="absolute inset-0 h-full w-full"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <line
-            x1="20%"
-            y1="25%"
-            x2="55%"
-            y2="35%"
-            stroke="#B5892E"
-            strokeWidth="0.5"
-            opacity="0.08"
+        <picture>
+          <source
+            srcSet="/images/international-desktop.webp"
+            type="image/webp"
+            media="(min-width: 640px)"
           />
-          <line
-            x1="55%"
-            y1="35%"
-            x2="80%"
-            y2="55%"
-            stroke="#B5892E"
-            strokeWidth="0.5"
-            opacity="0.08"
+          <source
+            srcSet="/images/international-mobile.webp"
+            type="image/webp"
           />
-          <line
-            x1="40%"
-            y1="65%"
-            x2="20%"
-            y2="25%"
-            stroke="#B5892E"
-            strokeWidth="0.5"
-            opacity="0.08"
+          <img
+            src="/images/international-desktop.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            style={{ opacity: 0.30 }}
           />
-        </svg>
+        </picture>
+        {/* Dark veil to keep card text legible */}
+        <div className="absolute inset-0 bg-charcoal/60" />
       </div>
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
