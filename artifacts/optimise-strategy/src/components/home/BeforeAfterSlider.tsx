@@ -55,8 +55,8 @@ const STATS_CARDS = [
 
 function SliderItem({ item, variant }: { item: typeof BEFORE_ITEMS[number]; variant: 'before' | 'after' }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/5 py-3.5 last:border-b-0">
-      <span className="text-sm text-white/60">{item.label}</span>
+    <div className="flex items-center justify-between gap-4 border-b border-white/5 py-3.5 last:border-b-0 text-[#000000] bg-[#ffffff]">
+      <span className="text-sm text-[#00000099]">{item.label}</span>
       <span
         className={`font-serif text-lg font-light ${
           variant === 'before' ? 'text-red-400/90' : 'text-gold-light'
@@ -183,7 +183,7 @@ export default function BeforeAfterSlider() {
               </div>
 
               {/* AFTER side — full width, left portion clipped by overlay */}
-              <div className="absolute inset-0 rounded-2xl from-charcoal via-charcoal to-deep-black p-8 md:p-10 bg-[#211818]">
+              <div className="absolute inset-0 rounded-2xl from-charcoal via-charcoal to-deep-black p-8 md:p-10 border-t-[#4f4040] border-r-[#4f4040] border-b-[#4f4040] border-l-[#4f4040] bg-[#ffffff]">
                 <div className="absolute inset-0 bg-gradient-to-l from-gold/5 to-transparent pointer-events-none" />
 
                 {/* APRÈS label */}
