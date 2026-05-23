@@ -145,13 +145,7 @@ export function Navigation() {
                 >
                   <button
                     onClick={() => handleNavigate(item.hash)}
-                    className={cn(
-                      'nav-link-hover px-3 xl:px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.1em]',
-                      'transition-colors duration-300 flex items-center gap-1',
-                      isActive(item.hash)
-                        ? 'text-gold'
-                        : 'text-foreground/70 hover:text-gold'
-                    )}
+                    className="nav-link-hover px-3 xl:px-4 py-2 font-sans font-medium uppercase tracking-[0.1em] transition-colors duration-300 flex items-center gap-1 text-foreground/70 hover:text-gold text-[9px]"
                   >
                     {item.label}
                     {item.label === 'Services' && (
@@ -296,7 +290,6 @@ export function Navigation() {
           )}
         </AnimatePresence>
       </header>
-
       {/* Mobile Slide-in Panel */}
       <AnimatePresence>
         {isMobileOpen && (
@@ -417,10 +410,8 @@ export function Navigation() {
           </>
         )}
       </AnimatePresence>
-
       {/* Search Overlay */}
       <SearchOverlay />
-
       {/* Spacer for fixed header */}
       <div className="h-[calc(4rem+1px)] sm:h-[calc(5rem+1px)]" />
     </>
