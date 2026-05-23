@@ -15,7 +15,6 @@ export default function HeroSection() {
       ref={sectionRef}
       className="relative flex flex-col overflow-hidden bg-[#111010] min-h-[calc(100dvh-4rem-1px)] sm:min-h-[calc(100dvh-5rem-1px)]"
     >
-
       {/* ── MOBILE background: uploaded cinematic video (hidden on sm+) ── */}
       <div className="absolute inset-0 z-0 sm:hidden">
         <video
@@ -38,7 +37,6 @@ export default function HeroSection() {
           }}
         />
       </div>
-
       {/* ── DESKTOP background: original atmospheric video (hidden on mobile) ── */}
       <div className="absolute inset-0 z-0 hidden sm:block">
         <video
@@ -54,7 +52,6 @@ export default function HeroSection() {
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-[#111010]/70 via-[#111010]/50 to-[#111010]/90" />
       </div>
-
       {/* Subtle centred radial glow */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
@@ -62,7 +59,6 @@ export default function HeroSection() {
           background: 'radial-gradient(ellipse 60% 40% at 50% 50%, rgba(184,146,42,0.05) 0%, transparent 70%)',
         }}
       />
-
       {/* Main content — grows to fill available space, centers content */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-4xl text-center">
@@ -138,8 +134,8 @@ export default function HeroSection() {
               className="mx-auto max-w-[440px] text-sm font-light leading-[1.85] tracking-wide"
               style={{ color: '#6B6358' }}
             >
-              Architectures juridiques et fiscales sur mesure. Nous sécurisons votre patrimoine et accompagnons votre expansion internationale — en toute conformité.
-            </motion.p>
+
+            Architectures juridiques et fiscales sur mesure. Nous sécurisons votre patrimoine et accompagnons votre expansion internationale — en toute conformité.</motion.p>
 
             {/* CTA buttons */}
             <motion.div
@@ -173,7 +169,6 @@ export default function HeroSection() {
           </motion.div>
         </div>
       </div>
-
       {/* Trust strip — pinned to bottom of the hero section */}
       <div className="relative z-10 hidden sm:flex items-center justify-center gap-8 lg:gap-12 px-8 pb-7 pt-2">
         {['Cabinet Français Agréé', '47+ Juridictions', 'Conformité Totale', 'Depuis 2012', 'Discrétion Absolue'].map((item) => (
@@ -191,7 +186,6 @@ export default function HeroSection() {
           </div>
         ))}
       </div>
-
       {/* Scroll indicator — mobile only */}
       <motion.div
         initial={{ opacity: 0 }}
