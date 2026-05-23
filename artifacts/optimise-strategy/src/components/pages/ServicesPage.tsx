@@ -88,7 +88,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-muted-foreground text-base sm:text-lg font-light leading-relaxed text-muted-gradient"
+            className="text-base sm:text-lg font-light leading-relaxed text-muted-gradient pl-[0px] mt-[23px] mb-[23px]"
           >
             Chaque prestation est conduite selon la même exigence de rigueur et
             de conformité. Notre approche transversale intègre les dimensions
