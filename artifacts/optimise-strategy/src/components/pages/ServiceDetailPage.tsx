@@ -167,6 +167,16 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
             className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
           />
         )}
+        {service.slug === 'deploiement-international' && (
+          <img
+            src="/images/deploiement-international-desktop.webp"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+          />
+        )}
         {service.slug === 'holding-groupe' && (
           <>
             <img
