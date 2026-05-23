@@ -47,16 +47,16 @@ export default function HeroSection() {
           preload="metadata"
           poster="/images/hero-desktop-poster.webp"
           className="absolute inset-0 h-full w-full object-cover object-center"
-          style={{ opacity: 0.72 }}
+          style={{ opacity: 0.45 }}
         >
           <source src="/videos/hero-desktop.mp4" type="video/mp4" />
         </video>
-        {/* Very soft veil — preserves bright luxury feel while keeping text legible */}
+        {/* Soft veil — enough contrast for text without killing the luxury brightness */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(17,16,16,0.22) 0%, rgba(17,16,16,0.14) 38%, rgba(17,16,16,0.28) 75%, rgba(17,16,16,0.52) 100%)',
+              'linear-gradient(to bottom, rgba(17,16,16,0.35) 0%, rgba(17,16,16,0.22) 38%, rgba(17,16,16,0.42) 75%, rgba(17,16,16,0.68) 100%)',
           }}
         />
       </div>
