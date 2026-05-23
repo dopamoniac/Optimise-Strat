@@ -168,14 +168,24 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           />
         )}
         {service.slug === 'holding-groupe' && (
-          <img
-            src="/images/holding-desktop.webp"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
-          />
+          <>
+            <img
+              src="/images/holding-mobile.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+            />
+            <img
+              src="/images/holding-desktop.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+            />
+          </>
         )}
         {service.slug === 'structuration-fiscale' && (
           <>
