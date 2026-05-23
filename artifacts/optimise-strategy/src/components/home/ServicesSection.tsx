@@ -13,7 +13,7 @@ export default function ServicesSection() {
   const { navigate } = useRouter();
 
   return (
-    <section id="services" className="bg-background py-24 md:py-32">
+    <section id="services" className="bg-background py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Nos expertises"
