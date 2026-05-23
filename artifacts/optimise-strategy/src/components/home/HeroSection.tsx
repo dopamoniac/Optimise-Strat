@@ -169,23 +169,6 @@ export default function HeroSection() {
           </motion.div>
         </div>
       </div>
-      {/* Trust strip — pinned to bottom of the hero section */}
-      <div className="relative z-10 hidden sm:flex items-center justify-center gap-8 lg:gap-12 px-8 pb-7 pt-2">
-        {['Discrétion Absolue'].map((item) => (
-          <div key={item} className="flex items-center gap-2">
-            <div
-              className="h-[3px] w-[3px] rounded-full flex-shrink-0"
-              style={{ background: '#B8922A' }}
-            />
-            <span
-              className="text-[10px] font-sans font-medium uppercase tracking-[0.14em]"
-              style={{ color: '#3D3830' }}
-            >
-              {item}
-            </span>
-          </div>
-        ))}
-      </div>
       {/* Scroll indicator — mobile only */}
       <motion.div
         initial={{ opacity: 0 }}
