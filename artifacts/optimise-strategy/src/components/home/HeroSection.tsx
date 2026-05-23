@@ -16,8 +16,31 @@ export default function HeroSection() {
       className="relative flex flex-col overflow-hidden bg-[#111010] min-h-[calc(100dvh-4rem-1px)] sm:min-h-[calc(100dvh-5rem-1px)]"
     >
 
-      {/* Background video */}
-      <div className="absolute inset-0 z-0">
+      {/* ── MOBILE background: uploaded cinematic video (hidden on sm+) ── */}
+      <div className="absolute inset-0 z-0 sm:hidden">
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          style={{ opacity: 0.38 }}
+        >
+          <source src="/images/hero-mobile.mp4" type="video/mp4" />
+        </video>
+        {/* Gradient overlay — preserves text legibility + luxury feel */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(17,16,16,0.55) 0%, rgba(17,16,16,0.28) 40%, rgba(17,16,16,0.55) 75%, rgba(17,16,16,0.92) 100%)',
+          }}
+        />
+      </div>
+
+      {/* ── DESKTOP background: original atmospheric video (hidden on mobile) ── */}
+      <div className="absolute inset-0 z-0 hidden sm:block">
         <video
           autoPlay
           muted
