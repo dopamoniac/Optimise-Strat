@@ -1,39 +1,26 @@
 interface LogoMarkProps {
   size?: 'default' | 'large';
   className?: string;
+  alwaysDark?: boolean;
 }
 
-export function LogoMark({ size = 'default', className = '' }: LogoMarkProps) {
-  const dimensions = size === 'large' ? 80 : 48;
-
+export function LogoMark({ size = 'default', className = '', alwaysDark = false }: LogoMarkProps) {
+  const filterClass = alwaysDark ? 'logo-img-dark' : 'logo-img';
+  const heightPx = size === 'large' ? 64 : 44;
+  const minWidthPx = Math.round(heightPx * 2.4);
   return (
-    <svg
-      width={dimensions}
-      height={dimensions}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-label="OPTIMISE Strategy"
-    >
-      <circle
-        className="logo-gold-circle"
-        cx="24"
-        cy="24"
-        r="23"
-        stroke="#B5892E"
-        strokeWidth="1.5"
-        fill="none"
-      />
-      <line
-        x1="12"
-        y1="24"
-        x2="36"
-        y2="24"
-        stroke="#B5892E"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      src="/images/logo-optimise.png"
+      alt="OPTIMISE Strategy"
+      style={{
+        height: heightPx,
+        minWidth: minWidthPx,
+        width: 'auto',
+        display: 'block',
+        flexShrink: 0,
+      }}
+      className={`${filterClass} ${className}`}
+      draggable={false}
+    />
   );
 }

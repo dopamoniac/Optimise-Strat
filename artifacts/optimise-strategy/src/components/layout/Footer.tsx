@@ -66,15 +66,7 @@ export function Footer() {
               className="flex items-center gap-3 self-start"
               aria-label="Accueil"
             >
-              <LogoMark className="flex-shrink-0 [&_circle]:stroke-[#D6B76A] [&_line]:stroke-[#D6B76A]" />
-              <div className="flex flex-col">
-                <span className="text-[13px] font-sans font-medium tracking-[0.16em] text-ivory">
-                  OPTIMISE<span className="font-serif font-light italic text-gold-light ml-1" style={{ fontSize: 15 }}>Strategy</span>
-                </span>
-                <span className="text-[10px] font-sans text-ivory/40 tracking-[0.06em] mt-0.5">
-                  Architectures Juridiques & Fiscales Sur Mesure
-                </span>
-              </div>
+              <LogoMark alwaysDark className="flex-shrink-0 opacity-90" />
             </button>
             <p className="font-sans text-sm text-ivory/50 leading-relaxed">
               Cabinet spécialisé en architectures juridiques, fiscales et patrimoniales

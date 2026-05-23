@@ -785,6 +785,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   transform: scale(1.02);
 }
 
+/* Logo image — light mode: natural gold+black; dark mode: all-white crisp */
+.logo-img {
+  filter: none;
+}
+.dark .logo-img {
+  filter: brightness(0) invert(1);
+}
+
+/* Logo image forced white — for always-dark surfaces (footer, etc.) */
+.logo-img-dark {
+  filter: brightness(0) invert(1);
+}
+
 /* Premium dark mode mega menu */
 .dark .mega-menu-dropdown {
   background: #1A1A1A;

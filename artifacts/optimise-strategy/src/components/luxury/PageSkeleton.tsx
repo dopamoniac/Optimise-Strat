@@ -30,7 +30,7 @@ export function PageSkeleton() {
           className="flex flex-col items-center gap-6"
         >
           {/* Logo */}
-          <LogoMark className="w-16 h-16 [&_circle]:stroke-gold [&_line]:stroke-gold" />
+          <LogoMark size="large" />
 
           {/* Pulsing gold dot */}
           <div className="relative flex items-center justify-center h-2">

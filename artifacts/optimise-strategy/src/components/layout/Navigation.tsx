@@ -131,9 +131,6 @@ export function Navigation() {
               aria-label="Accueil"
             >
               <LogoMark />
-              <span className="hidden sm:block text-[13px] font-sans font-medium tracking-[0.16em] text-deep-black dark:text-ivory">
-                OPTIMISE<span className="font-serif font-light italic text-gold ml-1" style={{ fontSize: 15 }}>Strategy</span>
-              </span>
             </button>
 
             {/* Desktop Navigation */}
@@ -328,10 +325,7 @@ export function Navigation() {
                 <div className="h-[2px] w-full bg-gradient-to-r from-gold via-gold-light to-gold" />
                 <div className="flex items-center justify-between p-5 border-b border-gold/10">
                   <div className="flex items-center gap-3">
-                    <LogoMark className="flex-shrink-0" />
-                    <span className="text-[13px] font-sans font-medium tracking-[0.16em] text-deep-black dark:text-ivory">
-                      OPTIMISE<span className="font-serif font-light italic text-gold ml-1" style={{ fontSize: 15 }}>Strategy</span>
-                    </span>
+                    <LogoMark />
                   </div>
                   <button
                     onClick={() => setIsMobileOpen(false)}
