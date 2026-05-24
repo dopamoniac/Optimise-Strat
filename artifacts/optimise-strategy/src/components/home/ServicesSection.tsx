@@ -13,7 +13,7 @@ export default function ServicesSection() {
   const { navigate } = useRouter();
 
   return (
-    <section id="services" className="relative overflow-hidden py-12 md:py-16" style={{ backgroundColor: '#ffffff' }}>
+    <section id="services" className="relative overflow-hidden py-12 md:py-16" style={{ backgroundColor: '#f8f6f1' }}>
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Nos expertises"
