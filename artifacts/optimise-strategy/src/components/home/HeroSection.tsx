@@ -85,7 +85,9 @@ export default function HeroSection() {
               <span
                 className="text-[9px] sm:text-[10px] font-sans font-medium tracking-[0.28em] sm:tracking-[0.32em]"
                 style={{ color: '#B8922A' }}
-              >ARCHITECTURES STRATÉGIQUES · Londres & Nice</span>
+              >
+                ARCHITECTURES STRATÉGIQUES · PARIS
+              </span>
               <div
                 className="h-px w-12 sm:w-16"
                 style={{ background: 'linear-gradient(to left, transparent, #B8922A)' }}
