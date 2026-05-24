@@ -1,0 +1,164 @@
+Ajoute un nouveau service au site : “TUP — Transmission Universelle de Patrimoine”.
+
+IMPORTANT :
+Avant d’implémenter, analyse la structure actuelle du site et reproduis exactement la forme utilisée par les autres services :
+- même structure de données
+- même format de carte service
+- même structure de page ou section détaillée
+- même système d’icônes
+- mêmes espacements, typographies, couleurs et comportements responsive
+
+Ne redesign pas tout le site.
+Ne modifie pas le logo.
+Ne casse pas la navigation, les routes, les formulaires, le SEO, l’admin, le backend ou les fonctionnalités existantes.
+Conserve l’identité actuelle premium du site : fond sombre, bleu nuit, noir, accents champagne/or.
+
+SERVICE À AJOUTER :
+
+Titre :
+TUP & restructuration sociétaire
+
+Sous-titre :
+Transmission Universelle de Patrimoine
+
+Description courte :
+Accompagnement dans les opérations de Transmission Universelle de Patrimoine pour simplifier, absorber ou réorganiser une structure sociétaire dans un cadre juridique et fiscal sécurisé.
+
+Description détaillée :
+Nous accompagnons les dirigeants, holdings et associés uniques dans la mise en place d’opérations de Transmission Universelle de Patrimoine. Cette opération permet de transmettre l’intégralité du patrimoine d’une société à son associé unique, notamment dans le cadre d’une simplification de groupe, d’une absorption de filiale ou d’une réorganisation juridique.
+
+Ce service doit être présenté comme un service premium de restructuration juridique et stratégique, et non comme une simple formalité administrative.
+
+EMPLACEMENTS À MODIFIER :
+
+1. PAGE D’ACCUEIL
+
+Ajoute une nouvelle carte service dans la section services de la page d’accueil.
+
+La carte doit suivre exactement le même design, les mêmes animations, la même structure et le même comportement responsive que les autres cartes services existantes.
+
+Contenu de la carte :
+
+TUP & restructuration sociétaire
+Transmission Universelle de Patrimoine
+Simplification, absorption et réorganisation de structures sociétaires dans un cadre légal, cohérent et sécurisé.
+
+2. SECTION / PAGE SERVICES
+
+Ajoute ce service comme un service indépendant complet, au même niveau que les autres services déjà présents.
+
+Il doit avoir son propre bloc détaillé ou sa propre page selon l’architecture actuelle du site.
+
+Utilise la même structure que les services existants, par exemple :
+- À qui s’adresse ce service
+- Problématiques traitées
+- Ce que nous faisons
+- Processus
+- Livrables
+- Note de conformité juridique
+
+Contenu suggéré :
+
+À qui s’adresse ce service :
+Dirigeants, associés uniques, holdings et groupes souhaitant simplifier une structure, absorber une filiale ou réorganiser leur architecture juridique.
+
+Problématiques traitées :
+- Structure sociétaire devenue trop complexe
+- Filiale détenue à 100% à absorber
+- Volonté de simplifier un groupe de sociétés
+- Besoin de réduire les coûts administratifs
+- Nécessité de sécuriser les impacts juridiques, fiscaux et comptables
+
+Ce que nous faisons :
+- Analyse de la structure existante
+- Étude de faisabilité de la TUP
+- Vérification des implications juridiques, fiscales et comptables
+- Coordination avec les partenaires juridiques, comptables et fiscaux
+- Accompagnement dans la dissolution sans liquidation
+- Suivi de l’opération jusqu’à finalisation
+
+Processus :
+- Audit de structure
+- Validation juridique et fiscale
+- Préparation de l’opération
+- Coordination des formalités
+- Transmission et suivi
+
+Livrables :
+- Analyse de faisabilité
+- Plan de restructuration
+- Dossier opérationnel
+- Coordination juridique
+- Suivi comptable et fiscal
+
+Note de conformité :
+La Transmission Universelle de Patrimoine est étudiée au cas par cas et mise en œuvre avec des professionnels habilités, dans le respect du droit des sociétés et des obligations fiscales applicables.
+
+3. TABLEAU DES FORMULES / PACKS
+
+Ajoute une nouvelle ligne dans le tableau comparatif des formules.
+
+La ligne doit s’appeler :
+TUP & restructuration sociétaire
+
+Elle doit apparaître entre :
+- Pack Structuration
+et
+- Pack Premium
+
+Disponibilité dans les packs :
+- Pack Création : non inclus
+- Pack Structuration : inclus
+- Pack Premium : inclus
+- Pack 360° : inclus
+
+Si le tableau accepte une courte note ou un tooltip, ajoute :
+Transmission Universelle de Patrimoine, absorption de filiale et simplification de structure.
+
+La nouvelle ligne doit suivre exactement le même style visuel que les autres lignes du tableau : mêmes icônes, mêmes couleurs, mêmes espacements, même comportement mobile.
+
+4. NAVIGATION / LIENS
+
+Si le site utilise des pages services ou des ancres, ajoute le lien du nouveau service en suivant exactement le même modèle que les autres services.
+
+Slug suggéré :
+tup-transmission-universelle-patrimoine
+
+Si une icône est nécessaire, choisis une icône sérieuse, juridique ou corporate déjà disponible dans le projet.
+
+Icônes suggérées :
+FileCheck, Landmark, Scale ou GitMerge
+
+Utilise uniquement une icône déjà disponible dans le projet.
+
+EXIGENCES DESIGN :
+
+- Le nouveau service doit reprendre exactement le design des autres services.
+- Ne crée pas un layout différent uniquement pour ce service.
+- Conserve une ambiance premium, juridique, stratégique et institutionnelle.
+- Pas d’icône cartoon.
+- Pas de design SaaS générique.
+- Pas de section dupliquée.
+- Le rendu doit être parfaitement responsive sur desktop et mobile.
+- Le texte doit rester lisible, élégant et bien espacé.
+
+TON JURIDIQUE :
+
+Utilise un français professionnel.
+Évite les promesses agressives.
+Ne dis pas que la TUP est toujours avantageuse.
+Explique clairement que cette opération nécessite une validation au cas par cas sur les plans juridique, fiscal et comptable.
+
+VÉRIFICATION FINALE :
+
+Après implémentation, vérifie que :
+- Le nouveau service apparaît sur la page d’accueil.
+- Le nouveau service apparaît comme un service indépendant dans la section ou page services.
+- Le tableau des formules contient la nouvelle ligne.
+- Le service est inclus dans Pack Structuration, Pack Premium et Pack 360°.
+- Le service n’est pas inclus dans Pack Création.
+- Aucun contenu n’est dupliqué.
+- Aucun import n’est cassé.
+- Aucune route n’est cassée.
+- Il n’y a aucune erreur TypeScript.
+- Le rendu mobile reste propre et premium.

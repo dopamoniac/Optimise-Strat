@@ -56,7 +56,6 @@ export default function InternationalPreviewSection() {
           <line x1="40%" y1="65%" x2="20%" y2="25%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
         </svg>
       </div>
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
@@ -97,7 +96,7 @@ export default function InternationalPreviewSection() {
             >
               <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: 'inset 0 0 40px rgba(181, 137, 46, 0.05)' }} />
               <div className="relative flex items-center gap-3">
-                <span className="text-3xl leading-none">{jurisdiction.flag}</span>
+                <span className="text-3xl leading-none text-[#b8922a]">{jurisdiction.flag}</span>
                 <div>
                   <p className="font-serif text-sm font-medium text-white">{jurisdiction.name}</p>
                   <p className="text-[10px] text-gold/50 mt-0.5">{jurisdiction.region}</p>
