@@ -386,6 +386,36 @@ export const JURISDICTIONS = [
     advantages: ["Régime IP favorable", "Dividendes non imposables", "Membre de l'UE", "Réseau de traités"],
     compliance: "Substance requise, respect de la directive anti-abus, obligations déclaratives complètes.",
   },
+  {
+    slug: "andorre",
+    name: "Andorre",
+    flag: "🇦🇩",
+    region: "Europe — Pyrénées",
+    strategicUse: "Résidence fiscale et structuration pour les entrepreneurs à forte mobilité. Fiscalité attractive dans un cadre européen stable et conforme.",
+    idealProfile: "Entrepreneurs, dirigeants et indépendants souhaitant établir leur résidence fiscale en Europe avec une fiscalité réduite.",
+    advantages: ["Impôt sur le revenu plafonné à 10%", "IS attractif", "Stabilité politique et juridique", "Proximité Europe"],
+    compliance: "Résidence effective requise, substance économique, obligations déclaratives andorranes.",
+  },
+  {
+    slug: "portugal",
+    name: "Portugal",
+    flag: "🇵🇹",
+    region: "Europe du Sud",
+    strategicUse: "Résidence NHR (Non-Habitual Resident) et structuration européenne. Cadre fiscal favorable pour les revenus étrangers sous conditions.",
+    idealProfile: "Entrepreneurs, consultants et indépendants souhaitant s'établir en Europe avec un régime fiscal optimisé.",
+    advantages: ["Régime NHR sur 10 ans", "Exonération sous conditions sur revenus étrangers", "Membre de l'UE", "Qualité de vie élevée"],
+    compliance: "Résidence effective, respect des conditions NHR, obligations déclaratives portugaises.",
+  },
+  {
+    slug: "espagne",
+    name: "Espagne",
+    flag: "🇪🇸",
+    region: "Europe du Sud",
+    strategicUse: "Loi Beckham et structuration pour les non-résidents fiscaux espagnols. Cadre juridique solide au sein de l'UE.",
+    idealProfile: "Dirigeants, cadres et entrepreneurs s'installant en Espagne depuis l'étranger avec revenus internationaux.",
+    advantages: ["Régime impatrié avantageux", "IS compétitif", "Membre de l'UE", "Réseau de conventions fiscales"],
+    compliance: "Résidence fiscale espagnole, substance requise, obligations déclaratives complètes.",
+  },
 ];
 
 // Offers

@@ -1,35 +1,43 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Check, ChevronDown, ArrowRight } from 'lucide-react';
+import { ArrowRight, Globe } from 'lucide-react';
 import { JURISDICTIONS } from '@/lib/constants';
 import { useRouter } from '@/lib/router';
-import { staggerContainer, fadeUp, AnimatedSection, SectionHeader } from './sections';
+import { staggerContainer, fadeUp, AnimatedSection } from './sections';
+
+const FEATURED_SLUGS = [
+  'france',
+  'luxembourg',
+  'dubai',
+  'royaume-uni',
+  'etats-unis',
+  'hong-kong',
+  'singapour',
+  'estonie',
+  'chypre',
+  'andorre',
+  'portugal',
+  'espagne',
+];
 
 export default function InternationalPreviewSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const { navigate } = useRouter();
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
 
-  const featuredJurisdictions = [
-    JURISDICTIONS.find((j) => j.slug === 'france')!,
-    JURISDICTIONS.find((j) => j.slug === 'luxembourg')!,
-    JURISDICTIONS.find((j) => j.slug === 'dubai')!,
-    JURISDICTIONS.find((j) => j.slug === 'royaume-uni')!,
-    JURISDICTIONS.find((j) => j.slug === 'singapour')!,
-    JURISDICTIONS.find((j) => j.slug === 'estonie')!,
-  ].filter(Boolean);
+  const featured = FEATURED_SLUGS
+    .map((slug) => JURISDICTIONS.find((j) => j.slug === slug))
+    .filter(Boolean) as typeof JURISDICTIONS;
 
   return (
     <section
       id="international"
       className="relative overflow-hidden bg-charcoal py-24 md:py-32"
     >
-      {/* Decorative map-like CSS elements */}
+      {/* Decorative background */}
       <div className="pointer-events-none absolute inset-0">
-        {/* Grid pattern */}
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
@@ -38,130 +46,101 @@ export default function InternationalPreviewSection() {
             backgroundSize: '60px 60px',
           }}
         />
-        {/* Decorative circles */}
         <div className="absolute left-[15%] top-[20%] h-32 w-32 rounded-full border border-gold/5" />
         <div className="absolute left-[55%] top-[30%] h-48 w-48 rounded-full border border-gold/5" />
         <div className="absolute left-[35%] top-[60%] h-24 w-24 rounded-full border border-gold/5" />
         <div className="absolute left-[75%] top-[50%] h-36 w-36 rounded-full border border-gold/5" />
-        {/* Connection lines */}
-        <svg
-          className="absolute inset-0 h-full w-full"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <line
-            x1="20%"
-            y1="25%"
-            x2="55%"
-            y2="35%"
-            stroke="#B5892E"
-            strokeWidth="0.5"
-            opacity="0.08"
-          />
-          <line
-            x1="55%"
-            y1="35%"
-            x2="80%"
-            y2="55%"
-            stroke="#B5892E"
-            strokeWidth="0.5"
-            opacity="0.08"
-          />
-          <line
-            x1="40%"
-            y1="65%"
-            x2="20%"
-            y2="25%"
-            stroke="#B5892E"
-            strokeWidth="0.5"
-            opacity="0.08"
-          />
+        <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20%" y1="25%" x2="55%" y2="35%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
+          <line x1="55%" y1="35%" x2="80%" y2="55%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
+          <line x1="40%" y1="65%" x2="20%" y2="25%" stroke="#B5892E" strokeWidth="0.5" opacity="0.08" />
         </svg>
       </div>
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          label="International"
-          title="Une présence stratégique à travers le monde"
-        />
 
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="mb-16 text-center"
+        >
+          <div className="mb-8 flex items-center justify-center gap-4">
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.5))' }} />
+            <span className="text-[10.5px] font-sans font-medium uppercase tracking-[0.26em] text-gold">International</span>
+            <div className="h-px w-10" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.5))' }} />
+          </div>
+          <h2 className="font-serif text-3xl leading-tight tracking-tight md:text-4xl lg:text-5xl font-extrabold text-center text-[#b8922a] mb-6">
+            Déploiement international stratégique
+          </h2>
+          <p className="mx-auto max-w-2xl text-sm font-light leading-[1.9] text-white/50">
+            Nous accompagnons les entrepreneurs dans la structuration de leur activité en France, en Europe et à l'international, uniquement lorsque la juridiction choisie est cohérente avec leur profil, leur résidence fiscale, leur activité et leurs objectifs.
+          </p>
+        </motion.div>
+
+        {/* Jurisdiction cards */}
         <motion.div
           ref={ref}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
           variants={staggerContainer}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
         >
-          {featuredJurisdictions.map((jurisdiction, i) => {
-            const isExpanded = expandedSlug === jurisdiction.slug;
-            return (
-              <motion.div
-                key={jurisdiction.slug}
-                variants={fadeUp}
-                custom={i}
-                className="premium-card-tilt card-gold-glow group relative rounded-xl border border-gold/15 bg-graphite/50 p-6 hover:border-gold/30 hover:bg-graphite/80"
-              >
-                {/* Hover glow overlay */}
-                <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: 'inset 0 0 40px rgba(181, 137, 46, 0.05)' }} />
-                <div className="relative">
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="text-4xl leading-none text-[#b8922a]">
-                      {jurisdiction.flag}
-                    </span>
-                    <div>
-                      <h3 className="font-serif text-lg font-medium text-white">
-                        {jurisdiction.name}
-                      </h3>
-                      <span className="text-xs text-gold/60">
-                        {jurisdiction.region}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-sm leading-relaxed text-white/60">
-                    {jurisdiction.strategicUse.slice(0, 120)}
-                    {!isExpanded && '...'}
-                  </p>
-
-                  {/* Expandable section */}
-                  <div className={`expand-content ${isExpanded ? 'expanded' : ''}`}>
-                    <div>
-                      <div className="mt-3 space-y-2">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-gold/70">
-                          Avantages clés
-                        </p>
-                        <ul className="space-y-1">
-                          {jurisdiction.advantages.slice(0, 3).map((adv) => (
-                            <li
-                              key={adv}
-                              className="flex items-start gap-2 text-sm text-white/50"
-                            >
-                              <Check className="mt-0.5 h-3 w-3 shrink-0 text-gold/60" />
-                              <span>{adv}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() =>
-                      setExpandedSlug(isExpanded ? null : jurisdiction.slug)
-                    }
-                    className="animated-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold/80 transition-colors hover:text-gold"
-                  >
-                    {isExpanded ? 'Voir moins' : 'En savoir plus'}
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
-                        isExpanded ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
+          {featured.map((jurisdiction, i) => (
+            <motion.div
+              key={jurisdiction.slug}
+              variants={fadeUp}
+              custom={i}
+              className="group relative rounded-xl border border-gold/15 bg-graphite/50 p-5 hover:border-gold/30 hover:bg-graphite/80 transition-all duration-300"
+            >
+              <div className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: 'inset 0 0 40px rgba(181, 137, 46, 0.05)' }} />
+              <div className="relative flex items-center gap-3">
+                <span className="text-3xl leading-none">{jurisdiction.flag}</span>
+                <div>
+                  <p className="font-serif text-sm font-medium text-white">{jurisdiction.name}</p>
+                  <p className="text-[10px] text-gold/50 mt-0.5">{jurisdiction.region}</p>
                 </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
+
+          {/* Sur demande card */}
+          <motion.div
+            variants={fadeUp}
+            custom={featured.length}
+            className="group relative col-span-2 rounded-xl border border-gold/20 bg-gold/5 p-5 hover:border-gold/40 hover:bg-gold/10 transition-all duration-300 sm:col-span-1 lg:col-span-2"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold/10">
+                <Globe className="h-5 w-5 text-gold" />
+              </div>
+              <div>
+                <p className="font-serif text-sm font-medium text-white">Autres juridictions sur demande</p>
+                <p className="mt-1 text-xs leading-relaxed text-white/45">
+                  Îles &amp; territoires internationaux étudiés au cas par cas. Destinations disponibles selon le profil, l'activité, la résidence fiscale et les objectifs du client.
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
 
-        <AnimatedSection delay={1} className="mt-12 text-center">
+        {/* Explanatory paragraph */}
+        <AnimatedSection delay={0.6} className="mt-14 mx-auto max-w-3xl rounded-xl border border-gold/10 bg-graphite/30 p-8">
+          <p className="text-sm font-light leading-[1.9] text-white/55 text-center">
+            Chaque implantation est analysée selon l'activité, le chiffre d'affaires, la résidence fiscale, les obligations légales, les flux financiers et les objectifs de développement. Notre approche privilégie la cohérence, la conformité et l'efficacité long terme.
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(184,146,42,0.25))' }} />
+            <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-gold/60 text-center">
+              Aucune juridiction n'est proposée automatiquement —&nbsp;chaque solution est construite sur mesure après audit stratégique
+            </p>
+            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.25))' }} />
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.8} className="mt-10 text-center">
           <button
             onClick={() => navigate('international')}
             className="btn-sweep inline-flex items-center gap-2 rounded-lg border border-gold/30 px-8 py-4 text-sm font-semibold text-gold transition-all hover:border-gold hover:bg-gold/10"

@@ -1,0 +1,90 @@
+Update ONLY the “International” section of the website.
+
+GOAL:
+Improve the international jurisdictions section by adding more strategic European options and a clear “on demand” worldwide extension, while keeping the premium, serious and legal positioning of OPTIMISE Strategy.
+
+DO NOT:
+- Do not redesign the whole website.
+- Do not touch navigation, routes, forms, SEO, admin, backend, database, or existing functionality.
+- Do not change the logo.
+- Do not break mobile responsiveness.
+- Do not create a cheap offshore/tax haven feeling.
+- Do not make illegal or aggressive tax promises.
+
+CONTENT TO ADD / UPDATE:
+
+In the International section, keep the existing strategic jurisdictions already present, then add a stronger Europe block.
+
+Add these European jurisdictions:
+- Andorre
+- Portugal
+- Espagne
+
+Also add a final flexible option:
+- Autres juridictions sur demande
+- Îles et territoires internationaux étudiés au cas par cas
+- Diverses destinations disponibles selon le profil, l’activité, la résidence fiscale et les objectifs du client
+
+IMPORTANT POSITIONING:
+Make it clear that OPTIMISE Strategy does not sell offshore companies by default.
+The section must explain that every jurisdiction is selected only when it is legally coherent, fiscally relevant and strategically adapted to the client.
+
+SUGGESTED SECTION STRUCTURE:
+
+Title:
+Déploiement international stratégique
+
+Subtitle:
+Nous accompagnons les entrepreneurs dans la structuration de leur activité en France, en Europe et à l’international, uniquement lorsque la juridiction choisie est cohérente avec leur profil, leur résidence fiscale, leur activité et leurs objectifs.
+
+Jurisdiction cards / tags to display:
+- France
+- Luxembourg
+- Pays de l’Est
+- Dubaï / Émirats Arabes Unis
+- Royaume-Uni
+- États-Unis
+- Hong Kong
+- Singapour
+- Estonie
+- Chypre
+- Andorre
+- Portugal
+- Espagne
+- Autres juridictions sur demande
+- Îles & territoires internationaux, étudiés au cas par cas
+
+Add a premium explanatory paragraph:
+Chaque implantation est analysée selon l’activité, le chiffre d’affaires, la résidence fiscale, les obligations légales, les flux financiers et les objectifs de développement. Notre approche privilégie la cohérence, la conformité et l’efficacité long terme.
+
+Add a small premium note:
+Aucune juridiction n’est proposée automatiquement. Chaque solution est construite sur mesure après audit stratégique.
+
+DESIGN REQUIREMENTS:
+- Keep the luxury dark navy / black / champagne gold visual identity.
+- Use elegant cards, clean spacing, thin gold borders, subtle hover effects.
+- The section must feel premium, institutional, serious and international.
+- Add a subtle world map / geographic grid / abstract global lines background if it already matches the website style.
+- Cards must be readable on desktop and mobile.
+- On mobile, use a clean stacked layout or horizontal scroll chips if better.
+- Avoid overcrowding the section.
+- Use short text, strong hierarchy and premium spacing.
+
+COPY TONE:
+- French
+- Premium
+- Serious
+- Strategic
+- Legal and compliant
+- No hype
+- No aggressive “0% tax” wording
+- No cheap offshore wording
+
+FINAL CHECK:
+After implementation, verify:
+- Desktop layout is clean.
+- Mobile layout is perfectly responsive.
+- No duplicated sections.
+- No broken imports.
+- No TypeScript errors.
+- No route/functionality broken.
