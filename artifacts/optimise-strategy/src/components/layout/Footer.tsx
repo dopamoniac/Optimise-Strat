@@ -121,6 +121,11 @@ export function Footer() {
             </h4>
             <ul className="flex flex-col gap-2.5 font-sans text-sm text-ivory/50">
               <li className="hover:text-gold-light transition-colors duration-200">{BRAND.email}</li>
+              <li>
+                <a href={`tel:${BRAND.phone}`} className="hover:text-gold-light transition-colors duration-200">
+                  {BRAND.phone}
+                </a>
+              </li>
               <li>{BRAND.address}</li>
               <li>France &amp; International</li>
             </ul>

@@ -6,7 +6,7 @@ export const BRAND = {
   name: "OPTIMISE Strategy",
   tagline: "Architectures Juridiques & Fiscales Sur Mesure",
   email: "contact@optimise-strategy.com",
-  phone: "",
+  phone: "+44 7447 292535",
   address: "Paris, France",
   founded: "",
 } as const;

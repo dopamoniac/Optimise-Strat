@@ -21,6 +21,7 @@ import {
   MapPin,
   Building2,
   Globe,
+  Phone,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -96,6 +97,11 @@ const CONTACT_INFO = [
     icon: Clock,
     title: "Disponibilité",
     details: ['Lundi — Vendredi : 9h00 — 18h00', 'Réponse sous 24 à 48h ouvrées'],
+  },
+  {
+    icon: Phone,
+    title: 'Téléphone',
+    details: ['+44 7447 292535'],
   },
   {
     icon: Mail,
