@@ -13,7 +13,6 @@ import CaseStudiesPreviewSection from './CaseStudiesPreviewSection';
 import OffersPreviewSection from './OffersPreviewSection';
 import FaqSection from './FaqSection';
 import FinalCTASection from './FinalCTASection';
-import VideoTestimonialsSection from './VideoTestimonialsSection';
 import WhyChooseSection from './WhyChooseSection';
 import SavingsEstimatorSection from './SavingsEstimatorSection';
 import BeforeAfterSlider from './BeforeAfterSlider';
@@ -47,7 +46,6 @@ export default function HomePage() {
       <OffersPreviewSection />
       <LuxurySectionDivider />
       <FaqSection />
-      <VideoTestimonialsSection />
       <WhyChooseSection />
       <FinalCTASection />
     </main>
