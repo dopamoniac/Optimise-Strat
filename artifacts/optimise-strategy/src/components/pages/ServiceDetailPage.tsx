@@ -388,10 +388,34 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           </>
         )}
         {service.slug === 'tup-transmission-universelle-patrimoine' && (
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{ background: 'linear-gradient(135deg, #0d0c0a 0%, #111008 50%, #0a0908 100%)' }}
-          />
+          <>
+            {/* Mobile */}
+            <img
+              src="/images/tup-mobile.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 block sm:hidden"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.55) 0%, rgba(10,9,9,0.40) 45%, rgba(10,9,9,0.65) 100%)' }}
+            />
+            {/* Desktop */}
+            <img
+              src="/images/tup-desktop.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 hidden sm:block"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.55) 0%, rgba(10,9,9,0.40) 45%, rgba(10,9,9,0.65) 100%)' }}
+            />
+          </>
         )}
         {service.slug === 'applications-logiciels-gestion' && (
           <>
