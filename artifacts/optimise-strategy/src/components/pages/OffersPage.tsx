@@ -59,6 +59,7 @@ const COMPARISON_FEATURES = [
   { label: 'Audit fiscal personnalisé', packs: [false, true, true, true] },
   { label: 'Architecture de holding / groupe', packs: [false, true, true, true] },
   { label: 'Stratégie de rémunération', packs: [false, true, true, true] },
+  { label: 'TUP & restructuration sociétaire', packs: [false, true, true, true] },
   { label: 'Accompagnement stratégique 24 mois', packs: [false, false, true, true] },
   { label: 'Coordination comptable', packs: [false, false, true, true] },
   { label: 'Accompagnement bancaire', packs: [false, false, true, true] },

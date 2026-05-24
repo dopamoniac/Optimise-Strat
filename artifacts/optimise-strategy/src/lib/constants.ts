@@ -34,6 +34,7 @@ export const MEGA_MENU_SERVICES = [
   { label: "Comptabilité & conformité", hash: "services/comptabilite-conformite", icon: "FileCheck" },
   { label: "Audit stratégique", hash: "services/audit-strategique", icon: "Search" },
   { label: "Développement business", hash: "services/developpement-business", icon: "TrendingUp" },
+  { label: "TUP & restructuration sociétaire", hash: "services/tup-transmission-universelle-patrimoine", icon: "Scale" },
 ] as const;
 
 // Services
@@ -222,6 +223,31 @@ export const SERVICES = [
     process: ["Audit activité", "Stratégie de croissance", "Mise en place", "Accompagnement continu"],
     deliverables: ["Rapport stratégique", "Plan de développement", "Process opérationnels", "Suivi de performance"],
     complianceNote: "L'accompagnement business est de nature stratégique et opérationnelle. Les aspects réglementaires spécifiques sont coordonnés avec les professionnels concernés.",
+  },
+  {
+    slug: "tup-transmission-universelle-patrimoine",
+    title: "TUP & restructuration sociétaire",
+    subtitle: "Transmission Universelle de Patrimoine",
+    shortDescription: "Accompagnement dans les opérations de Transmission Universelle de Patrimoine pour simplifier, absorber ou réorganiser une structure sociétaire dans un cadre juridique et fiscal sécurisé.",
+    icon: "Scale",
+    who: "Dirigeants, associés uniques, holdings et groupes souhaitant simplifier une structure, absorber une filiale ou réorganiser leur architecture juridique.",
+    problems: [
+      "Structure sociétaire devenue trop complexe",
+      "Filiale détenue à 100% à absorber",
+      "Volonté de simplifier un groupe de sociétés",
+      "Besoin de réduire les coûts administratifs",
+      "Nécessité de sécuriser les impacts juridiques, fiscaux et comptables",
+    ],
+    whatWeDo: [
+      "Analyse de la structure existante et étude de faisabilité de la TUP",
+      "Vérification des implications juridiques, fiscales et comptables",
+      "Coordination avec les partenaires juridiques, comptables et fiscaux",
+      "Accompagnement dans la dissolution sans liquidation",
+      "Suivi de l'opération jusqu'à finalisation",
+    ],
+    process: ["Audit de structure", "Validation juridique et fiscale", "Préparation de l'opération", "Coordination des formalités", "Transmission et suivi"],
+    deliverables: ["Analyse de faisabilité", "Plan de restructuration", "Dossier opérationnel", "Coordination juridique", "Suivi comptable et fiscal"],
+    complianceNote: "La Transmission Universelle de Patrimoine est étudiée au cas par cas et mise en œuvre avec des professionnels habilités, dans le respect du droit des sociétés et des obligations fiscales applicables.",
   },
 ];
 
