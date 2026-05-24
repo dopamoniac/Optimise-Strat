@@ -13,25 +13,7 @@ export default function ServicesSection() {
   const { navigate } = useRouter();
 
   return (
-    <section id="services" className="relative overflow-hidden bg-background py-12 md:py-16">
-      {/* Mobile background */}
-      <img
-        src="/images/services-bg-mobile.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 block h-full w-full object-cover sm:hidden"
-      />
-      {/* Desktop background */}
-      <img
-        src="/images/services-bg-desktop.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
-      />
+    <section id="services" className="relative overflow-hidden py-12 md:py-16" style={{ backgroundColor: '#ffffff' }}>
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Nos expertises"
@@ -63,14 +45,14 @@ export default function ServicesSection() {
                       <span className="font-serif text-sm font-medium text-gold/50">
                         0{i + 1}
                       </span>
-                      <h3 className="font-serif text-xl font-medium text-foreground">
+                      <h3 className="font-serif text-xl font-medium text-[#1a1614]">
                         {service.title}
                       </h3>
                     </div>
                     <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gold/70">
                       {service.subtitle}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 text-sm leading-relaxed text-[#5a524a]">
                       {service.shortDescription}
                     </p>
                     <button
