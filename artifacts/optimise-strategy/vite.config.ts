@@ -57,11 +57,6 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
-    target: "esnext",
-    cssCodeSplit: true,
-  },
-  optimizeDeps: {
-    include: ["react", "react-dom", "framer-motion"],
   },
   appType: "spa",
   server: {

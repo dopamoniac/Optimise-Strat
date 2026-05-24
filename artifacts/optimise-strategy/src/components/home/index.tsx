@@ -1,27 +1,25 @@
 'use client';
 
-import { lazy, Suspense } from 'react';
 import HeroSection from './HeroSection';
 import TrustBar from './TrustBar';
 import KeyFiguresSection from './KeyFiguresSection';
 import PositioningSection from './PositioningSection';
 import ServicesSection from './ServicesSection';
+import MethodPreviewSection from './MethodPreviewSection';
+import InternationalPreviewSection from './InternationalPreviewSection';
+import TrustCredibilitySection from './TrustCredibilitySection';
+import ComparisonSection from './ComparisonSection';
+import CaseStudiesPreviewSection from './CaseStudiesPreviewSection';
+import OffersPreviewSection from './OffersPreviewSection';
+import FaqSection from './FaqSection';
+import FinalCTASection from './FinalCTASection';
+import VideoTestimonialsSection from './VideoTestimonialsSection';
+import WhyChooseSection from './WhyChooseSection';
+import SavingsEstimatorSection from './SavingsEstimatorSection';
+import BeforeAfterSlider from './BeforeAfterSlider';
+import ProcessStepsSection from './ProcessStepsSection';
+import EngagementStatsSection from './EngagementStatsSection';
 import { LuxurySectionDivider } from '@/components/ui/LuxurySectionDivider';
-
-const MethodPreviewSection = lazy(() => import('./MethodPreviewSection'));
-const ProcessStepsSection = lazy(() => import('./ProcessStepsSection'));
-const InternationalPreviewSection = lazy(() => import('./InternationalPreviewSection'));
-const TrustCredibilitySection = lazy(() => import('./TrustCredibilitySection'));
-const EngagementStatsSection = lazy(() => import('./EngagementStatsSection'));
-const ComparisonSection = lazy(() => import('./ComparisonSection'));
-const SavingsEstimatorSection = lazy(() => import('./SavingsEstimatorSection'));
-const BeforeAfterSlider = lazy(() => import('./BeforeAfterSlider'));
-const CaseStudiesPreviewSection = lazy(() => import('./CaseStudiesPreviewSection'));
-const OffersPreviewSection = lazy(() => import('./OffersPreviewSection'));
-const FaqSection = lazy(() => import('./FaqSection'));
-const VideoTestimonialsSection = lazy(() => import('./VideoTestimonialsSection'));
-const WhyChooseSection = lazy(() => import('./WhyChooseSection'));
-const FinalCTASection = lazy(() => import('./FinalCTASection'));
 
 export default function HomePage() {
   return (
@@ -33,27 +31,25 @@ export default function HomePage() {
       <PositioningSection />
       <LuxurySectionDivider />
       <ServicesSection />
-      <Suspense fallback={null}>
-        <LuxurySectionDivider />
-        <MethodPreviewSection />
-        <ProcessStepsSection />
-        <InternationalPreviewSection />
-        <LuxurySectionDivider />
-        <TrustCredibilitySection />
-        <EngagementStatsSection />
-        <ComparisonSection />
-        <LuxurySectionDivider />
-        <SavingsEstimatorSection />
-        <BeforeAfterSlider />
-        <LuxurySectionDivider />
-        <CaseStudiesPreviewSection />
-        <OffersPreviewSection />
-        <LuxurySectionDivider />
-        <FaqSection />
-        <VideoTestimonialsSection />
-        <WhyChooseSection />
-        <FinalCTASection />
-      </Suspense>
+      <LuxurySectionDivider />
+      <MethodPreviewSection />
+      <ProcessStepsSection />
+      <InternationalPreviewSection />
+      <LuxurySectionDivider />
+      <TrustCredibilitySection />
+      <EngagementStatsSection />
+      <ComparisonSection />
+      <LuxurySectionDivider />
+      <SavingsEstimatorSection />
+      <BeforeAfterSlider />
+      <LuxurySectionDivider />
+      <CaseStudiesPreviewSection />
+      <OffersPreviewSection />
+      <LuxurySectionDivider />
+      <FaqSection />
+      <VideoTestimonialsSection />
+      <WhyChooseSection />
+      <FinalCTASection />
     </main>
   );
 }
