@@ -13,7 +13,7 @@ const REGIONS = [
   {
     id: 'europe',
     label: 'Europe',
-    slugs: ['france', 'luxembourg', 'bulgarie', 'roumanie', 'pologne', 'chypre', 'estonie'],
+    slugs: ['france', 'luxembourg', 'bulgarie', 'roumanie', 'pologne', 'chypre', 'estonie', 'andorre', 'portugal', 'espagne'],
   },
   {
     id: 'moyen-orient',
@@ -30,6 +30,27 @@ const REGIONS = [
     label: 'Asie',
     slugs: ['hong-kong', 'singapour'],
   },
+];
+
+const SUR_DEMANDE_TERRITORIES = [
+  { flag: '🇲🇺', name: 'Île Maurice', region: 'Océan Indien', note: 'Résidence & holding' },
+  { flag: '🇸🇨', name: 'Seychelles', region: 'Océan Indien', note: 'Structures offshore' },
+  { flag: '🇲🇹', name: 'Malte', region: 'Méditerranée', note: 'Résidence & gaming' },
+  { flag: '🇲🇨', name: 'Monaco', region: 'Méditerranée', note: 'Résidence fiscale' },
+  { flag: '🇬🇬', name: 'Guernesey', region: 'Îles Anglo-Normandes', note: 'Holding & trust' },
+  { flag: '🇯🇪', name: 'Jersey', region: 'Îles Anglo-Normandes', note: 'Holding & trust' },
+  { flag: '🇮🇲', name: 'Île de Man', region: 'Îles Britanniques', note: 'Structures gaming' },
+  { flag: '🇰🇾', name: 'Îles Caïmans', region: 'Caraïbes', note: 'Fonds & holding' },
+  { flag: '🇧🇸', name: 'Bahamas', region: 'Caraïbes', note: 'Structures privées' },
+  { flag: '🇻🇬', name: 'Îles Vierges Brit.', region: 'Caraïbes', note: 'Offshore classique' },
+  { flag: '🇵🇦', name: 'Panama', region: 'Amérique Centrale', note: 'Structures privées' },
+  { flag: '🇧🇿', name: 'Belize', region: 'Amérique Centrale', note: 'IBC & offshore' },
+  { flag: '🇧🇭', name: 'Bahreïn', region: 'Golfe Persique', note: 'Zone franche' },
+  { flag: '🇶🇦', name: 'Qatar', region: 'Golfe Persique', note: 'QFC & investissement' },
+  { flag: '🇴🇲', name: 'Oman', region: 'Golfe Persique', note: 'Zone franche & résidence' },
+  { flag: '🇲🇻', name: 'Maldives', region: 'Océan Indien', note: 'Résidence & tourisme' },
+  { flag: '🇸🇲', name: 'Saint-Marin', region: 'Europe', note: 'Résidence & holding' },
+  { flag: '🌐', name: 'Autres destinations', region: 'Monde entier', note: 'Sur étude de dossier' },
 ];
 
 const staggerContainer: Variants = {
@@ -367,6 +388,12 @@ export default function InternationalPage() {
                   {region.label}
                 </TabsTrigger>
               ))}
+              <TabsTrigger
+                value="sur-demande"
+                className="data-[state=active]:text-gold data-[state=active]:border-gold data-[state=active]:bg-transparent border-b-2 border-transparent rounded-none px-5 py-3 text-sm font-medium text-muted-foreground transition-all duration-300 relative -mb-px hover:text-foreground"
+              >
+                Îles &amp; Sur demande
+              </TabsTrigger>
             </TabsList>
 
             {REGIONS.map((region) => (
@@ -391,6 +418,52 @@ export default function InternationalPage() {
                 </motion.div>
               </TabsContent>
             ))}
+
+            <TabsContent value="sur-demande">
+              <div className="mb-8 rounded-xl border border-gold/15 bg-charcoal/60 p-6">
+                <div className="flex items-start gap-3">
+                  <Globe className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                  <p className="text-sm font-light leading-relaxed text-white/55">
+                    Ces destinations sont étudiées <strong className="text-white/70 font-medium">au cas par cas</strong> selon le profil du client, son activité, sa résidence fiscale et ses objectifs. Aucune de ces juridictions n'est proposée par défaut — chaque solution est construite sur mesure après audit stratégique.
+                  </p>
+                </div>
+              </div>
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
+                {SUR_DEMANDE_TERRITORIES.map((t, i) => (
+                  <motion.div
+                    key={t.name}
+                    variants={fadeInUp}
+                    custom={i}
+                    className="group relative rounded-xl border border-border bg-card overflow-hidden card-luxury card-glass-hover"
+                  >
+                    <div className="h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="p-6">
+                      <div className="flex items-center gap-4 mb-4">
+                        <span className="text-4xl leading-none">{t.flag}</span>
+                        <div>
+                          <h3 className="font-serif text-lg text-foreground leading-tight">{t.name}</h3>
+                          <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] uppercase tracking-widest font-semibold border border-gold/30 text-gold bg-gold-muted/20">
+                            {t.region}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="border border-gold/25 rounded-lg px-4 py-3 bg-gold-muted/15">
+                        <p className="text-xs uppercase tracking-wider text-gold font-semibold mb-1">Usage</p>
+                        <p className="text-muted-foreground text-sm">{t.note}</p>
+                      </div>
+                      <p className="mt-4 text-xs text-muted-foreground/60 italic">
+                        Étudié sur demande — conditions et profil analysés lors de l'audit.
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </TabsContent>
           </Tabs>
         </div>
       </section>
