@@ -394,10 +394,21 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           />
         )}
         {service.slug === 'applications-logiciels-gestion' && (
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{ background: 'linear-gradient(135deg, #090b0f 0%, #0b0e12 50%, #070a0d 100%)' }}
-          />
+          <>
+            {/* Desktop */}
+            <img
+              src="/images/applications-logiciels-desktop.webp"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 hidden sm:block"
+              style={{ background: 'linear-gradient(to bottom, rgba(10,9,9,0.55) 0%, rgba(10,9,9,0.40) 45%, rgba(10,9,9,0.65) 100%)' }}
+            />
+          </>
         )}
         <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />
 
