@@ -106,25 +106,52 @@ export default function InternationalPreviewSection() {
             </motion.div>
           ))}
 
-          {/* Sur demande card */}
-          <motion.div
-            variants={fadeUp}
-            custom={featured.length}
-            className="group relative col-span-2 rounded-xl border border-gold/20 bg-gold/5 p-5 hover:border-gold/40 hover:bg-gold/10 transition-all duration-300 sm:col-span-1 lg:col-span-2"
-          >
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold/10">
-                <Globe className="h-5 w-5 text-gold" />
+        </motion.div>
+
+        {/* Sur demande — îles & territoires */}
+        <AnimatedSection delay={0.4} className="mt-8">
+          <div className="rounded-2xl border border-gold/20 bg-graphite/40 p-6 sm:p-8">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold/10">
+                <Globe className="h-4 w-4 text-gold" />
               </div>
               <div>
-                <p className="font-serif text-sm font-medium text-white">Autres juridictions sur demande</p>
-                <p className="mt-1 text-xs leading-relaxed text-white/45">
-                  Îles &amp; territoires internationaux étudiés au cas par cas. Destinations disponibles selon le profil, l'activité, la résidence fiscale et les objectifs du client.
-                </p>
+                <p className="font-serif text-sm font-semibold text-white">Îles &amp; territoires — sur demande</p>
+                <p className="text-[10px] text-gold/50 mt-0.5">Étudiés au cas par cas selon profil, activité &amp; objectifs</p>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { flag: '🇲🇺', name: 'Île Maurice' },
+                { flag: '🇸🇨', name: 'Seychelles' },
+                { flag: '🇧🇸', name: 'Bahamas' },
+                { flag: '🇰🇾', name: 'Îles Caïmans' },
+                { flag: '🇻🇬', name: 'Îles Vierges Brit.' },
+                { flag: '🇲🇹', name: 'Malte' },
+                { flag: '🇲🇨', name: 'Monaco' },
+                { flag: '🇬🇬', name: 'Guernesey' },
+                { flag: '🇯🇪', name: 'Jersey' },
+                { flag: '🇮🇲', name: 'Île de Man' },
+                { flag: '🇧🇿', name: 'Belize' },
+                { flag: '🇵🇦', name: 'Panama' },
+                { flag: '🇲🇻', name: 'Maldives' },
+                { flag: '🇸🇲', name: 'Saint-Marin' },
+                { flag: '🇧🇭', name: 'Bahreïn' },
+                { flag: '🇶🇦', name: 'Qatar' },
+                { flag: '🇴🇲', name: 'Oman' },
+                { flag: '🌐', name: 'Autres destinations…' },
+              ].map(({ flag, name }) => (
+                <span
+                  key={name}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold/15 bg-white/5 px-3 py-1 text-xs text-white/60 hover:border-gold/30 hover:text-white/80 transition-colors"
+                >
+                  <span>{flag}</span>
+                  <span>{name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
 
         {/* Explanatory paragraph */}
         <AnimatedSection delay={0.6} className="mt-14 mx-auto max-w-3xl rounded-xl border border-gold/10 bg-graphite/30 p-8">
