@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 
 const NOTIFICATIONS = [
-  'Alexandre D. de Paris a réservé un audit stratégique',
+  'Alexandre D. de Londres a réservé un audit stratégique',
   'Sophie M. a rejoint notre programme d\'accompagnement',
   'Thomas B. a optimisé sa structure avec succès',
   'Marie L. de Lyon nous a fait confiance',

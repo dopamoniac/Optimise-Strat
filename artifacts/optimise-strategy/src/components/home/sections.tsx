@@ -133,7 +133,7 @@ export const FAQ_ITEMS = [
   {
     question: "Intervenez-vous uniquement en France ?",
     answer:
-      "Non, nous intervenons dans 12 juridictions à travers le monde. Notre force est de concevoir des architectures internationales cohérentes, avec un pilotage centralisé depuis Paris.",
+      "Non, nous intervenons dans 12 juridictions à travers le monde. Notre force est de concevoir des architectures internationales cohérentes, avec un pilotage centralisé depuis Londres & Nice.",
   },
   {
     question: "Comment se déroule un audit stratégique ?",

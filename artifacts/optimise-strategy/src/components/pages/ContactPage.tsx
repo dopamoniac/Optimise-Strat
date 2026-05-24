@@ -91,7 +91,7 @@ const CONTACT_INFO = [
   {
     icon: Building2,
     title: 'Localisation',
-    details: ['Paris, France', 'Interventions France & International'],
+    details: ['Londres & Nice', 'Interventions France & International'],
   },
   {
     icon: Clock,
@@ -892,7 +892,7 @@ export default function ContactPage() {
                         <div className="w-12 h-12 rounded-full bg-gold/20 backdrop-blur-sm border border-gold/30 flex items-center justify-center mx-auto mb-3">
                           <MapPin className="w-5 h-5 text-gold" />
                         </div>
-                        <p className="text-white/80 text-sm font-medium">Paris, France</p>
+                        <p className="text-white/80 text-sm font-medium">Londres & Nice</p>
                         <p className="text-white/40 text-xs font-light mt-1">France &amp; International</p>
                       </div>
                     </div>

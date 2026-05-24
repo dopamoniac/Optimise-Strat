@@ -8,7 +8,7 @@ export const BRAND = {
   email: "contact@optimise-strategy.com",
   phone: "+44 7447 292535",
   whatsapp: "https://wa.me/447447292535?text=Bonjour%20OPTIMISE%20Strategy%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services.",
-  address: "Paris, France",
+  address: "Londres & Nice",
   founded: "",
 } as const;
 
@@ -801,7 +801,7 @@ export const LEAD_STATUSES = [
 export const LEGAL_CONTENT = {
   mentionsLegales: {
     title: "Mentions Légales",
-    content: `OPTIMISE Strategy\nRaison sociale : OPTIMISE Strategy\nForme juridique : À préciser par le responsable du cabinet\nSiège social : Paris, France\nEmail : contact@optimise-strategy.com\n\nDirecteur de la publication : Le responsable du cabinet OPTIMISE Strategy\n\nHébergeur : Replit, Inc. — 650 Castro St #120-335, Mountain View, CA 94041, États-Unis\n\nPropriété intellectuelle\nL'ensemble du contenu de ce site est la propriété exclusive d'OPTIMISE Strategy. Toute reproduction, même partielle, est interdite sans autorisation préalable.\n\nResponsabilité\nLes informations contenues sur ce site sont fournies à titre informatif. OPTIMISE Strategy ne saurait être tenu responsable de l'utilisation qui en est faite.\n\nLes informations présentées sur ce site sont fournies à titre informatif. Les stratégies évoquées doivent être analysées au regard de la situation personnelle, fiscale et juridique de chaque client. Lorsque nécessaire, OPTIMISE Strategy coordonne l'intervention de professionnels habilités.`,
+    content: `OPTIMISE Strategy\nRaison sociale : OPTIMISE Strategy\nForme juridique : À préciser par le responsable du cabinet\nSiège social : Londres & Nice\nEmail : contact@optimise-strategy.com\n\nDirecteur de la publication : Le responsable du cabinet OPTIMISE Strategy\n\nHébergeur : Replit, Inc. — 650 Castro St #120-335, Mountain View, CA 94041, États-Unis\n\nPropriété intellectuelle\nL'ensemble du contenu de ce site est la propriété exclusive d'OPTIMISE Strategy. Toute reproduction, même partielle, est interdite sans autorisation préalable.\n\nResponsabilité\nLes informations contenues sur ce site sont fournies à titre informatif. OPTIMISE Strategy ne saurait être tenu responsable de l'utilisation qui en est faite.\n\nLes informations présentées sur ce site sont fournies à titre informatif. Les stratégies évoquées doivent être analysées au regard de la situation personnelle, fiscale et juridique de chaque client. Lorsque nécessaire, OPTIMISE Strategy coordonne l'intervention de professionnels habilités.`,
   },
   politiqueConfidentialite: {
     title: "Politique de Confidentialité",

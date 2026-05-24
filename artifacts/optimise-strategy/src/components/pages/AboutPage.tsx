@@ -128,7 +128,7 @@ const TEAM_MEMBERS = [
 ];
 
 const TIMELINE = [
-  { year: '2004', title: 'Création', description: "Fondation d'OPTIMISE Strategy à Paris." },
+  { year: '2004', title: 'Création', description: "Fondation d'OPTIMISE Strategy." },
   { year: '2008', title: 'Premier holding', description: 'Mise en place de la première structure de groupe.' },
   { year: '2012', title: 'Expansion européenne', description: 'Ouverture de bureaux au Luxembourg.' },
   { year: '2016', title: '500+ structures', description: 'Capacité franchie : plus de 500 structures créées.' },
