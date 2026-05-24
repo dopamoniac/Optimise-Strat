@@ -107,7 +107,7 @@ const CONTACT_INFO = [
   {
     icon: Mail,
     title: 'Email',
-    details: ['contact@optimise-strategy.com'],
+    details: ['Optimisestrategyworld@gmail.com'],
   },
   {
     icon: Globe,

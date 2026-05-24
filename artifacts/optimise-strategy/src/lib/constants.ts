@@ -5,7 +5,7 @@
 export const BRAND = {
   name: "OPTIMISE Strategy",
   tagline: "Architectures Juridiques & Fiscales Sur Mesure",
-  email: "contact@optimise-strategy.com",
+  email: "Optimisestrategyworld@gmail.com",
   phone: "+44 7447 292535",
   whatsapp: "https://wa.me/447447292535?text=Bonjour%20OPTIMISE%20Strategy%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20services.",
   address: "Londres & Nice",
