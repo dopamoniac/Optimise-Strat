@@ -126,7 +126,7 @@ export function Navigation() {
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
             <button
-              onClick={() => handleNavigate('')}
+              onClick={() => { handleNavigate(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="flex items-center gap-3 group logo-hover-effect"
               aria-label="Accueil"
             >
