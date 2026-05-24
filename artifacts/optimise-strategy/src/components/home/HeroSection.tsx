@@ -86,7 +86,7 @@ export default function HeroSection() {
                 className="text-[9px] sm:text-[10px] font-sans font-medium tracking-[0.28em] sm:tracking-[0.32em]"
                 style={{ color: '#B8922A' }}
               >
-                ARCHITECTURES STRATÉGIQUES · PARIS
+                ARCHITECTURES STRATÉGIQUES · LONDRES & NICE
               </span>
               <div
                 className="h-px w-12 sm:w-16"
