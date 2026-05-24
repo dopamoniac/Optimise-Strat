@@ -11,6 +11,7 @@ import {
   Search,
   TrendingUp,
   Scale,
+  LayoutDashboard,
   Check,
   ArrowRight,
   ChevronRight,
@@ -38,6 +39,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Search,
   TrendingUp,
   Scale,
+  LayoutDashboard,
 };
 
 const staggerContainer: Variants = {
@@ -106,6 +108,11 @@ const SERVICE_FAQS: Record<string, { q: string; a: string }[]> = {
     { q: 'En quoi l\'accompagnement business se distingue-t-il du conseil juridique ?', a: 'Notre accompagnement business est orienté croissance et scaling : stratégie de développement, structuration des process, mise en réseau. Le conseil juridique et fiscal reste à la charge de professionnels habilités, avec qui nous coordonnons les interventions.' },
     { q: 'Quels types d\'entreprises bénéficient de cet accompagnement ?', a: 'Les entreprises en forte croissance, celles qui cherchent à structurer leurs opérations, à passer à l\'échelle supérieure, ou à développer de nouveaux marchés. Cet accompagnement est particulièrement adapté aux entrepreneurs ambitieux avec un projet de croissance clair.' },
     { q: 'Comment mesurez-vous les résultats de l\'accompagnement ?', a: 'Nous définissons des KPIs dès le départ et assurons un reporting régulier. Les indicateurs peuvent inclure la croissance du CA, l\'optimisation des marges, la structuration des process, et l\'atteinte des objectifs fixés ensemble.' },
+  ],
+  'applications-logiciels-gestion': [
+    { q: 'Ces outils remplacent-ils un expert-comptable ou un avocat ?', a: 'Non. Les outils proposés visent à améliorer votre organisation interne, votre suivi opérationnel et votre pilotage quotidien. Ils ne remplacent en aucun cas les obligations légales, fiscales ou comptables, ni les professionnels habilités qui en ont la charge.' },
+    { q: 'À qui s\'adresse cet accompagnement digital ?', a: 'À tout entrepreneur, dirigeant ou structure souhaitant gagner en efficacité opérationnelle : suivi administratif plus clair, tableaux de bord adaptés, automatisation de tâches répétitives, ou meilleure organisation des processus internes. L\'accompagnement est calibré selon vos besoins réels.' },
+    { q: 'Les outils sont-ils configurés selon mon activité ?', a: 'Oui. Chaque solution est analysée et paramétrée en fonction de la nature de votre activité, de vos flux, de vos équipes et de vos objectifs. Nous n\'imposons pas d\'outil générique : la recommandation et la configuration sont personnalisées à votre contexte.' },
   ],
   'tup-transmission-universelle-patrimoine': [
     { q: 'La TUP est-elle toujours la meilleure option pour absorber une filiale ?', a: 'Pas nécessairement. La TUP est pertinente lorsque la société cible est détenue à 100% par son associé unique. Chaque situation est étudiée au cas par cas : les implications fiscales, comptables et sociales doivent être analysées avant toute décision. D\'autres mécanismes peuvent s\'avérer plus adaptés selon la structure.' },
@@ -384,6 +391,12 @@ export default function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
           <div
             className="pointer-events-none absolute inset-0"
             style={{ background: 'linear-gradient(135deg, #0d0c0a 0%, #111008 50%, #0a0908 100%)' }}
+          />
+        )}
+        {service.slug === 'applications-logiciels-gestion' && (
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: 'linear-gradient(135deg, #090b0f 0%, #0b0e12 50%, #070a0d 100%)' }}
           />
         )}
         <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(184,146,42,0.05) 0%, transparent 70%)' }} />

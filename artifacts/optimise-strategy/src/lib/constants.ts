@@ -35,6 +35,7 @@ export const MEGA_MENU_SERVICES = [
   { label: "Audit stratégique", hash: "services/audit-strategique", icon: "Search" },
   { label: "Développement business", hash: "services/developpement-business", icon: "TrendingUp" },
   { label: "TUP & restructuration sociétaire", hash: "services/tup-transmission-universelle-patrimoine", icon: "Scale" },
+  { label: "Applications & logiciels de gestion", hash: "services/applications-logiciels-gestion", icon: "LayoutDashboard" },
 ] as const;
 
 // Services
@@ -248,6 +249,33 @@ export const SERVICES = [
     process: ["Audit de structure", "Validation juridique et fiscale", "Préparation de l'opération", "Coordination des formalités", "Transmission et suivi"],
     deliverables: ["Analyse de faisabilité", "Plan de restructuration", "Dossier opérationnel", "Coordination juridique", "Suivi comptable et fiscal"],
     complianceNote: "La Transmission Universelle de Patrimoine est étudiée au cas par cas et mise en œuvre avec des professionnels habilités, dans le respect du droit des sociétés et des obligations fiscales applicables.",
+  },
+  {
+    slug: "applications-logiciels-gestion",
+    title: "Applications & logiciels de gestion",
+    subtitle: "Outils digitaux et accompagnement sur mesure",
+    shortDescription: "Mise à disposition d'applications, logiciels de gestion et solutions digitales pour optimiser l'organisation, le suivi et le pilotage de l'entreprise.",
+    icon: "LayoutDashboard",
+    who: "Entrepreneurs, freelances, dirigeants de PME, e-commerçants, consultants, investisseurs et structures souhaitant améliorer leur organisation, leur suivi administratif, leur gestion interne ou leur pilotage opérationnel.",
+    problems: [
+      "Manque d'outils adaptés à la gestion quotidienne",
+      "Suivi administratif ou financier dispersé",
+      "Difficulté à piloter l'activité avec des données claires",
+      "Perte de temps sur des tâches répétitives",
+      "Besoin d'un système de gestion plus structuré",
+      "Besoin d'accompagnement dans l'utilisation des outils digitaux",
+    ],
+    whatWeDo: [
+      "Analyse des besoins opérationnels de l'entreprise",
+      "Sélection ou mise à disposition d'applications et logiciels adaptés",
+      "Paramétrage des outils selon l'activité du client",
+      "Mise en place de tableaux de bord et systèmes de suivi",
+      "Accompagnement personnalisé dans l'utilisation des solutions",
+      "Optimisation des processus internes et suivi des ajustements",
+    ],
+    process: ["Audit des besoins", "Sélection des outils adaptés", "Mise en place et configuration", "Formation et accompagnement", "Optimisation continue"],
+    deliverables: ["Recommandation d'outils adaptés", "Accès ou mise à disposition de solutions digitales", "Configuration personnalisée", "Tableaux de bord ou systèmes de suivi", "Plan d'optimisation opérationnelle"],
+    complianceNote: "Les outils proposés sont sélectionnés ou configurés selon les besoins réels de l'entreprise. Cet accompagnement ne remplace pas les obligations légales, comptables ou fiscales du client, mais vise à améliorer l'organisation, le suivi et le pilotage de son activité.",
   },
 ];
 

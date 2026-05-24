@@ -1,0 +1,165 @@
+Ajoute également un deuxième nouveau service au site : “Applications, logiciels de gestion & accompagnement sur mesure”.
+
+IMPORTANT :
+Avant d’implémenter, analyse la structure actuelle du site et reproduis exactement la forme utilisée par les autres services :
+- même structure de données
+- même format de carte service
+- même structure de page ou section détaillée
+- même système d’icônes
+- mêmes espacements, typographies, couleurs et comportements responsive
+
+Ne redesign pas tout le site.
+Ne modifie pas le logo.
+Ne casse pas la navigation, les routes, les formulaires, le SEO, l’admin, le backend ou les fonctionnalités existantes.
+Conserve l’identité premium actuelle du site : fond sombre, bleu nuit, noir, accents champagne/or.
+
+SERVICE À AJOUTER :
+
+Titre :
+Applications & logiciels de gestion
+
+Sous-titre :
+Outils digitaux et accompagnement sur mesure
+
+Description courte :
+Mise à disposition d’applications, logiciels de gestion et outils digitaux adaptés aux besoins de l’entreprise, avec accompagnement personnalisé dans leur utilisation et leur optimisation.
+
+Description détaillée :
+Nous accompagnons les entrepreneurs, dirigeants et entreprises dans le choix, la mise en place et l’utilisation d’outils digitaux adaptés à leur activité. Ces solutions peuvent inclure des applications de gestion, logiciels de suivi, outils administratifs, tableaux de bord, solutions d’organisation, automatisations ou systèmes internes permettant d’améliorer la gestion quotidienne, le pilotage et la productivité.
+
+Ce service doit être présenté comme un service premium d’accompagnement digital, organisationnel et opérationnel, et non comme une simple mise à disposition de logiciels.
+
+EMPLACEMENTS À MODIFIER :
+
+1. PAGE D’ACCUEIL
+
+Ajoute une nouvelle carte service dans la section services de la page d’accueil.
+
+La carte doit suivre exactement le même design, les mêmes animations, la même structure et le même comportement responsive que les autres cartes services existantes.
+
+Contenu de la carte :
+
+Applications & logiciels de gestion
+Outils digitaux et accompagnement sur mesure
+Mise à disposition d’applications, logiciels de gestion et solutions digitales pour optimiser l’organisation, le suivi et le pilotage de l’entreprise.
+
+2. SECTION / PAGE SERVICES
+
+Ajoute ce service comme un service indépendant complet, au même niveau que les autres services déjà présents.
+
+Il doit avoir son propre bloc détaillé ou sa propre page selon l’architecture actuelle du site.
+
+Utilise la même structure que les services existants, par exemple :
+- À qui s’adresse ce service
+- Problématiques traitées
+- Ce que nous faisons
+- Processus
+- Livrables
+- Note de conformité / accompagnement
+
+Contenu suggéré :
+
+À qui s’adresse ce service :
+Entrepreneurs, freelances, dirigeants de PME, e-commerçants, consultants, investisseurs et structures souhaitant améliorer leur organisation, leur suivi administratif, leur gestion interne ou leur pilotage opérationnel.
+
+Problématiques traitées :
+- Manque d’outils adaptés à la gestion quotidienne
+- Suivi administratif ou financier dispersé
+- Difficulté à piloter l’activité avec des données claires
+- Perte de temps sur des tâches répétitives
+- Besoin d’un système de gestion plus structuré
+- Besoin d’accompagnement dans l’utilisation des outils digitaux
+
+Ce que nous faisons :
+- Analyse des besoins opérationnels de l’entreprise
+- Sélection ou mise à disposition d’applications et logiciels adaptés
+- Paramétrage des outils selon l’activité du client
+- Mise en place de tableaux de bord et systèmes de suivi
+- Accompagnement personnalisé dans l’utilisation des solutions
+- Optimisation des processus internes
+- Suivi et ajustements selon l’évolution de l’activité
+
+Processus :
+- Audit des besoins
+- Sélection des outils adaptés
+- Mise en place et configuration
+- Formation et accompagnement
+- Optimisation continue
+
+Livrables :
+- Recommandation d’outils adaptés
+- Accès ou mise à disposition de solutions digitales
+- Configuration personnalisée
+- Tableaux de bord ou systèmes de suivi
+- Accompagnement à l’utilisation
+- Plan d’optimisation opérationnelle
+
+Note de conformité :
+Les outils proposés sont sélectionnés ou configurés selon les besoins réels de l’entreprise. L’accompagnement ne remplace pas les obligations légales, comptables ou fiscales du client, mais vise à améliorer l’organisation, le suivi et le pilotage de son activité.
+
+3. TABLEAU DES FORMULES / PACKS
+
+Ajoute une nouvelle ligne dans le tableau comparatif des formules.
+
+La ligne doit s’appeler :
+Applications & logiciels de gestion
+
+Disponibilité dans les packs :
+- Pack Création : non inclus
+- Pack Structuration : disponible sur demande
+- Pack Premium : inclus selon les besoins du dossier
+- Pack 360° : inclus avec accompagnement avancé
+
+Si le tableau accepte uniquement inclus / non inclus, utilise :
+- Pack Création : non inclus
+- Pack Structuration : non inclus
+- Pack Premium : inclus
+- Pack 360° : inclus
+
+Si le tableau accepte une courte note ou un tooltip, ajoute :
+Mise à disposition d’outils digitaux, logiciels de gestion, tableaux de bord et accompagnement personnalisé.
+
+4. NAVIGATION / LIENS
+
+Si le site utilise des pages services ou des ancres, ajoute le lien du nouveau service en suivant exactement le même modèle que les autres services.
+
+Slug suggéré :
+applications-logiciels-gestion
+
+Si une icône est nécessaire, choisis une icône sérieuse, digitale ou corporate déjà disponible dans le projet.
+
+Icônes suggérées :
+LayoutDashboard, MonitorCog, Settings, Workflow, AppWindow ou PanelsTopLeft
+
+Utilise uniquement une icône déjà disponible dans le projet.
+
+EXIGENCES DESIGN :
+
+- Le nouveau service doit reprendre exactement le design des autres services.
+- Ne crée pas un layout différent uniquement pour ce service.
+- Conserve une ambiance premium, stratégique, digitale et institutionnelle.
+- Pas d’icône cartoon.
+- Pas de design SaaS générique.
+- Pas de section dupliquée.
+- Le rendu doit être parfaitement responsive sur desktop et mobile.
+- Le texte doit rester lisible, élégant et bien espacé.
+
+TON :
+
+Utilise un français professionnel.
+Présente ce service comme un accompagnement digital sur mesure.
+Évite les promesses exagérées.
+Ne dis pas que les outils remplacent un expert-comptable, un avocat ou un conseil fiscal.
+Mets en avant la clarté, le pilotage, l’organisation, le gain de temps et l’optimisation des processus.
+
+VÉRIFICATION FINALE :
+
+Après implémentation, vérifie que :
+- Le nouveau service apparaît sur la page d’accueil.
+- Le nouveau service apparaît comme un service indépendant dans la section ou page services.
+- Le tableau des formules contient la nouvelle ligne si un tableau comparatif existe.
+- Aucun contenu n’est dupliqué.
+- Aucun import n’est cassé.
+- Aucune route n’est cassée.
+- Il n’y a aucune erreur TypeScript.
+- Le rendu mobile reste propre et premium.

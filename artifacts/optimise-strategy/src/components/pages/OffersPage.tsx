@@ -64,6 +64,7 @@ const COMPARISON_FEATURES = [
   { label: 'Coordination comptable', packs: [false, false, true, true] },
   { label: 'Accompagnement bancaire', packs: [false, false, true, true] },
   { label: 'Revue fiscale annuelle', packs: [false, false, true, true] },
+  { label: 'Applications & logiciels de gestion', packs: [false, false, true, true] },
   { label: 'Développement business & scaling', packs: [false, false, false, true] },
   { label: 'Stratégie de marque & marketing', packs: [false, false, false, true] },
   { label: 'Structuration internationale avancée', packs: [false, false, false, true] },

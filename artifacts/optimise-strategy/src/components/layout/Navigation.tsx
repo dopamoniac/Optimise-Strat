@@ -15,6 +15,7 @@ import {
   Search,
   TrendingUp,
   Scale,
+  LayoutDashboard,
   Sun,
   Moon,
   type LucideIcon,
@@ -36,6 +37,7 @@ const megaMenuIcons: Record<string, LucideIcon> = {
   Search,
   TrendingUp,
   Scale,
+  LayoutDashboard,
 };
 
 export function Navigation() {
