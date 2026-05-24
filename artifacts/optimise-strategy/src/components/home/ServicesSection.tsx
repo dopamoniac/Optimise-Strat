@@ -32,7 +32,7 @@ export default function ServicesSection() {
         decoding="async"
         className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover sm:block"
       />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 bg-[#f8f6f1]">
         <SectionHeader
           label="Nos expertises"
           title="Des solutions stratégiques complètes"
